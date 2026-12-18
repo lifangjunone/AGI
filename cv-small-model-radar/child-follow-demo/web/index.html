@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>指定人物跟拍 · Cutie</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><p>CHILD FOLLOW / COMMUNITY BASELINE</p><h1>指定人物跟拍验证</h1><span>YOLO 选人 → SAM 初始化 → Cutie 视频记忆持续跟随</span></header>
+<div class="toolbar"><button id="start">开启摄像头</button><label>本地视频测试<input id="file" type="file" accept="video/*"></label><button id="stop" disabled>停止</button><button id="clear" disabled>重新选人</button></div>
+<p id="status" role="status">先开启视频源，再点击孩子。视频帧发送到 GPU，不保存；本地文件仅用于实时播放测试。</p>
+<div class="workspace"><section><h2>全景 / 指定目标</h2><div class="stage"><canvas id="scene"></canvas></div><div id="objects"></div></section><aside><h2>跟拍取景预览</h2><div class="checker"><canvas id="follow"></canvas></div><dl><dt>状态</dt><dd id="target">等待</dd><dt>GPU 耗时</dt><dd id="timing">—</dd><dt>端到端</dt><dd id="latency">—</dd><dt>云台建议</dt><dd id="advice">等待</dd></dl><p>这里只展示取景和方向建议，没有接机械臂、对焦或变焦 API。视频分割记忆不保证遮挡后身份正确；认错时立即重新选人。</p></aside></div>
+<video id="video" autoplay playsinline muted hidden></video></main><script src="app.js"></script></body></html>

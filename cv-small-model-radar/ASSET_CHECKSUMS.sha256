@@ -1,0 +1,3 @@
+1bf1dccf29f901628b798a9d5cd295726761d909d228b5a21eb3a412c3088160  cv-small-model-radar/highlight-lab/models/yolo11n.onnx
+1bf1dccf29f901628b798a9d5cd295726761d909d228b5a21eb3a412c3088160  cv-small-model-radar/highlight-web/models/yolo11n.onnx
+207d02be4591c156b0a98f024f3d58005b5b04c92274d759fb390338c63559ea  cv-small-model-radar/highlight-web/vendor/ort-wasm-simd-threaded.wasm

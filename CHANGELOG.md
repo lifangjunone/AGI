@@ -2,6 +2,10 @@
 
 ## 2026-12-18
 
+### feat
+
+- Added CV Small Model Radar research, camera tracking, browser-local highlight candidates and the associated deployment assets; model weights and oversized WASM remain external with recorded checksums.
+
 ### chore
 
 - Archived historical drafts, diagrams and product screenshots under `archive/workspace-history-2026-12-17/`, retaining path and SHA-256 manifests.

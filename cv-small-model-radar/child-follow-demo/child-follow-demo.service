@@ -1,0 +1,14 @@
+[Unit]
+Description=Selected person follow demo with community Cutie
+After=network.target
+
+[Service]
+WorkingDirectory=/data00/home/lifangjun/services/child-follow-demo
+Environment=YOLO_CONFIG_DIR=/data00/home/lifangjun/services/child-follow-demo/runtime
+ExecStart=/data00/home/lifangjun/services/cv-camera-lab/.venv/bin/uvicorn server:app --host 127.0.0.1 --port 18767 --ws-max-size 1000000 --ws-max-queue 1
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target

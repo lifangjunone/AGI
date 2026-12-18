@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CV 小模型雷达 | LifeYouMe</title>
+  <meta name="description" content="CV 小模型与轻量视觉模型调研：检测、OCR、图文检索、轻量 VLM 与平台 API 选型。" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f3ee;
+      --ink: #181611;
+      --muted: #686154;
+      --card: rgba(255, 252, 245, 0.86);
+      --line: rgba(24, 22, 17, 0.12);
+      --accent: #c75c2c;
+      --accent-2: #1b6f67;
+      --shadow: 0 24px 80px rgba(50, 35, 20, 0.14);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 187, 120, 0.34), transparent 28rem),
+        radial-gradient(circle at 92% 0%, rgba(80, 170, 160, 0.22), transparent 24rem),
+        linear-gradient(180deg, #faf7ef 0%, var(--bg) 42%, #ece7dc 100%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 72px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .intro {
+      padding: clamp(28px, 5vw, 54px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 999px;
+      right: -90px;
+      top: -110px;
+      background: conic-gradient(from 120deg, rgba(199, 92, 44, 0.32), rgba(27, 111, 103, 0.20), transparent, rgba(199, 92, 44, 0.26));
+      filter: blur(6px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.44);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 22px 0 16px;
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 0.95;
+      letter-spacing: -0.065em;
+      max-width: 820px;
+    }
+
+    .lead {
+      color: #383329;
+      font-size: clamp(18px, 2.3vw, 24px);
+      line-height: 1.58;
+      max-width: 760px;
+      margin: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .btn.primary {
+      background: var(--ink);
+      color: #fffaf0;
+      border-color: var(--ink);
+    }
+
+    .snapshot {
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .metric {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid var(--line);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 32px;
+      letter-spacing: -0.04em;
+      margin-bottom: 4px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    section {
+      margin-top: 28px;
+      padding: clamp(22px, 3vw, 34px);
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(26px, 3vw, 38px);
+      letter-spacing: -0.045em;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      color: #3e382e;
+      line-height: 1.72;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 20px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(27, 111, 103, 0.10);
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .tag.orange {
+      background: rgba(199, 92, 44, 0.12);
+      color: var(--accent);
+    }
+
+    .matrix-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.48);
+    }
+
+    table {
+      width: 100%;
+      min-width: 980px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #f7f1e6;
+      color: #4d4437;
+      z-index: 1;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .pill {
+      display: inline-flex;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(24, 22, 17, 0.08);
+      color: #3b352b;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      counter-reset: step;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: white;
+      font-weight: 800;
+    }
+
+    .foot {
+      color: var(--muted);
+      text-align: center;
+      margin-top: 28px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .grid { grid-template-columns: 1fr; }
+      .page { width: min(100% - 20px, 1160px); padding-top: 16px; }
+      .intro, section { border-radius: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="hero">
+      <div class="panel intro">
+        <span class="eyebrow">CV Small Model Radar · 2026-11-20</span>
+        <h1>CV 小模型调研雷达</h1>
+        <p class="lead">把轻量视觉模型拆成两条线：一条是端侧/私有化的小模型，负责低延迟、低成本和数据可控；另一条是平台 API 视觉模型，负责快速完成“看图 + 推理 + 结构化输出”。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#recommendations">看选型建议</a>
+          <a class="btn" href="#matrix">看模型矩阵</a>
+          <a class="btn" href="#datasets">看数据集</a>
+          <a class="btn" href="#patents">看专利机会</a>
+          <a class="btn" href="data/dataset_matrix.csv">下载数据集 CSV</a>
+          <a class="btn" href="data/patent_opportunity_matrix.csv">下载专利点 CSV</a>
+        </div>
+      </div>
+      <aside class="panel snapshot">
+        <div class="metric"><strong>17 + 10 + 16</strong><span>17 个候选模型/平台/数据源，10 个人物识别数据集，16 个运动视频专利机会点。</span></div>
+        <div class="metric"><strong>2 场景</strong><span>足球球员识别；运动兴趣、参与度、协调、勇气、创造力、专注度、理解力分析。</span></div>
+        <div class="metric"><strong>2 条线</strong><span>先用 API 快速验证产品，再把高频子任务拆到本地小模型。</span></div>
+      </aside>
+    </div>
+
+    <section id="auto-highlights" class="panel">
+      <h2>个人高光自动剪辑 · 2026-12-15</h2>
+      <p>目标：从约90分钟足球/篮球比赛中剪出指定孩子的个人高光，优先手机、相机或电脑本地算力。公开资料调研，不是购买实测的效果榜。</p>
+      <div class="grid">
+        <article class="card"><span class="tag orange">业务对标</span><h3>Trace / Veo / Pixellot</h3><p>Trace 的 PlayerCam + AI Reels 最贴近个人体育影像。Veo 自动事件与球员关联、Pixellot 体育集锦值得参考，但未确认全部AI剪辑可在手机或相机完全离线运行。</p></article>
+        <article class="card"><span class="tag">剪辑 Agent</span><h3>OpusClip / Wisecut / CapCut</h3><p>通用长转短、自然语言剪辑、自动重构图与发布工作流。不应默认具备同队儿童身份或体育事件理解；桌面App也不等于AI离线推理。</p></article>
+        <article class="card"><span class="tag">端侧路线</span><h3>录制索引 + 局部理解 + 硬件编码</h3><p>拍摄时保存目标和事件时间索引，赛后只精分析候选窗口。手机/相机具体SoC、NPU算子、散热与编码器需实测，不把TOPS当效果保证。</p></article>
+      </div>
+      <p><a class="btn primary" href="highlight-web/">打开在线剪辑 Demo</a></p>
+      <p>Demo 在线打开，在访问者浏览器内运行 ONNX 小模型，视频不上传。选人、生成运动/球接近候选、人工确认并导出 WebM；默认无音频。尚未验收90分钟身份或真实进球/助攻识别，建议先用短片和 Chrome/Edge 桌面版。</p>
+      <p><a class="btn" href="docs/auto-highlight-survey.md">下载完整调研</a> <a class="btn" href="highlight-lab/README.md">本地 Demo 说明</a></p>
+      <p>来源：<a href="https://www.traceup.com/">Trace</a> · <a href="https://www.veo.co/product/veo-editor">Veo</a> · <a href="https://www.pixellot.tv/">Pixellot</a> · <a href="https://www.opus.pro/">OpusClip</a> · <a href="https://www.wisecut.video/">Wisecut</a> · <a href="https://github.com/SoccerNet/sn-spotting">SoccerNet</a></p>
+    </section>
+    <section id="recommendations" class="panel">
+      <h2>先给结论</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="tag orange">实时 CV</span>
+          <h3>YOLO11n/s + SAM/SAM2</h3>
+          <p>目标检测、实例分割、姿态、旋转框优先从 YOLO11n/s 开始；如果需要点选/框选后出 mask，再组合 SAM 或 SAM2。</p>
+        </article>
+        <article class="card">
+          <span class="tag">OCR / 文档</span>
+          <h3>PaddleOCR / PaddleOCR-VL</h3>
+          <p>票据、PDF、表格、合同、文档 RAG 前处理优先试 PaddleOCR。它的小模型层级和工程工具链更完整。</p>
+        </article>
+        <article class="card">
+          <span class="tag">图文检索</span>
+          <h3>MobileCLIP / CLIP / SigLIP</h3>
+          <p>以图搜图、图文检索、零样本分类，不要上来就用 VLM；轻量 embedding 模型成本更低，延迟也更稳。</p>
+        </article>
+        <article class="card">
+          <span class="tag orange">本地 VLM</span>
+          <h3>Qwen2.5-VL-3B / SmolVLM</h3>
+          <p>要本地“看图聊天”、结构化输出、图表/布局理解，Qwen2.5-VL-3B 是强候选；更轻则看 SmolVLM-500M。</p>
+        </article>
+        <article class="card">
+          <span class="tag">多任务 CV</span>
+          <h3>Florence-2-base</h3>
+          <p>0.23B 级别的多任务视觉 foundation model，可做 caption、detection、segmentation、grounding 等任务。</p>
+        </article>
+        <article class="card">
+          <span class="tag orange">API 原型</span>
+          <h3>Gemini Flash / Claude Haiku / OpenAI</h3>
+          <p>需要快速上线“看图 + 推理 + JSON”，先用平台 API 跑通闭环；用量和需求稳定后再拆本地小模型。</p>
+        </article>
+        <article class="card">
+          <span class="tag">人体 3D</span>
+          <h3>InstantHMR / SAM 3D Body</h3>
+          <p>如果目标是 3D avatar、动作驱动、虚拟试衣或人体 mesh，InstantHMR 是专项小模型候选；SAM 3D Body Dataset 是受限训练数据源。</p>
+        </article>
+        <article class="card">
+          <span class="tag orange">单人物识别</span>
+          <h3>CUHK-SYSU / PRW / Market-1501</h3>
+          <p>多人画面里找指定人优先看 Person Search；跨镜头认人再看 ReID；视频多人跟踪前置用 MOT17/MOT20。</p>
+        </article>
+        <article class="card">
+          <span class="tag">专利机会</span>
+          <h3>非号码识别 / 运动行为特质</h3>
+          <p>足球避开“号码 + 人脸”，转向身份图谱、战术角色和事件约束；运动评价转向机会窗口、反事实动作、多人体图和证据报告。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="patents" class="panel">
+      <h2>运动视频专利机会地图</h2>
+      <p>以下是技术交底前的机会拆解，不构成正式法律意见。正式申请前仍建议让专利代理人做新颖性和创造性检索。</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag orange">足球识别 · 高优</span>
+          <h3>非号码非人脸身份图谱</h3>
+          <p>用队服外观、骨架/身形、跑姿、场地位置、tracklet 连续性、名单和换人事件构建身份图谱，在号码/人脸不可见时延迟纠错。</p>
+        </article>
+        <article class="card">
+          <span class="tag orange">足球识别 · 高优</span>
+          <h3>战术角色指纹</h3>
+          <p>把热区、跑动通道、压迫距离、支援角度、定位球站位做成 phase-conditioned role embedding，用于球员身份重排序。</p>
+        </article>
+        <article class="card">
+          <span class="tag">足球识别 · 中高</span>
+          <h3>球交互风格软生物特征</h3>
+          <p>抽取 first touch、传球节奏、带球步频、主力脚、被压迫处理方式等 action-style embedding，用于同队候选人消歧。</p>
+        </article>
+        <article class="card">
+          <span class="tag orange">行为特质 · 最高优</span>
+          <h3>动作机会窗口归一化</h3>
+          <p>只在“可参与、可接球、可防守、可响应指令”的机会窗口内计算兴趣、参与度、专注度和理解力，避免用绝对次数误判。</p>
+        </article>
+        <article class="card">
+          <span class="tag orange">行为特质 · 最高优</span>
+          <h3>反事实动作集合</h3>
+          <p>为当前状态生成保守、常规、风险、创新动作集合；用实际选择相对风险、收益、新颖度来评价勇气和创造力。</p>
+        </article>
+        <article class="card">
+          <span class="tag">行为特质 · 高优</span>
+          <h3>多人动态图协调与理解</h3>
+          <p>将人、球、场地和任务目标构成动态图，计算相位同步、空间互补、补位、支援角度和预判站位。</p>
+        </article>
+      </div>
+      <div class="matrix-wrap" style="margin-top:16px">
+        <table>
+          <thead>
+            <tr>
+              <th>场景</th>
+              <th>可申请点</th>
+              <th>核心技术方案</th>
+              <th>权利要求抓手</th>
+              <th>优先级</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>足球识别</td><td>Jersey-free spatiotemporal identity graph</td><td>非号码外观、姿态、跑动、场地位置、名单/换人约束融合成身份图谱。</td><td>节点/边构造、置信度更新、遮挡恢复、延迟纠错。</td><td>高</td></tr>
+            <tr><td>足球识别</td><td>Tactical-role fingerprint recognition</td><td>按攻防 phase 建立球员战术角色指纹，视觉混淆时做身份重排序。</td><td>phase-conditioned role embedding、阵型/球权约束。</td><td>高</td></tr>
+            <tr><td>足球识别</td><td>Event-constrained identity correction</td><td>用换人、红黄牌、进球、定位球、庆祝等事件剪枝身份假设。</td><td>事件解析、假设剪枝、tracklet 回填。</td><td>高</td></tr>
+            <tr><td>运动评价</td><td>Opportunity-normalized trait scoring</td><td>先检测动作机会窗口，再用机会内行为计算参与、兴趣、专注、理解。</td><td>机会窗口检测、分母归一化、角色/年龄校准。</td><td>非常高</td></tr>
+            <tr><td>运动评价</td><td>Counterfactual decision model</td><td>生成可行动作集合，用风险、收益、新颖度评价勇气和创造力。</td><td>反事实动作集合、风险收益评分、解释片段。</td><td>非常高</td></tr>
+            <tr><td>运动评价</td><td>Coach-in-the-loop rubric adaptation</td><td>教练自然语言 rubric 转弱标签，系统检索证据片段并主动学习校准。</td><td>rubric 解析、片段对比、个性化校准。</td><td>高</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>完整 16 个机会点见 <a href="docs/sports-patent-opportunities.md">专利机会报告</a> 和 <a href="data/patent_opportunity_matrix.csv">CSV 矩阵</a>。</p>
+    </section>
+
+    <section class="panel">
+      <h2>推荐组合</h2>
+      <div class="timeline">
+        <div class="step">
+          <div>
+            <h3>最快产品原型</h3>
+            <p>平台 API 视觉模型负责图片理解和 JSON 输出；YOLO11n 负责确定性检测；PaddleOCR 负责 OCR。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>本地优先、成本可控</h3>
+            <p>Qwen2.5-VL-3B + Florence-2-base + YOLO11n/s + PaddleOCR + MobileCLIP-S0，适合私有化和高频调用。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>移动端/边缘轻量</h3>
+            <p>MobileCLIP-S0 做检索/分类，YOLO11n 做检测，PaddleOCR tiny/small 做 OCR，SmolVLM 做简单图像描述。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>人体 3D / Avatar / 动作驱动</h3>
+            <p>InstantHMR 负责从图片恢复 3D body mesh、体型和 2D/3D keypoints；SAM 3D Body / Dataset 作为上游模型与数据资产参考。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>多人场景下找指定人</h3>
+            <p>检测/跟踪用 MOT17/MOT20 压测，身份 embedding 用 Market-1501/MSMT17，整图找 query person 用 CUHK-SYSU/PRW 做 Person Search 评测。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="matrix" class="panel">
+      <h2>模型矩阵</h2>
+      <p>这张表保留了“已验证/需验证”的状态。没有公开可访问证据的模型不会进入强推荐。</p>
+      <div class="matrix-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>类别</th>
+              <th>组织/平台</th>
+              <th>模型</th>
+              <th>主要任务</th>
+              <th>部署</th>
+              <th>一句话判断</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="pill">vision_api</span></td><td>OpenAI</td><td>低成本多模态 GPT / mini vision</td><td>图片理解、视觉 QA、结构化抽取</td><td>Cloud API</td><td>适合快速产品集成，实施前确认当前账号可见模型与价格。</td><td>需账号核验</td></tr>
+            <tr><td><span class="pill">vision_api</span></td><td>Google Gemini</td><td>Gemini Flash / Flash-Lite</td><td>图像、视频、PDF、多模态推理</td><td>Cloud API</td><td>复杂多模态输入的低延迟候选，适合原型。</td><td>公开文档已核</td></tr>
+            <tr><td><span class="pill">vision_api</span></td><td>Anthropic</td><td>Claude Haiku</td><td>视觉分类、抽取、路由</td><td>Cloud API</td><td>高吞吐、低延迟的视觉理解候选，不替代专用 CV 引擎。</td><td>公开文档已核</td></tr>
+            <tr><td><span class="pill">vlm</span></td><td>Alibaba Qwen</td><td>Qwen2.5-VL-3B-Instruct</td><td>图像理解、文档/图表、定位、JSON</td><td>Local / API</td><td>强开源小 VLM 候选，适合私有化验证。</td><td>公开文档已核</td></tr>
+            <tr><td><span class="pill">vlm</span></td><td>Hugging Face</td><td>SmolVLM-500M</td><td>图片描述、VQA、文本转录</td><td>Local</td><td>真正小的 VLM，适合边缘/低成本实验。</td><td>公开文档已核</td></tr>
+            <tr><td><span class="pill">foundation</span></td><td>Microsoft</td><td>Florence-2-base</td><td>Caption、检测、分割、Grounding</td><td>Local</td><td>0.23B 多任务视觉 baseline，适合本地多任务 CV。</td><td>公开文档已核</td></tr>
+            <tr><td><span class="pill">detection</span></td><td>Ultralytics</td><td>YOLO11n / YOLO11s</td><td>检测、分割、分类、姿态、OBB</td><td>Local / Edge</td><td>实时检测默认优先级最高，工具链成熟。</td><td>公开文档已核</td></tr>
+            <tr><td><span class="pill">ocr</span></td><td>PaddlePaddle</td><td>PaddleOCR PP-OCRv6</td><td>OCR、多语言场景文本</td><td>Local / Server</td><td>生产 OCR 栈优先候选，小模型层级清晰。</td><td>公开文档已核</td></tr>
+            <tr><td><span class="pill">doc_ai</span></td><td>PaddlePaddle</td><td>PaddleOCR-VL</td><td>文档解析、表格、公式、图表</td><td>Local / Server</td><td>文档 RAG 前处理非常值得试。</td><td>公开文档已核</td></tr>
+            <tr><td><span class="pill">embedding</span></td><td>Apple</td><td>MobileCLIP-S0</td><td>图文检索、零样本分类、Embedding</td><td>Local / Mobile</td><td>端侧图文 embedding 高性价比候选。</td><td>公开文档已核</td></tr>
+            <tr><td><span class="pill">segmentation</span></td><td>Meta</td><td>SAM / SAM2</td><td>Promptable segmentation、视频分割</td><td>Local / Server</td><td>适合与检测器组合，不是语义分类器。</td><td>公开文档已核</td></tr>
+            <tr><td><span class="pill">human_mesh</span></td><td>Naturalpad Studio</td><td>InstantHMR</td><td>人体 3D mesh、2D/3D keypoints、体型</td><td>Phone NPU / GPU</td><td>20–32M 参数级实时 HMR，小而专项；商用优先看 medium-commercial。</td><td>公开文档已核</td></tr>
+            <tr><td><span class="pill">dataset</span></td><td>Meta</td><td>SAM 3D Body Dataset</td><td>人体 3D mesh recovery 训练/评测数据</td><td>Dataset</td><td>重要数据资产，但不是推理模型；Hugging Face 访问受限。</td><td>gated / 需申请</td></tr>
+            <tr><td><span class="pill">candidate</span></td><td>OpenBMB</td><td>MiniCPM-V 2.6</td><td>小 VLM、OCR、图像理解</td><td>Local</td><td>常被讨论为强小 VLM，但本轮页面需登录，先不强推。</td><td>需二次验证</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="datasets" class="panel">
+      <h2>多人场景单人物识别数据集</h2>
+      <p>“多人场景下识别单个人”要拆成 Person Search、Person ReID、多人检测跟踪三层。Person Search 最贴近“整图多人里找指定人”；ReID 负责人体 crop 之间的身份 embedding；MOT17/MOT20 负责先把多人稳定检测和跟踪出来。</p>
+      <div class="grid">
+        <article class="card"><span class="tag orange">首选</span><h3>CUHK-SYSU / PRW</h3><p>经典 Person Search 数据集，适合评估“给一个 query person，在多人场景图里找 TA”。CUHK-SYSU 官方 README 写明需邮件申请且 academic only。</p></article>
+        <article class="card"><span class="tag">Embedding</span><h3>Market-1501 / MSMT17</h3><p>适合训练和评估跨镜头 Person ReID 特征模型。Market-1501 易入门，MSMT17 更适合做鲁棒性验证。</p></article>
+        <article class="card"><span class="tag">前置跟踪</span><h3>MOT17 / MOT20</h3><p>适合训练/验证多人检测与跟踪，不是直接的跨镜头身份识别数据集。MOT17 官方页标注 CC BY-NC-SA 3.0，非商用。</p></article>
+      </div>
+      <div class="matrix-wrap" style="margin-top:16px">
+        <table>
+          <thead>
+            <tr>
+              <th>数据集</th>
+              <th>类型</th>
+              <th>适合任务</th>
+              <th>多人场景适配</th>
+              <th>身份标签</th>
+              <th>访问/许可提醒</th>
+              <th>一句话建议</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>CUHK-SYSU</td><td><span class="pill">person_search</span></td><td>整图多人里找 query person</td><td>高</td><td>有</td><td>需邮件申请；官方 README 写 academic only</td><td>最贴近当前需求，优先评估。</td></tr>
+            <tr><td>PRW</td><td><span class="pill">person_search</span></td><td>监控帧里的 person search</td><td>高</td><td>有</td><td>本轮原作者域名解析失败，需人工复验</td><td>与 CUHK-SYSU 搭配看。</td></tr>
+            <tr><td>Market-1501</td><td><span class="pill">person_reid</span></td><td>人体 crop 跨镜头 ReID</td><td>中</td><td>有</td><td>研究数据；许可需单独确认</td><td>ReID embedding 入门基准。</td></tr>
+            <tr><td>MSMT17</td><td><span class="pill">person_reid</span></td><td>多场景/多光照 ReID</td><td>中</td><td>有</td><td>研究数据；许可需单独确认</td><td>比 Market-1501 更适合测鲁棒性。</td></tr>
+            <tr><td>MOT17</td><td><span class="pill">tracking</span></td><td>行人检测与视频跟踪</td><td>高</td><td>序列内 track id</td><td>CC BY-NC-SA 3.0，非商用</td><td>适合作为检测/跟踪前置数据。</td></tr>
+            <tr><td>DukeMTMC-reID</td><td><span class="pill">person_reid</span></td><td>历史 ReID 对比</td><td>中</td><td>有</td><td>撤回/许可风险高</td><td>新项目默认避开，除非法务确认。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>下一步怎么测</h2>
+      <div class="grid">
+        <article class="card"><h3>1. 明确主任务</h3><p>先定检测、OCR、图片理解、图文检索、文档解析哪个是核心，不按综合榜单盲选。</p></article>
+        <article class="card"><h3>2. 建业务 benchmark</h3><p>准备 50-200 张真实业务图片，固定输入、期望输出、容错规则和人工评分表。</p></article>
+        <article class="card"><h3>3. 测稳定性和成本</h3><p>API 测 JSON 成功率、延迟和单次成本；本地模型测 P95、显存、吞吐和量化效果。</p></article>
+      </div>
+    </section>
+
+    <p class="foot">Generated from cv-small-model-radar · Source files: README, survey markdown, model and dataset CSV matrices.</p>
+  </main>
+</body>
+</html>

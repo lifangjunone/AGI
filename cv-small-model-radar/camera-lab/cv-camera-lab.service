@@ -1,0 +1,16 @@
+[Unit]
+Description=CV Camera Lab (YOLO11n and MobileSAM)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/data00/home/lifangjun/services/cv-camera-lab
+Environment=CUDA_VISIBLE_DEVICES=0
+Environment=YOLO_CONFIG_DIR=/data00/home/lifangjun/services/cv-camera-lab/runtime
+ExecStart=/data00/home/lifangjun/services/cv-camera-lab/.venv/bin/uvicorn server:app --host 127.0.0.1 --port 18765 --ws-max-size 1000000 --ws-max-queue 1
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target
