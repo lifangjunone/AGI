@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-18
+
+### chore
+
+- Archived historical drafts, diagrams and product screenshots under `archive/workspace-history-2026-12-17/`, retaining path and SHA-256 manifests.
+- Excluded local recovery backups, independent upstream clones, runtime files, large model/WASM assets and delivery ZIPs; the files remain local.
+- Removed the empty root package lock; usable project lockfiles remain with their projects.
+
 ## 2026-11-02
 
 ### feat

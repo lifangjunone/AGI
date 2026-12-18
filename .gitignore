@@ -117,3 +117,22 @@ english-immersion-studio/services/metahuman-renderer/Content/MetaHumans/
 
 /.ppt_build/
 /docs/
+
+# Root cleanup: generated sharing packages and local historical backups
+/.trae-html-share-packages/
+/.screenshots/
+/archive/**/local-backups/
+/doc-fetch-resources/agentsphere-0415-source.pdf
+
+# Independent upstream clones; integration patches live under deployments/upstreams/
+/word-atlas/
+/typewords/
+/english-lilinji/
+
+# Local runtime state and externally restored large assets
+/mcp-sentinel/demo/history.db*
+/assist-eval/scripts/.demo-pid
+/cv-small-model-radar/highlight-lab/models/*.onnx
+/cv-small-model-radar/highlight-web/models/*.onnx
+/cv-small-model-radar/highlight-web/vendor/*.wasm
+/deliverables/deerflow-trace-1209.9/*-source.zip
