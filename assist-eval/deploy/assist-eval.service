@@ -1,0 +1,19 @@
+[Unit]
+Description=Assist Eval evaluation workbench
+After=network.target
+[Service]
+DynamicUser=yes
+WorkingDirectory=/data/app/assist-eval
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=EVALBENCH_VAR=/var/lib/assist-eval
+StateDirectory=assist-eval
+ExecStart=/data/app/assist-eval/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 45713 --no-access-log
+Restart=on-failure
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+MemoryMax=512M
+UMask=0077
+[Install]
+WantedBy=multi-user.target

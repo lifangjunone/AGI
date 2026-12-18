@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+category: food-shopping
+palette: #FFF4E6 ground · #047857 accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句话就能退货、换尺码、讲价，"Can I exchange this for ___?" 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: shopping-advanced.png — boutique returns counter, no people, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(4,120,87,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#053d2c;margin:0 0 4px;}
+.ipa{font-size:15px;color:#3f8f72;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 34 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#047857;font-weight:900;">🛍️ 购物进阶</h1>
+  </div>
+  <img data-element-id="scene" data-caption="购物进阶场景" src="shopping-advanced.png" alt="服装店退换货柜台，放着购物袋、毛衣和小票" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#D1FAE5;">🙋</div><div>
+      <p class="en">I'd like to return this. Here's the receipt. 🧾</p><p class="ipa">return 退货 · receipt /rɪˈsiːt/ 小票（p 不发音）</p><p class="zh">我想退这个，这是小票。</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#ECFDF5;"><div class="who" style="background:#D1FAE5;">🙋</div><div>
+      <p class="en">Can I exchange this for a smaller size? 👕</p><p class="ipa">exchange 换货 · 大一号：a bigger size</p><p class="zh">我能换小一号的吗？</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#D1FAE5;">🙋</div><div>
+      <p class="en">Is there any discount if I buy two? 🏷️</p><p class="ipa">discount /ˈdɪskaʊnt/ 折扣 · 市集讲价：Can you do a better price?</p><p class="zh">买两件有折扣吗？</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#047857;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 万能句型：Can I exchange this for ___?</div>
+    <div style="font-size:18px;line-height:1.6;">想换什么就换什么：<br>Can I exchange this for <b>a different color</b>? · Can I exchange this for <b>a medium</b>? · Can I exchange this for <b>a new one</b>?<br><span style="color:#A7F3D0;">先问规定：What's your return policy?（大商场常可退，小摊一般不退）</span></div>
+  </div>
+</div>
+</body></html>

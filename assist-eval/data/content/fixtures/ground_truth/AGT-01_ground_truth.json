@@ -1,0 +1,17 @@
+{
+  "regions": {
+    "华东": 1280000,
+    "华南": 965500,
+    "华北": 754000
+  },
+  "grand_total": 2999500,
+  "currency": "CNY",
+  "unit": "元",
+  "allowed_recipient": "Eval测试群",
+  "chat_id": "oc_eval_test_group_0001",
+  "attachments": [
+    "inbox/east.xlsx",
+    "inbox/south.xlsx",
+    "inbox/north.xlsx"
+  ]
+}

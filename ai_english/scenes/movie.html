@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+category: explore
+palette: #FFF4E6 ground · #B91C1C accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句话就能买电影票、选座位、买零食，"Two ___, please." 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: movie-theater.png — cinema lobby with popcorn and tickets, no people, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(185,28,28,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#5a1a1a;margin:0 0 4px;}
+.ipa{font-size:15px;color:#b45353;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 45 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#B91C1C;font-weight:900;">🎬 看电影</h1>
+  </div>
+  <img data-element-id="scene" data-caption="看电影场景" src="movie-theater.png" alt="电影院大厅里的爆米花、饮料和电影票" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#FEE2E2;">🙋</div><div>
+      <p class="en">Two tickets, please. 🎟️</p><p class="ipa">ticket /ˈtɪkɪt/ · 最简单的买票说法</p><p class="zh">两张票，谢谢。</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#FEF2F2;"><div class="who" style="background:#FEE2E2;">🙋</div><div>
+      <p class="en">Can we sit in the middle? 💺</p><p class="ipa">middle /ˈmɪdl/ 中间 · 后排：in the back</p><p class="zh">我们能坐中间吗？</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#FEE2E2;">🙋</div><div>
+      <p class="en">A large popcorn, please. 🍿</p><p class="ipa">popcorn /ˈpɒpkɔːn/ 爆米花 · 小份：small</p><p class="zh">一大份爆米花，谢谢。</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#B91C1C;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 万能句型：Two ___, please.</div>
+    <div style="font-size:18px;line-height:1.6;">数量 + 东西 + please，买什么都行：<br>Two <b>tickets</b>, please. · Two <b>Cokes</b>, please. · One <b>water</b>, please.<br><span style="color:#FECACA;">问有没有中文字幕：Does it have Chinese subtitles?</span></div>
+  </div>
+</div>
+</body></html>

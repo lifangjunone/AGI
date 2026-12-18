@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+category: stay
+palette: #FFF4E6 ground · #4D7C0F accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句短句就能住民宿：问钥匙、问厨房、联系房东，"Can I use the ___?" 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: homestay.png — homestay door with key lockbox and kitchen, no people, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(77,124,15,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#2b4208;margin:0 0 4px;}
+.ipa{font-size:15px;color:#6b8f3a;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 50 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#4D7C0F;font-weight:900;">🏡 住民宿</h1>
+  </div>
+  <img data-element-id="scene" data-caption="住民宿场景" src="homestay.png" alt="民宿门口的钥匙盒和屋里的小厨房" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#ECFCCB;">🙋</div><div>
+      <p class="en">Where is the key? 🔑</p><p class="ipa">key /kiː/ · 钥匙盒：lockbox · 密码：the code</p><p class="zh">钥匙在哪里？</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#F7FEE7;"><div class="who" style="background:#ECFCCB;">🙋</div><div>
+      <p class="en">Can I use the kitchen? 🍳</p><p class="ipa">kitchen /ˈkɪtʃɪn/ 厨房 · 洗衣机：washing machine</p><p class="zh">我可以用厨房吗？</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#ECFCCB;">🙋</div><div>
+      <p class="en">Hi, I've arrived! 👋</p><p class="ipa">给房东发消息 · arrived /əˈraɪvd/ 到了</p><p class="zh">你好，我到了！</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#4D7C0F;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 万能句型：Can I use the ___?</div>
+    <div style="font-size:18px;line-height:1.6;">问能不能用：<br>Can I use the <b>washing machine</b>? · …the <b>hair dryer</b>? · …the <b>balcony</b>?<br><span style="color:#D9F99D;">退房时：I left the key on the table.（钥匙放桌上了）</span></div>
+  </div>
+</div>
+</body></html>

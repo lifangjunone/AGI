@@ -27,6 +27,26 @@ Opportunity Factory 正从 GitHub 审计实验转向“政企 AI POC 验收与�
 
 ## 项目目录
 
+### 2026-12 新增项目与资料
+
+| 目录 | 内容 | 本地验证或运行 |
+| --- | --- | --- |
+| [ai_english/](ai_english/README.md) | 场景英语、双速音频与匿名学习统计 | `node ai_english/scripts/build-catalog.mjs` |
+| [ai_wencai/](ai_wencai/README.md) | 古人接话局、诗词典故与练习 | `node ai_wencai/scripts/build-catalog.mjs` |
+| [ai_play_learn/](ai_play_learn/README.md) | AI 调度员五关学习游戏 | `node ai_play_learn/scripts/build-catalog.mjs` |
+| [assist-eval/](assist-eval/README.md) | 助理评测工作台与 WorkBuddy 授权接入 | 在项目虚拟环境运行 `pytest -q` |
+| [mcp-sentinel/](mcp-sentinel/README.md) | MCP 配置审计、锁文件与只读报告 | 项目目录运行 `python3 -m unittest discover -s tests` |
+| [quizlint/](quizlint/README.md) | 题库质检 CLI 与 HTML 报告 | 项目目录运行 `python3 -m unittest discover -s tests` |
+| [cv-small-model-radar/](cv-small-model-radar/README.md) | 轻量视觉研究与个人高光候选 Demo | `node cv-small-model-radar/highlight-web/test_tracking.cjs` |
+
+Word Atlas、TypeWords、英语词库保留独立上游克隆，不作为嵌套仓库提交；
+上游版本与本地适配补丁见 [复现说明](deployments/upstreams/README.md)，
+站点脚本与部署记录见 [服务清单](deployments/SERVICE_INVENTORY.md)。
+历史文稿和截图移至 [archive/](archive/README.md)，交付材料保留在 `deliverables/`。
+大型模型、WASM、源码 ZIP 和原始 PDF 保留本地；CV 恢复说明见其项目 README。
+
+### 既有产品
+
 | 目录 | 产品 | 定位 | 技术形态 |
 | --- | --- | --- | --- |
 | [`lifeyoume-platform/`](lifeyoume-platform/README.md) | LifeYouMe Platform | 已上线产品展厅、14 项公开目录、统一账号、跨子域 Web SSO、设备授权、运营控制和健康检查 | Python、SQLite、systemd、Nginx |
@@ -105,7 +125,7 @@ PWA、小程序和原生客户端使用设备授权，不允许各产品再保�
 
 ## README 状态
 
-当前 40 个顶层产品与平台目录均有独立 `README.md`。每个 README 负责说明自身
+下列既有产品和本月新增项目均以各自 `README.md` 为入口。每个 README 负责说明自身
 定位、真实运行状态、构建测试方式、数据边界和统一身份接入方式；根 README 只
 维护产品地图、门户架构和跨项目约束。
 

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>产品排行榜 · EvalBench</title>
+<link rel="stylesheet" href="static/css/tokens.css">
+<link rel="stylesheet" href="static/css/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar" id="topbar-mount"></header>
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar-mount"></aside>
+    <main class="main">
+      <div class="main-inner">
+        <nav class="breadcrumb"><a href="leaderboard.html">评测台</a><span class="sep">/</span><span>产品排行榜</span></nav>
+        <div class="page-head">
+          <div class="ph-main">
+            <h1 class="page-title">产品排行榜</h1>
+            <p class="page-desc">6 个 MVP 参评产品按锁定权重实时重算；<b>未实测维度显示「待测」，不按 0 分参与排名</b>，排名仅对已测维度重归一化并披露覆盖率。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" id="export-csv">导出 CSV</button>
+            <a class="btn btn-primary" href="report.html">生成评测报告</a>
+          </div>
+        </div>
+
+        <section class="card mb-5">
+          <div class="card-body">
+            <div class="flex items-start gap-6" style="flex-wrap:wrap">
+              <div style="flex:0 0 auto">
+                <div class="field-label mb-2">评分权重方案（种子配置，开评锁定）</div>
+                <div class="segmented" id="scheme-segmented"></div>
+                <p class="field-hint mt-2" id="scheme-desc" style="max-width:400px"></p>
+              </div>
+              <div class="grow" style="min-width:340px">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="field-label" style="margin:0">十维权重分布</span>
+                  <span class="micro muted">切换方案后排名与得分实时重算</span>
+                </div>
+                <div id="weight-stack" class="mb-3"></div>
+                <div class="grid" id="weight-list" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px 22px"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stat-grid" id="stat-grid"></section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">综合排名</h2>
+            <span class="badge badge-brand" id="scheme-badge"></span>
+            <div class="head-actions">
+              <label class="small muted flex items-center gap-2"><input type="checkbox" id="hide-empty"> 仅看已有实测</label>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr>
+                <th style="width:44px"></th>
+                <th style="width:64px">排名</th>
+                <th>产品</th>
+                <th class="col-num" style="min-width:200px">综合得分</th>
+                <th class="col-num" style="min-width:120px">证据覆盖</th>
+                <th>最高证据</th>
+                <th>待测维度</th>
+                <th class="col-center">操作</th>
+              </tr></thead>
+              <tbody id="lb-tbody"></tbody>
+            </table>
+          </div>
+          <div class="card-foot flex items-center justify-between" style="flex-wrap:wrap;gap:8px">
+            <span class="micro muted">参考分 = Σ(权重×维度分)/已测权重合计（重归一化）；正式分 = Σ(权重×维度分)/100。覆盖率越低，排名越不可外推。</span>
+            <span class="micro muted nowrap" id="updated-at"></span>
+          </div>
+        </section>
+
+        <section class="card mt-5">
+          <div class="card-head"><h2 class="card-title">参照产品（reference_only，不进总榜）</h2>
+            <span class="card-sub">套件绑定型，仅事实卡与少量任务，不与 A/B 类混排</span></div>
+          <div class="table-wrap">
+            <table class="data-table"><thead><tr><th>产品</th><th>厂商</th><th>品类</th><th>定价口径</th><th>处置</th></tr></thead>
+              <tbody id="ref-tbody"></tbody></table>
+          </div>
+        </section>
+
+        <section class="card card-pad mt-5">
+          <div class="flex items-center gap-4" style="flex-wrap:wrap">
+            <span class="field-label" style="margin:0">证据等级</span>
+            <span class="ev-badge ev-e0"><span class="ev-dot"></span>E0<span class="ev-name">官方资料</span></span>
+            <span class="ev-badge ev-e1"><span class="ev-dot"></span>E1<span class="ev-name">厂商自述</span></span>
+            <span class="ev-badge ev-e2"><span class="ev-dot"></span>E2<span class="ev-name">单次实测</span></span>
+            <span class="ev-badge ev-e3"><span class="ev-dot"></span>E3<span class="ev-name">原生产物</span></span>
+            <span class="ev-badge ev-e4"><span class="ev-dot"></span>E4<span class="ev-name">完整受控运行</span></span>
+            <a href="sample.html" class="small" style="margin-left:auto">查看隔离的演示合成数据 →</a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="compare-bar" class="hidden" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;background:#101828;color:#fff;border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:16px;box-shadow:0 16px 40px rgba(16,24,40,.35)">
+  <span class="small">已选 <b id="compare-count" style="color:#93C5FD">0</b> / 3 款产品</span>
+  <button class="btn btn-primary btn-sm" id="compare-go">开始对比</button>
+  <button class="icon-btn" style="color:#C7D2E8" id="compare-clear">✕</button>
+</div>
+
+<script src="static/js/common.js"></script>
+<script src="static/js/leaderboard.js"></script>
+</body></html>

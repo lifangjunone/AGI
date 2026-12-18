@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+palette: #FFF4E6 ground · #1E3A8A accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句话就能入住，"Could I have ___?" 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: hotel-check-in.png — hotel reception desk flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(30,58,138,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#1e2a5a;margin:0 0 4px;}
+.ipa{font-size:15px;color:#5b6ea8;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 3 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#1E3A8A;font-weight:900;">🏨 酒店入住</h1>
+  </div>
+  <img data-element-id="scene" src="hotel-check-in.png" alt="酒店前台，前台人员递房卡给旅客" data-caption="酒店入住场景" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#DBEAFE;">🙋</div><div>
+      <p class="en">Hi, I'd like to check in.</p><p class="ipa">check in /tʃek ɪn/ 入住 · 退房是 check out</p><p class="zh">你好，我要办入住。</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#EFF6FF;"><div class="who" style="background:#FDE7C7;">🧑💼</div><div>
+      <p class="en">May I see your passport?</p><p class="ipa">passport /ˈpɑːspɔːt/ 护照 · 递过去说 Here you are.</p><p class="zh">能看一下您的护照吗？</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#DBEAFE;">🙋</div><div>
+      <p class="en">What's the Wi-Fi password? 📶</p><p class="ipa">Wi-Fi /ˈwaɪfaɪ/ · password /ˈpɑːswɜːd/</p><p class="zh">Wi-Fi 密码是多少？</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#1E3A8A;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 万能句型：Could I have ___?</div>
+    <div style="font-size:18px;line-height:1.6;">想要什么就换什么：<br>Could I have <b>more towels</b>? · Could I have <b>a late checkout</b>? · Could I have <b>a map</b>?</div>
+  </div>
+</div>
+</body></html>

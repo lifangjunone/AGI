@@ -1,5 +1,9 @@
 # LifeYouMe Platform
 
+AI English 已接入产品目录。管理员在 `/admin/#heat` 查看匿名浏览器访问、课程开始与完成统计；
+数据存储于独立 `english-usage.db`，不保存 IP、录音或输入文本，也不代表跨设备真实人数。
+实现与运行边界见 [平台服务记录](../deployments/services/lifeyoume-platform.md)。
+
 产品类型：共享平台服务
 运行形态：macOS/Linux 本地服务、systemd、Nginx
 维护边界：只负责产品注册、门户、运营和共享服务边界，不直接导入产品业务代码。

@@ -1,0 +1,115 @@
+{
+  "title": "Grade 6-7 Science and Language Arts — clean reference bank",
+  "language": "en",
+  "grade": 6,
+  "metadata": {
+    "author": "QuizLint fixture team",
+    "purpose": "Reference bank that should score 100/100",
+    "license": "CC0-1.0"
+  },
+  "questions": [
+    {
+      "id": "CLN-001",
+      "type": "single_choice",
+      "stem": "Which planet in the Solar System has the largest number of confirmed moons?",
+      "options": ["Earth", "Jupiter", "Mars", "Neptune"],
+      "answer": "B",
+      "explanation": "B is correct because Jupiter has more confirmed moons than any other planet in the Solar System.",
+      "bloom": "remember",
+      "difficulty": "easy",
+      "grade": 7,
+      "tags": ["astronomy", "solar-system"]
+    },
+    {
+      "id": "CLN-002",
+      "type": "single_choice",
+      "stem": "A rectangle has a length of 8 cm and a width of 3 cm. What is its area?",
+      "options": ["11 cm²", "22 cm²", "24 cm²", "32 cm²"],
+      "answer": "C",
+      "explanation": "C is correct: 8 cm multiplied by 3 cm gives an area of 24 cm².",
+      "bloom": "apply",
+      "difficulty": "easy",
+      "grade": 6,
+      "tags": ["geometry", "area"]
+    },
+    {
+      "id": "CLN-003",
+      "type": "true_false",
+      "stem": "The Pacific Ocean is the largest ocean on Earth.",
+      "answer": "True",
+      "explanation": "True is correct because the Pacific Ocean covers more area than any other ocean on Earth.",
+      "bloom": "remember",
+      "difficulty": "easy",
+      "grade": 5,
+      "tags": ["geography", "oceans"]
+    },
+    {
+      "id": "CLN-004",
+      "type": "multiple_choice",
+      "stem": "Which of the following are prime numbers? Select all that apply.",
+      "options": ["2", "9", "17", "21"],
+      "answer": ["A", "C"],
+      "explanation": "A and C are correct: 2 and 17 have no divisors other than 1 and themselves.",
+      "bloom": "apply",
+      "difficulty": "medium",
+      "grade": 6,
+      "tags": ["number-theory", "primes"]
+    },
+    {
+      "id": "CLN-005",
+      "type": "single_choice",
+      "stem": "The diagram shows the water cycle. Which process moves water vapor into the atmosphere?",
+      "options": ["Evaporation", "Condensation", "Precipitation", "Runoff"],
+      "answer": "A",
+      "explanation": "A is correct because evaporation changes liquid water into vapor that rises into the air.",
+      "bloom": "understand",
+      "difficulty": "easy",
+      "grade": 6,
+      "image": {
+        "src": "assets/water-cycle.png",
+        "alt": "Diagram of the water cycle with arrows labelled evaporation, condensation and precipitation"
+      },
+      "tags": ["earth-science", "water-cycle"]
+    },
+    {
+      "id": "CLN-006",
+      "type": "short_answer",
+      "stem": "Explain why a metal spoon becomes warm when it is placed in hot soup.",
+      "answer": "Heat transfers from the soup to the spoon by conduction.",
+      "explanation": "A strong answer mentions conduction and the direction of heat flow from the hotter soup to the cooler spoon.",
+      "bloom": "understand",
+      "difficulty": "medium",
+      "grade": 7,
+      "tags": ["physics", "heat-transfer"]
+    },
+    {
+      "id": "CLN-007",
+      "type": "single_choice",
+      "stem": "Choose the sentence that uses the semicolon correctly.",
+      "options": [
+        "I wanted to go; but it was raining.",
+        "I wanted to go, it was raining.",
+        "I wanted to go; it was raining.",
+        "I wanted to go and it was raining."
+      ],
+      "answer": "C",
+      "explanation": "C is correct because a semicolon joins two independent clauses without a conjunction.",
+      "bloom": "apply",
+      "difficulty": "medium",
+      "grade": 7,
+      "tags": ["grammar", "punctuation"]
+    },
+    {
+      "id": "CLN-008",
+      "type": "single_choice",
+      "stem": "Who was the first President of the United States?",
+      "options": ["George Washington", "Abraham Lincoln", "Thomas Jefferson", "John Adams"],
+      "answer": "A",
+      "explanation": "A is correct because George Washington served as the first president from 1789 to 1797.",
+      "bloom": "remember",
+      "difficulty": "easy",
+      "grade": 5,
+      "tags": ["history", "us-presidents"]
+    }
+  ]
+}

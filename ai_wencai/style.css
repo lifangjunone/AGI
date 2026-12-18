@@ -1,0 +1,45 @@
+@import url("play-base.css");
+
+/* 正式产品壳与内容页：沿用“古人接话局”的演播厅视觉语言。 */
+.site-header{height:76px;display:flex;align-items:center;padding:0 max(24px,5vw);border-bottom:1px solid var(--line);gap:34px;position:relative;z-index:5}
+.brand{display:grid;grid-template-columns:42px auto;grid-template-rows:23px 17px;column-gap:12px;text-decoration:none;color:#fff}
+.seal{grid-row:1/3;width:42px;height:42px;display:grid;place-items:center;border-radius:50% 50% 8px 50%;background:var(--orange);font:700 22px "Songti SC",serif}
+.brand b{font-size:17px}.brand small{color:var(--muted);font-size:11px}
+.main-nav{display:flex;gap:8px;margin:auto}.main-nav a{color:var(--muted);text-decoration:none;padding:10px 15px;border-radius:24px;min-height:44px;display:flex;align-items:center}
+.main-nav a[aria-current]{color:var(--night);background:var(--cream);font-weight:700}
+.collection-count{border:1px solid var(--line);border-radius:24px;min-height:44px;padding:0 15px;display:flex;align-items:center;text-decoration:none;color:var(--white)}
+.collection-count span{display:grid;place-items:center;min-width:27px;height:27px;background:var(--mint);color:var(--night);border-radius:50%;font-weight:800;margin-right:7px}
+#workspace{max-width:1280px;margin:auto;padding:0 36px 100px}.loading{color:var(--muted);padding:80px 0}
+.home-reveal{scroll-margin-top:20px;padding:0 0 70px}.hidden{display:none!important}
+.page-head{padding:72px 0 38px;max-width:900px}.page-head>p{color:var(--mint);font-weight:800;margin:0}.page-head h1{font-size:clamp(36px,5vw,62px);line-height:1.12;letter-spacing:-.045em;margin:8px 0 18px}.page-head>span{display:block;color:var(--muted);font-size:17px;max-width:700px}
+.page-head>a{display:inline-flex;margin-top:22px;min-height:44px;align-items:center;background:var(--cream);color:var(--night);padding:0 18px;border-radius:10px;font-weight:700;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{display:block;min-height:190px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--night-2);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--cream)}.card h3{font-size:21px;margin:22px 0 8px}
+.tag{display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;border-radius:16px;background:rgba(142,227,194,.12);color:var(--mint);font-size:12px;margin:0 7px 5px 0}
+.tag.legend{color:#ffd29f;background:rgba(240,100,59,.14)}.tag.history{color:var(--mint)}.done{float:right;color:var(--mint);font-size:13px}.src{color:var(--muted);font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}.filters button{min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:22px;background:transparent;color:var(--muted);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--cream);color:var(--night);font-weight:700;border-color:var(--cream)}
+.phrase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:18px}
+.box{border:1px solid var(--line);border-radius:18px;background:var(--night-2);padding:24px;margin:14px 0}.phrase{margin:0;min-width:0}
+.phrase .text{font:700 25px/1.5 "Songti SC",serif;color:var(--cream);margin:12px 0 3px}.phrase dl{display:grid;grid-template-columns:5em 1fr;gap:7px 12px;margin:18px 0}.phrase dt{color:var(--mint)}.phrase dd{margin:0;overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 17px;border-radius:11px;border:1px solid var(--orange);background:var(--orange);color:#fff;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;margin:4px 8px 4px 0}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--line)}
+.back{display:inline-flex;min-height:44px;align-items:center;margin:30px 0 10px;color:var(--cream);text-underline-offset:5px}.back:before{content:"←";margin-right:8px}
+.story-sheet,.drill-room{max-width:880px;margin:auto;background:var(--paper);color:var(--ink);padding:clamp(28px,6vw,68px);border-radius:24px}
+.story-sheet h1,.drill-room h1{font-size:clamp(34px,5vw,58px);line-height:1.15;margin:12px 0 18px}.story-sheet p,.drill-room p{font-size:17px;line-height:1.85}.story-sheet h2{font-size:25px;margin-top:36px}
+.story-sheet .quote{font:700 clamp(25px,4vw,40px)/1.5 "Songti SC",serif;color:var(--orange-dark);border-left:5px solid var(--orange);padding-left:20px;margin:28px 0}
+.story-sheet .box,.drill-room .box{background:#f1eadb;border-color:#d8c9ac}.story-sheet .phrase .text{color:var(--orange-dark)}
+.drill-room textarea{width:100%;min-height:120px;border:2px solid #bbc0c9;border-radius:13px;padding:15px;font-size:16px;resize:vertical}
+.line{font-size:22px;font-weight:700;background:var(--cream);border-left:5px solid var(--orange);padding:18px 20px;margin:20px 0}.steps{display:flex;gap:8px;flex-wrap:wrap;padding:0;list-style:none}.steps li{background:#ddece7;border-radius:18px;padding:6px 12px;font-size:14px}
+.choice{display:block;width:100%;text-align:left;padding:15px;margin:10px 0;border:2px solid #d7d8dc;border-radius:12px;background:#fff;font:inherit;cursor:pointer}.choice.right{border-color:#23705a;background:#ddf2e9}.choice.wrong{border-color:#c84625;background:#fae1d7}.warn{border-color:#ec9277!important;background:#fae1d7!important}
+footer{max-width:1280px;margin:auto;padding:28px 36px 48px;color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;gap:6px 24px;border-top:1px solid var(--line)}
+
+@media(max-width:760px){
+  .site-header{height:auto;padding:14px 16px;flex-wrap:wrap;gap:12px}.brand small{display:none}.collection-count{margin-left:auto;padding:0 10px}
+  .main-nav{order:3;width:100%;justify-content:space-between;gap:3px}.main-nav a{padding:8px 10px;font-size:14px}
+  #workspace{padding:0 14px 70px}.page-head{padding:48px 4px 30px}.page-head h1{font-size:40px}.phrase-grid,.grid{grid-template-columns:1fr}
+  .phrase dl{grid-template-columns:1fr}.phrase dt{margin-top:5px}.story-sheet,.drill-room{padding:26px 20px;border-radius:18px}.story-sheet p,.drill-room p{font-size:16px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;padding:3px 3px 9px}.filters button{white-space:nowrap}.btn{min-height:48px}footer{padding:26px 18px 40px}
+}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}

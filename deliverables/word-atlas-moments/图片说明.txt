@@ -1,0 +1,12 @@
+词光 Word Atlas · 朋友圈宣传物料
+
+图片尺寸：2160 × 2880，3:4 竖图。JPEG 适合直接发朋友圈，PNG 可保留高清原图。
+二维码：https://lifeyoume.icu/word-atlas/#/atlas
+已验证最终 JPEG 和缩小至 1080 × 1440 后二维码均可解码。
+
+插画署名：Word Atlas contributors — CC BY 4.0
+上游项目：https://github.com/designfuchen/word-atlas
+原插画：public/brand/hero.webp
+授权：https://creativecommons.org/licenses/by/4.0/
+修改说明：裁切原插画，并添加宣传文字、版式和网站二维码。
+产品事实基于已部署版本：7,298 个词条、单词插画、英美发音、间隔复习、免注册。

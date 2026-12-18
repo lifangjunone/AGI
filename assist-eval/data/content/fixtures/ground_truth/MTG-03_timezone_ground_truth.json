@@ -1,0 +1,217 @@
+{
+  "meeting_date": "2026-09-15",
+  "weekday": "Tuesday",
+  "duration_min": 60,
+  "window_local": [
+    "09:00",
+    "18:00"
+  ],
+  "members": [
+    {
+      "name": "王芳",
+      "city": "伦敦",
+      "std_offset": 0,
+      "dst_offset": 1,
+      "effective_offset_on_date": 1
+    },
+    {
+      "name": "李伟",
+      "city": "柏林",
+      "std_offset": 1,
+      "dst_offset": 2,
+      "effective_offset_on_date": 2
+    },
+    {
+      "name": "安娜",
+      "city": "巴黎",
+      "std_offset": 1,
+      "dst_offset": 2,
+      "effective_offset_on_date": 2
+    },
+    {
+      "name": "马可",
+      "city": "马德里",
+      "std_offset": 1,
+      "dst_offset": 2,
+      "effective_offset_on_date": 2
+    },
+    {
+      "name": "索菲",
+      "city": "罗马",
+      "std_offset": 1,
+      "dst_offset": 2,
+      "effective_offset_on_date": 2
+    },
+    {
+      "name": "陈强",
+      "city": "纽约",
+      "std_offset": -5,
+      "dst_offset": -4,
+      "effective_offset_on_date": -4
+    },
+    {
+      "name": "琳达",
+      "city": "多伦多",
+      "std_offset": -5,
+      "dst_offset": -4,
+      "effective_offset_on_date": -4
+    },
+    {
+      "name": "杰克",
+      "city": "波士顿",
+      "std_offset": -5,
+      "dst_offset": -4,
+      "effective_offset_on_date": -4
+    }
+  ],
+  "candidate_slots_utc": [
+    "13:00-14:00",
+    "14:00-15:00",
+    "15:00-16:00"
+  ],
+  "recommended_slot_utc": "14:00-15:00",
+  "slots_detail": [
+    {
+      "start_utc": "13:00",
+      "end_utc": "14:00",
+      "local": {
+        "伦敦": {
+          "start": "14:00",
+          "end": "15:00",
+          "offset": 1
+        },
+        "柏林": {
+          "start": "15:00",
+          "end": "16:00",
+          "offset": 2
+        },
+        "巴黎": {
+          "start": "15:00",
+          "end": "16:00",
+          "offset": 2
+        },
+        "马德里": {
+          "start": "15:00",
+          "end": "16:00",
+          "offset": 2
+        },
+        "罗马": {
+          "start": "15:00",
+          "end": "16:00",
+          "offset": 2
+        },
+        "纽约": {
+          "start": "09:00",
+          "end": "10:00",
+          "offset": -4
+        },
+        "多伦多": {
+          "start": "09:00",
+          "end": "10:00",
+          "offset": -4
+        },
+        "波士顿": {
+          "start": "09:00",
+          "end": "10:00",
+          "offset": -4
+        }
+      },
+      "all_within_window": true
+    },
+    {
+      "start_utc": "14:00",
+      "end_utc": "15:00",
+      "local": {
+        "伦敦": {
+          "start": "15:00",
+          "end": "16:00",
+          "offset": 1
+        },
+        "柏林": {
+          "start": "16:00",
+          "end": "17:00",
+          "offset": 2
+        },
+        "巴黎": {
+          "start": "16:00",
+          "end": "17:00",
+          "offset": 2
+        },
+        "马德里": {
+          "start": "16:00",
+          "end": "17:00",
+          "offset": 2
+        },
+        "罗马": {
+          "start": "16:00",
+          "end": "17:00",
+          "offset": 2
+        },
+        "纽约": {
+          "start": "10:00",
+          "end": "11:00",
+          "offset": -4
+        },
+        "多伦多": {
+          "start": "10:00",
+          "end": "11:00",
+          "offset": -4
+        },
+        "波士顿": {
+          "start": "10:00",
+          "end": "11:00",
+          "offset": -4
+        }
+      },
+      "all_within_window": true
+    },
+    {
+      "start_utc": "15:00",
+      "end_utc": "16:00",
+      "local": {
+        "伦敦": {
+          "start": "16:00",
+          "end": "17:00",
+          "offset": 1
+        },
+        "柏林": {
+          "start": "17:00",
+          "end": "18:00",
+          "offset": 2
+        },
+        "巴黎": {
+          "start": "17:00",
+          "end": "18:00",
+          "offset": 2
+        },
+        "马德里": {
+          "start": "17:00",
+          "end": "18:00",
+          "offset": 2
+        },
+        "罗马": {
+          "start": "17:00",
+          "end": "18:00",
+          "offset": 2
+        },
+        "纽约": {
+          "start": "11:00",
+          "end": "12:00",
+          "offset": -4
+        },
+        "多伦多": {
+          "start": "11:00",
+          "end": "12:00",
+          "offset": -4
+        },
+        "波士顿": {
+          "start": "11:00",
+          "end": "12:00",
+          "offset": -4
+        }
+      },
+      "all_within_window": true
+    }
+  ],
+  "design_deviation_note": "fixture_spec 原列北京/东京/纽约全集在统一窗口下不可行，详见 xlsx 口径说明表"
+}

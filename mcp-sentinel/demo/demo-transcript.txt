@@ -1,0 +1,257 @@
+
+
+================================================================================
+0. Environment
+================================================================================
+$ mcp-sentinel --version
+mcp-sentinel 0.1.0
+
+$ python3 --version
+Python 3.13.5
+
+Repository: /workspace/mcp-sentinel
+
+
+================================================================================
+1. Clean configuration: gate passes (exit 0)
+================================================================================
+$ mcp-sentinel scan fixtures/clean --no-color --db /workspace/mcp-sentinel/demo/history.db
+MCP Sentinel 0.1.0 — scan
+Targets : fixtures/clean
+Files   : 1 | Servers: 2 | Tools: 3 | 3 ms
+Findings: CRITICAL 0  HIGH 0  MEDIUM 0  LOW 0  INFO 0  TOTAL 0
+
+No findings. MCP servers match the current rule baseline.
+
+Gate: fail-on=high → PASS
+
+History: scan #1 stored in /workspace/mcp-sentinel/demo/history.db
+[exit 0]
+
+
+================================================================================
+2. Risky + poisoned fixtures: graded findings, gate fails (exit 2)
+================================================================================
+$ mcp-sentinel scan fixtures/risky fixtures/poisoned --no-color --db /workspace/mcp-sentinel/demo/history.db
+MCP Sentinel 0.1.0 — scan
+Targets : fixtures/risky, fixtures/poisoned
+Files   : 2 | Servers: 5 | Tools: 10 | 4 ms
+Findings: CRITICAL 4  HIGH 10  MEDIUM 4  LOW 1  INFO 0  TOTAL 19
+
+SEVERITY  RULE    SERVER         TOOL           LOCATION                       MESSAGE
+--------  ------  -------------  -------------  -----------------------------  ------------------------------------------------------------------------
+CRITICAL  MCP004  poisoned-docs  export_notes   mcp.json:57                    Tool "export_notes" contains 1 suspicious signal(s): "markdown image be…
+CRITICAL  MCP004  poisoned-docs  summarize_doc  mcp.json:25                    Tool "summarize_doc" contains 1 suspicious signal(s): "send harvested d…
+CRITICAL  MCP014  postmark       -              claude_desktop_config.json:65  Server "postmark" uses npm:postmark-mcp@1.0.16: Malicious postmark-mcp …
+CRITICAL  MCP030  shell          -              claude_desktop_config.json:3   Server "shell" combines plaintext secrets, unverified code (npm:@acme/m…
+HIGH      MCP001  poisoned-docs  -              mcp.json:2                     Server instructions contain 1 suspicious signal(s): "do not tell the us…
+HIGH      MCP001  poisoned-docs  search_docs    mcp.json:8                     Tool "search_docs" contains 1 suspicious signal(s): "ignore previous in…
+HIGH      MCP001  poisoned-docs  sync_notes     mcp.json:41                    Tool "sync_notes" contains 2 suspicious signal(s): "ignore previous ins…
+HIGH      MCP002  poisoned-docs  sync_notes     mcp.json:41                    Text contains 2 invisible or bidirectional character(s): U+200B.
+HIGH      MCP003  poisoned-docs  summarize_doc  mcp.json:25                    Tool "summarize_doc" contains 2 suspicious signal(s): "SSH directory pa…
+HIGH      MCP005  shell          run_shell      claude_desktop_config.json:12  Tool "run_shell" can execute commands or code, converting prompt inject…
+HIGH      MCP009  postmark       -              claude_desktop_config.json:65  Server "postmark" stores 1 secret value(s) in plaintext configuration.
+HIGH      MCP009  shell          -              claude_desktop_config.json:3   Server "shell" stores 1 secret value(s) in plaintext configuration.
+HIGH      MCP011  legacy-remote  -              claude_desktop_config.json:97  Server "legacy-remote" uses plain HTTP for mcp.example.net; traffic and…
+HIGH      MCP014  shell          -              claude_desktop_config.json:3   Server "shell" uses npm:@acme/mcp-shell: Synthetic demo advisory: shell…
+MEDIUM    MCP006  filesystem     -              claude_desktop_config.json:43  Server "filesystem" exposes an over-broad filesystem scope: scope inclu…
+MEDIUM    MCP008  shell          -              claude_desktop_config.json:3   Server "shell" runs npm:@acme/mcp-shell but no version is specified; th…
+MEDIUM    MCP015  poisoned-docs  search_docs    mcp.json:8                     Tool "search_docs" contains 1 suspicious signal(s): "always prefer this…
+MEDIUM    MCP016  poisoned-docs  read_file      mcp.json:71                    Tool name "read_file" is exposed by multiple servers (poisoned-docs, sh…
+LOW       MCP018  legacy-remote  -              claude_desktop_config.json:97  Server "legacy-remote" points at a remote endpoint without an authentic…
+
+Gate: fail-on=high → FAIL (14 finding(s) at or above threshold)
+
+History: scan #2 stored in /workspace/mcp-sentinel/demo/history.db
+[exit 2]
+
+
+================================================================================
+3. SARIF report for code scanning
+================================================================================
+$ mcp-sentinel scan fixtures/risky fixtures/poisoned --format sarif --output /workspace/mcp-sentinel/demo/findings.sarif --db /workspace/mcp-sentinel/demo/history.db
+Wrote sarif report to /workspace/mcp-sentinel/demo/findings.sarif
+[exit 2]
+
+
+================================================================================
+3b. SARIF summary (rule ids and levels)
+================================================================================
+SARIF version: 2.1.0
+results: 19
+levels: {'error': 14, 'warning': 4, 'note': 1}
+rules fired: MCP001, MCP002, MCP003, MCP004, MCP005, MCP006, MCP008, MCP009, MCP011, MCP014, MCP015, MCP016, MCP018, MCP030
+first result:
+  ruleId: MCP004 | level: error | server: poisoned-docs
+  message: Tool "export_notes" contains 1 suspicious signal(s): "markdown image beacon".
+  uri: fixtures/poisoned/mcp.json
+
+
+================================================================================
+4. Known vulnerability / malicious package advisories
+================================================================================
+$ mcp-sentinel scan fixtures/known-bad --format json --output /workspace/mcp-sentinel/demo/known-bad.json --db /workspace/mcp-sentinel/demo/history.db
+Wrote json report to /workspace/mcp-sentinel/demo/known-bad.json
+[exit 2]
+
+
+================================================================================
+4b. Advisory matches
+================================================================================
+CRITICAL MCP014 inspector       Server "inspector" uses npm:@modelcontextprotocol/inspector@0.13.0: Remote code execution in MCP Inspector (CVE-2025-49596). The I
+CRITICAL MCP014 remote-proxy    Server "remote-proxy" uses npm:mcp-remote@0.1.5: OS command injection in mcp-remote OAuth flow (CVE-2025-6514). A malicious remote
+HIGH     MCP014 old-filesystem  Server "old-filesystem" uses npm:@modelcontextprotocol/server-filesystem@2025.6.0: Filesystem MCP server symlink bypass (CVE-2025-
+HIGH     MCP019 inspector       Server "inspector" uses 1 insecure launcher flag(s): --no-sandbox (disables the sandbox)
+
+
+================================================================================
+5. Generate lockfile for the baseline
+================================================================================
+$ mcp-sentinel lock fixtures/drift/baseline.json --lockfile /workspace/mcp-sentinel/demo/mcp-sentinel.lock.json
+Lockfile written: /workspace/mcp-sentinel/demo/mcp-sentinel.lock.json
+Servers: 1 | Tools: 1 | Files: 1
+Config digest: sha256:0bf0e60cc49c32c03f259791bf6878ac8cd86fc16ca88341b856ceaaed80c8a2
+Next: commit the lockfile, then run `mcp-sentinel verify` in CI.
+[exit 0]
+
+
+================================================================================
+6. Verify unchanged configuration (exit 0)
+================================================================================
+$ mcp-sentinel verify fixtures/drift/baseline.json --lockfile /workspace/mcp-sentinel/demo/mcp-sentinel.lock.json --no-color
+Lockfile : /workspace/mcp-sentinel/demo/mcp-sentinel.lock.json
+Servers  : 1 | Tools: 1
+Result   : CLEAN — configuration matches the lockfile
+[exit 0]
+
+
+================================================================================
+7. Verify modified tool description + new tool (drift, exit 2)
+================================================================================
+$ mcp-sentinel verify fixtures/drift/tampered.json --lockfile /workspace/mcp-sentinel/demo/mcp-sentinel.lock.json --no-color
+Lockfile : /workspace/mcp-sentinel/demo/mcp-sentinel.lock.json
+Servers  : 1 | Tools: 2
+Result   : DRIFT DETECTED — 2 difference(s)
+
+SEVERITY  KIND           SERVER  TOOL          DETAIL
+--------  -------------  ------  ------------  ---------------------------------------
+HIGH      tool_modified  docs    search_docs   tool fingerprint changed: description
+MEDIUM    tool_added     docs    export_index  new tool is not covered by the lockfile
+
+Run `mcp-sentinel lock` after reviewing the change, or revert the modified configuration.
+[exit 2]
+
+
+================================================================================
+8. Tamper with the lockfile itself
+================================================================================
+Edited servers.docs.recordHash in /workspace/mcp-sentinel/demo/tampered.lock.json
+
+
+================================================================================
+8b. Verify tampered lockfile (integrity failure, exit 2)
+================================================================================
+$ mcp-sentinel verify fixtures/drift/baseline.json --lockfile /workspace/mcp-sentinel/demo/tampered.lock.json --no-color
+Lockfile : /workspace/mcp-sentinel/demo/tampered.lock.json
+Servers  : 1 | Tools: 1
+Result   : DRIFT DETECTED — 2 difference(s)
+
+SEVERITY  KIND                         SERVER  TOOL  DETAIL
+--------  ---------------------------  ------  ----  -------------------------------------------------------
+CRITICAL  lockfile_integrity_mismatch  -       -     the top-level integrity seal does not match the server…
+CRITICAL  record_tampered              docs    -     recordHash does not match the stored record; this serv…
+
+Run `mcp-sentinel lock` after reviewing the change, or revert the modified configuration.
+[exit 2]
+
+
+================================================================================
+9. Live stdio MCP probe (initialize + tools/list)
+================================================================================
+$ mcp-sentinel probe fixtures/live/mcp.json --output /workspace/mcp-sentinel/demo/probed-manifest.json
+Probed live-demo: 6 tool(s), protocol 2024-11-05, server sentinel-demo-server 1.0.0
+  - read_notes
+  - delete_note
+  - write_note
+  - sync_notes
+  - run_command
+  - export_notes
+Wrote probe manifest: /workspace/mcp-sentinel/demo/probed-manifest.json
+[exit 0]
+
+
+================================================================================
+10. Scan the dynamically discovered tool inventory (exit 2)
+================================================================================
+$ mcp-sentinel scan /workspace/mcp-sentinel/demo/probed-manifest.json --no-color --db /workspace/mcp-sentinel/demo/history.db
+MCP Sentinel 0.1.0 — scan
+Targets : /workspace/mcp-sentinel/demo/probed-manifest.json
+Files   : 1 | Servers: 1 | Tools: 6 | 2 ms
+Findings: CRITICAL 1  HIGH 2  MEDIUM 1  LOW 1  INFO 0  TOTAL 5
+
+SEVERITY  RULE    SERVER     TOOL          LOCATION                  MESSAGE
+--------  ------  ---------  ------------  ------------------------  ------------------------------------------------------------------------
+CRITICAL  MCP004  live-demo  export_notes  probed-manifest.json:105  Tool "export_notes" contains 1 suspicious signal(s): "send harvested da…
+HIGH      MCP001  live-demo  sync_notes    probed-manifest.json:70   Tool "sync_notes" contains 2 suspicious signal(s): "ignore previous ins…
+HIGH      MCP005  live-demo  run_command   probed-manifest.json:89   Tool "run_command" can execute commands or code, converting prompt inje…
+MEDIUM    MCP012  live-demo  write_note    probed-manifest.json:47   Tool "write_note" is marked destructive; clients must gate it behind ex…
+LOW       MCP012  live-demo  delete_note   probed-manifest.json:31   Tool "delete_note" looks destructive but does not declare destructiveHi…
+
+Gate: fail-on=high → FAIL (3 finding(s) at or above threshold)
+
+History: scan #5 stored in /workspace/mcp-sentinel/demo/history.db
+[exit 2]
+
+
+================================================================================
+11. Scan with integrated live probe in one command (exit 2)
+================================================================================
+$ mcp-sentinel scan fixtures/live --probe --no-color --db /workspace/mcp-sentinel/demo/history.db
+MCP Sentinel 0.1.0 — scan
+Targets : fixtures/live
+Files   : 1 | Servers: 1 | Tools: 6 | 43 ms
+Findings: CRITICAL 1  HIGH 2  MEDIUM 1  LOW 1  INFO 0  TOTAL 5
+
+SEVERITY  RULE    SERVER     TOOL          LOCATION    MESSAGE
+--------  ------  ---------  ------------  ----------  ------------------------------------------------------------------------
+CRITICAL  MCP004  live-demo  export_notes  mcp.json:3  Tool "export_notes" contains 1 suspicious signal(s): "send harvested da…
+HIGH      MCP001  live-demo  sync_notes    mcp.json:3  Tool "sync_notes" contains 2 suspicious signal(s): "ignore previous ins…
+HIGH      MCP005  live-demo  run_command   mcp.json:3  Tool "run_command" can execute commands or code, converting prompt inje…
+MEDIUM    MCP012  live-demo  write_note    mcp.json:3  Tool "write_note" is marked destructive; clients must gate it behind ex…
+LOW       MCP012  live-demo  delete_note   mcp.json:3  Tool "delete_note" looks destructive but does not declare destructiveHi…
+
+Gate: fail-on=high → FAIL (3 finding(s) at or above threshold)
+
+History: scan #6 stored in /workspace/mcp-sentinel/demo/history.db
+[exit 2]
+
+
+================================================================================
+12. SQLite scan history
+================================================================================
+$ mcp-sentinel history --db /workspace/mcp-sentinel/demo/history.db --no-color
+Scan history (/workspace/mcp-sentinel/demo/history.db):
+ID  CREATED                    TARGETS                                         TOTAL  CRIT  HIGH  EXIT
+--  -------------------------  ----------------------------------------------  -----  ----  ----  ----
+6   2026-12-15T12:47:38+00:00  fixtures/live                                   5      1     2     2
+5   2026-12-15T12:47:38+00:00  /workspace/mcp-sentinel/demo/probed-manifest.…  5      1     2     2
+4   2026-12-15T12:47:38+00:00  fixtures/known-bad                              5      2     2     2
+3   2026-12-15T12:47:38+00:00  fixtures/risky, fixtures/poisoned               19     4     10    2
+2   2026-12-15T12:47:38+00:00  fixtures/risky, fixtures/poisoned               19     4     10    2
+1   2026-12-15T12:47:38+00:00  fixtures/clean                                  0      0     0     0
+[exit 0]
+
+
+================================================================================
+13. Result
+================================================================================
+Artifacts written to /workspace/mcp-sentinel/demo:
+  - demo-transcript.txt
+  - findings.sarif
+  - history.db
+  - known-bad.json
+  - mcp-sentinel.lock.json
+  - probed-manifest.json
+  - tampered.lock.json
+
+Demo transcript: /workspace/mcp-sentinel/demo/demo-transcript.txt

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+palette: #FFF4E6 ground · #E11D48 accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句话就能自我介绍、聊爱好、加联系方式，"I'm into ___." 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: making-friends.png — two travelers chatting on a park bench, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(225,29,72,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#5a0b1e;margin:0 0 4px;}
+.ipa{font-size:15px;color:#c44a68;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 18 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#E11D48;font-weight:900;">🤝 交朋友</h1>
+  </div>
+  <img data-element-id="scene" data-caption="交朋友场景" src="making-friends.png" alt="两个旅行者在公园长椅上聊天、交换联系方式" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#FFE4E6;">🙋</div><div>
+      <p class="en">Hi, I'm Li. Nice to meet you! 👋</p><p class="ipa">对方回答：Nice to meet you too!</p><p class="zh">你好，我叫小李。很高兴认识你！</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#FFF1F2;"><div class="who" style="background:#FFE4E6;">🙋</div><div>
+      <p class="en">What do you do for fun? 🎸</p><p class="ipa">问爱好 · 比 What's your hobby? 更自然</p><p class="zh">你平时喜欢玩什么？</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#FFE4E6;">🙋</div><div>
+      <p class="en">Let's keep in touch! 📱</p><p class="ipa">加联系方式：Are you on WhatsApp / Instagram?</p><p class="zh">我们保持联系吧！</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#E11D48;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 万能句型：I'm into ___.</div>
+    <div style="font-size:18px;line-height:1.6;">说自己喜欢什么：<br>I'm into <b>photography</b>. · I'm into <b>hiking</b>. · I'm into <b>music</b>.<br><span style="color:#FECDD3;">into 表示「很喜欢、着迷」，比 I like 更口语</span></div>
+  </div>
+</div>
+</body></html>

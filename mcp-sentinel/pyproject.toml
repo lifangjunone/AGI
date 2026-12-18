@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-sentinel"
+version = "0.1.0"
+description = "Security scanner, lockfile and CI gate for Model Context Protocol (MCP) servers"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+authors = [{ name = "MCP Sentinel" }]
+keywords = ["mcp", "security", "sarif", "audit", "lockfile", "supply-chain"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Topic :: Security",
+]
+
+[project.scripts]
+mcp-sentinel = "mcp_sentinel.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mcp_sentinel = ["data/*.json"]

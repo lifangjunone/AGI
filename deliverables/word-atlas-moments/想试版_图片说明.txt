@@ -1,0 +1,7 @@
+图片尺寸：2160 × 2880；3:4 竖版。二维码在原图与 1080 × 1440 下均已验证。
+插画：Word Atlas contributors — CC BY 4.0
+授权：https://creativecommons.org/licenses/by/4.0/
+上游：https://github.com/designfuchen/word-atlas
+原图：public/atlas/img/whisper.webp、wander.webp、glimpse.webp
+修改：裁切、缩放并重新排版，添加宣传文字和二维码。
+二维码目标：https://lifeyoume.icu/word-atlas/#/atlas

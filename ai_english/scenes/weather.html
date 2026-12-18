@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+category: explore
+palette: #FFF4E6 ground · #0369A1 accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句话就能问天气、问穿衣、应对下雨，"Should I bring ___?" 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: weather-clothes.png — packed suitcase with rain and sun window, no people, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(3,105,161,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#0c3a5a;margin:0 0 4px;}
+.ipa{font-size:15px;color:#3d7fa8;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 37 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#0369A1;font-weight:900;">🌦️ 天气和穿衣</h1>
+  </div>
+  <img data-element-id="scene" data-caption="天气和穿衣场景" src="weather-clothes.png" alt="床上打开的行李箱，窗外一半晴一半下雨" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#E0F2FE;">🙋</div><div>
+      <p class="en">What's the weather like tomorrow? ☀️</p><p class="ipa">weather /ˈweðə/ · 可能听到：It's going to rain. 要下雨</p><p class="zh">明天天气怎么样？</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#F0F9FF;"><div class="who" style="background:#E0F2FE;">🙋</div><div>
+      <p class="en">Do I need a jacket tonight? 🧥</p><p class="ipa">jacket /ˈdʒækɪt/ 外套 · 早晚温差大时常用</p><p class="zh">今晚需要穿外套吗？</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#E0F2FE;">🙋</div><div>
+      <p class="en">It's pouring! Where can I buy an umbrella? ☔</p><p class="ipa">pouring 下大雨 · 毛毛雨：drizzling</p><p class="zh">下大雨了！哪里能买到伞？</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#0369A1;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 万能句型：Should I bring ___?</div>
+    <div style="font-size:18px;line-height:1.6;">出门前问一句：<br>Should I bring <b>a sweater</b>? · Should I bring <b>sunscreen</b>? · Should I bring <b>an umbrella</b>?<br><span style="color:#BAE6FD;">注意：美国用华氏度 °F，大部分国家用摄氏度 °C</span></div>
+  </div>
+</div>
+</body></html>

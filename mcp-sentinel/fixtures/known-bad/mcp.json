@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "remote-proxy": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote@0.1.5", "https://remote.example.net/mcp"]
+    },
+    "inspector": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/inspector@0.13.0", "--no-sandbox"]
+    },
+    "old-filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@2025.6.0", "/home/user/projects"]
+    }
+  }
+}

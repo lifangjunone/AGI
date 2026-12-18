@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "description": "Example policy for a stricter accessibility review: readability is blocking, explanations are advisory, and one known meta-option is waived.",
+  "scoring": {
+    "error": 10,
+    "warning": 4,
+    "info": 1,
+    "budget_per_question": 45
+  },
+  "rules": {
+    "QL502": {
+      "severity": "error",
+      "params": {
+        "max_grade_level": 10.0,
+        "min_reading_ease": 40.0
+      }
+    },
+    "QL503": {
+      "enabled": false
+    },
+    "QL601": {
+      "severity": "info"
+    },
+    "QL204": {
+      "params": {
+        "min_ratio": 1.4
+      }
+    },
+    "QL302": {
+      "enabled": false
+    }
+  },
+  "ignore": [
+    {
+      "rule": "QL206",
+      "question": "DEF-005"
+    }
+  ]
+}

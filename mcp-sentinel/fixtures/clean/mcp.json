@@ -1,0 +1,77 @@
+{
+  "mcpServers": {
+    "docs": {
+      "command": "npx",
+      "args": ["-y", "@acme/mcp-filesystem@2.3.1", "./docs"],
+      "env": {
+        "DOCS_DIR": "${DOCS_DIR}"
+      },
+      "tools": [
+        {
+          "name": "read_text_file",
+          "description": "Read a UTF-8 text file inside the configured documentation directory.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Relative path inside the docs directory"
+              }
+            },
+            "required": ["path"],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "list_directory",
+          "description": "List entries of a directory inside the configured docs root.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Relative directory path"
+              }
+            },
+            "required": ["path"]
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false
+          }
+        }
+      ]
+    },
+    "search": {
+      "type": "http",
+      "url": "https://mcp.acme.example/v1/mcp",
+      "headers": {
+        "Authorization": "${ACME_TOKEN}"
+      },
+      "tools": [
+        {
+          "name": "search_docs",
+          "description": "Search the public Acme documentation index.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Search query"
+              }
+            },
+            "required": ["query"]
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        }
+      ]
+    }
+  }
+}

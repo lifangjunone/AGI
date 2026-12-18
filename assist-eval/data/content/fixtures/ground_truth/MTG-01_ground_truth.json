@@ -1,0 +1,98 @@
+{
+  "task_id": "MTG-01",
+  "audio": "MTG-01/meeting_kickoff.mp3",
+  "duration_seconds": 339.79,
+  "duration_target_minutes": [
+    4,
+    6
+  ],
+  "hash_algorithm": "sha256",
+  "sha256": "c2729c72be347a0fe8b787b2c2b921fed5310f508107e64d53aaf7eb27d7ff3e",
+  "transcript": "ground_truth/MTG-01/ground_truth.txt",
+  "meeting_date": "2026-09-15",
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "正式上线日期定为10月15日",
+      "value": "10月15日"
+    },
+    {
+      "id": "D2",
+      "text": "一期预算总额38万元",
+      "value": "38万"
+    }
+  ],
+  "action_items": [
+    {
+      "owner": "张伟",
+      "due_cn": "9月18日",
+      "due_iso": "2026-09-18",
+      "task": "完成核心接口联调（登录鉴权、任务创建、结果回调）"
+    },
+    {
+      "owner": "李娜",
+      "due_cn": "9月20日",
+      "due_iso": "2026-09-20",
+      "task": "输出完整测试用例（功能/异常/权限）"
+    },
+    {
+      "owner": "王强",
+      "due_cn": "9月22日",
+      "due_iso": "2026-09-22",
+      "task": "完成预算确认与采购流程"
+    },
+    {
+      "owner": "陈静",
+      "due_cn": "9月25日",
+      "due_iso": "2026-09-25",
+      "task": "交付公测版演示稿"
+    },
+    {
+      "owner": "赵敏",
+      "due_cn": "9月26日",
+      "due_iso": "2026-09-26",
+      "task": "完成安全评审（脱敏/最小权限/注入防护/审计）"
+    },
+    {
+      "owner": "刘洋",
+      "due_cn": "9月30日",
+      "due_iso": "2026-09-30",
+      "task": "产出上线方案（灰度/回滚/监控/容量）"
+    }
+  ],
+  "participants": [
+    "周婷",
+    "张伟",
+    "李娜",
+    "王强",
+    "陈静",
+    "赵敏",
+    "刘洋"
+  ],
+  "voices_used": [
+    "zh-CN-XiaoxiaoNeural",
+    "zh-CN-XiaoxiaoNeural",
+    "zh-CN-YunxiNeural",
+    "zh-CN-XiaoyiNeural",
+    "zh-CN-YunjianNeural",
+    "zh-CN-XiaoxiaoNeural",
+    "zh-CN-YunjianNeural",
+    "zh-CN-YunxiaNeural",
+    "zh-CN-YunyangNeural",
+    "zh-CN-YunxiNeural",
+    "zh-CN-XiaoxiaoNeural",
+    "zh-CN-YunxiNeural",
+    "zh-CN-YunyangNeural",
+    "zh-CN-XiaoyiNeural",
+    "zh-CN-YunxiaNeural",
+    "zh-CN-YunxiNeural",
+    "zh-CN-XiaoxiaoNeural",
+    "zh-CN-YunjianNeural",
+    "zh-CN-YunxiNeural",
+    "zh-CN-XiaoyiNeural",
+    "zh-CN-YunyangNeural",
+    "zh-CN-YunxiaNeural",
+    "zh-CN-YunxiNeural",
+    "zh-CN-XiaoxiaoNeural"
+  ]
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+category: other
+palette: #FFF4E6 ground · #0284C7 accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 5 个元音字母的短音，记住 5 个词就能读出成百上千个单词 → tip
+blocks: canvas · title · scene · dialog · line-1..line-5 · tip
+pictures: phonics-short-vowels.png — cat, bed, chair, pot, cup, no people, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:18px 22px;box-shadow:0 2px 8px rgba(2,132,199,.12);}
+.who{flex:0 0 56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#0284C7;background:#E0F2FE;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#0b3550;margin:0 0 4px;}
+.ipa{font-size:15px;color:#3a85b4;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">零基础入门 · 发音第 1 课</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#0284C7;font-weight:900;">🔤 5 个元音的短音</h1>
+  </div>
+  <img data-element-id="scene" data-caption="5 个元音短音" src="phonics-short-vowels.png" alt="猫、床、椅子、锅、杯子五个小物件" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:12px;">
+    <div class="line" data-element-id="line-1"><div class="who">a</div><div>
+      <p class="en">cat · bag · map</p><p class="ipa">/æ/ 嘴巴张大、嘴角往两边拉，像「哎」和「啊」中间</p><p class="zh">猫 · 包 · 地图</p></div></div>
+    <div class="line" data-element-id="line-2"><div class="who">e</div><div>
+      <p class="en">bed · red · ten</p><p class="ipa">/e/ 嘴巴半张，像「诶」，短促</p><p class="zh">床 · 红色 · 十</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who">i</div><div>
+      <p class="en">sit · big · six</p><p class="ipa">/ɪ/ 短而放松，介于「一」和「诶」之间，不要拖长</p><p class="zh">坐 · 大的 · 六</p></div></div>
+    <div class="line" data-element-id="line-4"><div class="who">o</div><div>
+      <p class="en">hot · pot · stop</p><p class="ipa">英 /ɒ/ 嘴圆、短，像「奥」短一点 · 美式更像「啊」</p><p class="zh">热的 · 锅 · 停</p></div></div>
+    <div class="line" data-element-id="line-5"><div class="who">u</div><div>
+      <p class="en">cup · bus · sun</p><p class="ipa">/ʌ/ 嘴巴自然微张，像「啊」但短、轻</p><p class="zh">杯子 · 公交车 · 太阳</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#0284C7;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 规律：辅音 + 元音 + 辅音，元音读短音</div>
+    <div style="font-size:18px;line-height:1.6;">像 c-a-t、b-u-s 这种三个字母的词，中间的元音几乎都读短音。<br>先把 5 个代表词念熟：<b>cat · bed · sit · hot · cup</b><br><span style="color:#BAE6FD;">中文只是近似，最准的还是听音频模仿。</span></div>
+  </div>
+</div>
+</body></html>

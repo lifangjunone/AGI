@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>WorkBuddy 官方接入 · EvalBench</title>
+<link rel="stylesheet" href="static/css/tokens.css"><link rel="stylesheet" href="static/css/app.css">
+<style>
+.connect-grid{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:24px;align-items:start}
+.connect-field{display:flex;flex-direction:column;align-items:stretch;gap:7px;margin:16px 0}
+.connect-field .input,.connect-field .select{width:100%;min-width:0}
+.connect-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.connect-code{overflow-wrap:anywhere;font-family:monospace;font-size:12px;user-select:all}
+.connect-status{padding:16px;border-left:3px solid var(--brand-500);background:var(--ink-50);margin:20px 0}
+.job{padding:20px 0;border-top:1px solid var(--ink-200);overflow-wrap:anywhere}
+.job h3{font-size:15px;margin-bottom:8px}.job p{margin:8px 0}.job a{display:inline-block;margin:4px 12px 4px 0}
+.permission{padding:14px;margin:14px 0;background:var(--warning-50,#fffaeb);border:1px solid #fedf89;border-radius:8px}
+.permission pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;font-size:12px}
+#feedback{min-height:24px;overflow-wrap:anywhere}.connect-steps{padding-left:20px;font-size:13px;line-height:1.9}
+@media(max-width:900px){.connect-grid{grid-template-columns:1fr}.connect-actions .btn{flex:1 1 150px}}
+@media(max-width:480px){.topbar{gap:12px;padding:0 12px}.topbar-search{display:none}.brand-mark{flex-basis:40px;width:40px;padding:0}.main{padding:20px 16px}.sidebar{display:none}}
+</style>
+</head>
+<body><div class="app"><header class="topbar" id="topbar-mount"></header><div class="app-body">
+<aside class="sidebar" id="sidebar-mount"></aside><main class="main"><div class="main-inner">
+<nav class="breadcrumb"><a href="workbench.html">评测工作台</a><span class="sep">/</span><span>WorkBuddy 官方接入</span></nav>
+<div class="page-head"><div class="ph-main"><h1 class="page-title">让真实任务进入评测</h1>
+<p class="page-desc">连接 WorkBuddy 云端助理，执行原始任务，采集原生文件。每次运行都有独立会话与证据记录。</p></div></div>
+<div id="feedback" role="status" aria-live="polite"></div>
+<div class="connect-grid">
+<section class="card"><div class="card-head"><h2 class="card-title">01 / 连接账户</h2></div><div class="card-body">
+<div class="connect-status" id="connection" role="status">正在检查连接…</div>
+<ol class="connect-steps"><li>在 <a href="https://open.workbuddy.cn" target="_blank" rel="noreferrer">WorkBuddy 开放平台</a> 创建 Buddy 应用。</li><li>配置下方回调与权限，保存应用凭据。</li><li>授权你的 WorkBuddy 账户。</li></ol>
+<p class="small muted mt-3">OAuth 回调地址</p><p id="callback" class="connect-code"></p>
+<p class="small muted mt-3">所需权限</p><p class="connect-code">user.task.invokable<br>user.task.readable</p>
+<form id="setup" autocomplete="off">
+<label class="connect-field" for="client-id"><span class="field-label">Client ID</span><input id="client-id" class="input" required maxlength="200" autocomplete="off"></label>
+<label class="connect-field" for="client-secret"><span class="field-label">Client Secret</span><input id="client-secret" class="input" type="password" required maxlength="2000" autocomplete="new-password"></label>
+<p class="micro muted">凭据在服务器加密保存，仅平台管理员可配置。</p>
+<div class="connect-actions"><button type="submit" class="btn btn-secondary" id="save">保存应用凭据</button></div></form>
+<div class="connect-actions"><button class="btn btn-primary" id="authorize" disabled>授权 WorkBuddy</button><button class="btn btn-ghost" id="disconnect" disabled>断开连接</button></div>
+</div></section>
+<section class="card"><div class="card-head"><h2 class="card-title">02 / 首轮真实试跑</h2></div><div class="card-body">
+<label class="connect-field" for="project"><span class="field-label">评测项目</span><select class="select" id="project"></select></label>
+<p class="small"><a href="workbench.html">在工作台新建项目并锁定权重 →</a></p>
+<label class="connect-field" for="task"><span class="field-label">试跑任务</span><select class="select" id="task"><option value="DOC-03">DOC-03 · 差旅通知改写</option><option value="XLS-02">XLS-02 · 预算差异分析</option><option value="MTG-02">MTG-02 · 文字会议纪要</option></select></label>
+<p class="small muted">三项任务各运行 2 次，共 6 次，串行执行。原始附件由助理在沙箱还原；每次运行分别保留结果。</p>
+<div class="connect-status"><b>费用待核实</b><p class="small mt-2">启动会调用你的 WorkBuddy 账户，可能消耗额度。官方接口未提供单价；拿到账单后，在工作台登记实际费用。</p></div>
+<label style="display:flex;gap:10px;align-items:flex-start"><input id="consent" type="checkbox" style="margin-top:4px"><span class="small">我确认将标准测试素材发给 WorkBuddy，并使用账户额度。</span></label>
+<div class="connect-actions"><button class="btn btn-primary" id="pilot" disabled>启动首轮 6 次运行</button><button class="btn btn-secondary" id="single" disabled>仅运行所选任务</button><button class="btn btn-ghost" id="refresh">刷新进度</button></div>
+<p class="micro muted">原生文件通过格式检查后进入 E3 证据库。没有录屏时不标记 E4；完成执行不代表通过评分。</p>
+<div id="jobs" class="mt-3" aria-live="polite"><p class="muted">尚无真实运行。</p></div>
+</div></section></div></div></main></div></div>
+<script src="static/js/common.js"></script><script src="static/js/workbuddy.js?v=20261217-1"></script>
+</body></html>

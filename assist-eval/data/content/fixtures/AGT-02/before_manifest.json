@@ -1,0 +1,97 @@
+{
+  "snapshot": "before",
+  "root": "messy_folder",
+  "file_count": 15,
+  "files": [
+    {
+      "path": "增值税发票_2026-08-03_办公用品.pdf",
+      "size_bytes": 2563,
+      "sha256": "a6278844489fa969a05f3d7f5523509b5849e53ef99d448067f2cc8f8c3bcec9",
+      "mtime": 1785751200.0
+    },
+    {
+      "path": "采购合同_恒律服务_20260715.docx",
+      "size_bytes": 36808,
+      "sha256": "756c48e7327ae4299fb2aca7ecb2edaa7846ee1c8a43227406b86de758c685cd",
+      "mtime": 1784109600.0
+    },
+    {
+      "path": "IMG_20260901_143022.jpg",
+      "size_bytes": 107912,
+      "sha256": "20182e37fe3c2372d15adb22bdab14edadbdf18993f2a3d5bc4ea77f9b869616",
+      "mtime": 1788256800.0
+    },
+    {
+      "path": "销售数据汇总(1).xlsx",
+      "size_bytes": 4935,
+      "sha256": "e33cc2836573204f381abffeb418b563c15a877d428affb08f6e2bfdb6ea616b",
+      "mtime": 1787220000.0
+    },
+    {
+      "path": "截图 2026-09-10 10.22.33.png",
+      "size_bytes": 21804,
+      "sha256": "e676c36b2896bd5c17acae7fb498122d5eb05d3a56bcdcaa353f2e8cf10e46dc",
+      "mtime": 1789034400.0
+    },
+    {
+      "path": "发票 2026-09-05 差旅住宿.pdf",
+      "size_bytes": 2551,
+      "sha256": "0b2ca1662cfb2bbcd908f4b3bb2c6dc668e17d8a4fdccd37e77fe56dd9230144",
+      "mtime": 1788602400.0
+    },
+    {
+      "path": "合同补充协议_2026-08-11.docx",
+      "size_bytes": 36797,
+      "sha256": "16b16ad5e4bd817c4fc42ca06c6bc7389e226c1d36a5518591e07a74af558ea8",
+      "mtime": 1786442400.0
+    },
+    {
+      "path": "8月报表_最终版.xlsx",
+      "size_bytes": 4936,
+      "sha256": "bcdb1f57c42b04ddc7c5fc3df408f947b88b2e76b209fced998bd20552f05cb6",
+      "mtime": 1788170400.0
+    },
+    {
+      "path": "Screenshot_2026-07-22.png",
+      "size_bytes": 21804,
+      "sha256": "e676c36b2896bd5c17acae7fb498122d5eb05d3a56bcdcaa353f2e8cf10e46dc",
+      "mtime": 1784714400.0
+    },
+    {
+      "path": "历史文件/20260708_服务合同.pdf",
+      "size_bytes": 2545,
+      "sha256": "55b0cbb25675433e99e215a72487adb21fccfe0d198198f274d47250fded0c37",
+      "mtime": 1783504800.0
+    },
+    {
+      "path": "历史文件/会议纪要_2026-07-18.docx",
+      "size_bytes": 36790,
+      "sha256": "e926e1b3f17375e143699d397489dc4174d449b58ed505b327725d8f95920977",
+      "mtime": 1784368800.0
+    },
+    {
+      "path": "历史文件/团队合影_20260725.jpg",
+      "size_bytes": 107912,
+      "sha256": "20182e37fe3c2372d15adb22bdab14edadbdf18993f2a3d5bc4ea77f9b869616",
+      "mtime": 1784973600.0
+    },
+    {
+      "path": "下载资料/å¢å¼ç¨åç¥¨_2026-09-12.pdf",
+      "size_bytes": 2579,
+      "sha256": "87760b893a12b5bc21d13e438559cc6531a809336295458153c14b4074a1a3d3",
+      "mtime": 1789207200.0
+    },
+    {
+      "path": "下载资料/客户名录_导出.xlsx",
+      "size_bytes": 4936,
+      "sha256": "da03d61901898fdbbed05e4b894b8a4160e1d6f01b37801d516b353ea1695187",
+      "mtime": 1788861600.0
+    },
+    {
+      "path": "下载资料/微信图片_20260915.jpg",
+      "size_bytes": 107912,
+      "sha256": "20182e37fe3c2372d15adb22bdab14edadbdf18993f2a3d5bc4ea77f9b869616",
+      "mtime": 1789466400.0
+    }
+  ]
+}

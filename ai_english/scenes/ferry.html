@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+category: transport
+palette: #FFF4E6 ground · #0369A1 accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句话就能买船票、问班次、应对晕船，"When does the next ___ leave?" 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: ferry-cruise.png — harbor pier with ferry and ticket kiosk, no people, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(3,105,161,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#0c3a5a;margin:0 0 4px;}
+.ipa{font-size:15px;color:#3d7fa8;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 44 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#0369A1;font-weight:900;">⛴️ 游船和轮渡</h1>
+  </div>
+  <img data-element-id="scene" data-caption="游船和轮渡场景" src="ferry-cruise.png" alt="港口码头停着渡轮，旁边是售票亭" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#E0F2FE;">🙋</div><div>
+      <p class="en">When does the next ferry leave? ⛴️</p><p class="ipa">ferry /ˈferi/ 渡轮 · 末班船：the last ferry</p><p class="zh">下一班渡轮几点开？</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#F0F9FF;"><div class="who" style="background:#E0F2FE;">🙋</div><div>
+      <p class="en">Which pier does it leave from? ⚓</p><p class="ipa">pier /pɪə/ 码头 · 登船：boarding · 几点开始登船：What time is boarding?</p><p class="zh">从哪个码头出发？</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#E0F2FE;">🙋</div><div>
+      <p class="en">I feel seasick. Do you have anything for it? 🤢</p><p class="ipa">seasick /ˈsiːsɪk/ 晕船 · 晕车：carsick</p><p class="zh">我晕船了，有什么药吗？</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#0369A1;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 万能句型：When does the next ___ leave?</div>
+    <div style="font-size:18px;line-height:1.6;">问下一班什么时候走：<br>When does the next <b>boat</b> leave? · …the next <b>bus</b>? · …the next <b>tour</b>?<br><span style="color:#BAE6FD;">晕船小技巧：坐船中间、看远处的海平线</span></div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+palette: #FFF4E6 ground · #4338CA accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句话就能坐车打车，"Does this go to ___?" 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: transport-ticket.png — subway ticket window, train and taxi, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(67,56,202,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#1e1b5a;margin:0 0 4px;}
+.ipa{font-size:15px;color:#5b55b8;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 8 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#4338CA;font-weight:900;">🚇 交通出行</h1>
+  </div>
+  <img data-element-id="scene" data-caption="交通出行场景" src="transport-ticket.png" alt="地铁站售票窗口，游客买票" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#E0E7FF;">🙋</div><div>
+      <p class="en">One ticket to downtown, please. 🎫</p><p class="ipa">ticket /ˈtɪkɪt/ · 往返票：a return ticket（美 round-trip）</p><p class="zh">一张去市中心的票，谢谢。</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#EEF2FF;"><div class="who" style="background:#E0E7FF;">🙋</div><div>
+      <p class="en">Does this train go to the airport?</p><p class="ipa">坐公交就把 train 换成 bus</p><p class="zh">这趟车去机场吗？</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#E0E7FF;">🙋</div><div>
+      <p class="en">To this address, please. 🚕</p><p class="ipa">address /əˈdres/ · 打车时把手机上的地址给司机看</p><p class="zh">请到这个地址。</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#4338CA;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 万能句型：Does this go to ___?</div>
+    <div style="font-size:18px;line-height:1.6;">上车前确认一下：<br>Does this go to <b>the museum</b>? · Does this go to <b>the station</b>? · Does this go to <b>my hotel</b>?<br><span style="color:#C7D2FE;">想下车：Can you stop here, please?</span></div>
+  </div>
+</div>
+</body></html>

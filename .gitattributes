@@ -1,0 +1,5 @@
+# PDF fixtures are binary documents; preserve bytes and avoid text diff parsing.
+*.pdf binary
+
+# Evaluation CSV fixtures intentionally use CRLF; preserve their recorded bytes.
+assist-eval/data/content/fixtures/**/*.csv -text whitespace=cr-at-eol

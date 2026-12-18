@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121d3a">
+  <title>古人接话局 · 出口成章</title>
+  <link rel="stylesheet" href="../play-base.css">
+</head>
+<body>
+  <a class="skip" href="#playground">跳到今日接话</a>
+  <header class="topbar">
+    <a class="brand" href="#"><span>章</span><b>古人接话局</b><small>出口成章</small></a>
+    <nav aria-label="主导航">
+      <a class="active" href="#">今日一局</a>
+      <a href="#">话术牌</a>
+      <a href="#">练习册</a>
+    </nav>
+    <button class="collection" type="button" aria-label="查看已收集的话术牌"><span>12</span> 张已收</button>
+  </header>
+
+  <main id="playground" tabindex="-1">
+    <section class="show-head">
+      <div class="round"><span>今日</span><b>01</b></div>
+      <div>
+        <p>办公室窗边 · 同事突然感叹</p>
+        <h1>这句话，<br>你怎么接？</h1>
+      </div>
+      <aside><span>本局目标</span><b>不扫兴，还显得会说话</b></aside>
+    </section>
+
+    <section class="stage" aria-labelledby="scene-title">
+      <div class="stage-lights" aria-hidden="true"></div>
+      <div class="person colleague" aria-hidden="true">
+        <span class="head"></span><span class="body"></span>
+        <small>同事</small>
+      </div>
+      <div class="scene">
+        <p id="scene-title">窗外正下着今年第一场雪。</p>
+        <blockquote>“哇，这雪下得，<br>跟撒了一地面粉似的。”</blockquote>
+      </div>
+      <div class="person you" aria-hidden="true">
+        <span class="head"></span><span class="body"></span>
+        <small>你</small>
+      </div>
+    </section>
+
+    <section class="answer-zone" aria-labelledby="answer-title">
+      <div class="answer-intro">
+        <span>轮到你了</span>
+        <h2 id="answer-title">先凭直觉接一句</h2>
+        <p>没有标准答案。选一个你真会说出口的，或者自己写。</p>
+      </div>
+      <div class="answer-options" role="group" aria-label="接话选项">
+        <button class="answer" data-answer="honest" type="button">
+          <span>A</span><b>“确实，白花花一片。”</b>
+        </button>
+        <button class="answer" data-answer="clever" type="button">
+          <span>B</span><b>“面粉也挺像，不过更像漫天柳絮。”</b>
+        </button>
+        <button class="answer" data-answer="showoff" type="button">
+          <span>C</span><b>“你应该说‘未若柳絮因风起’。”</b>
+        </button>
+      </div>
+      <button class="write-own" id="write-own" type="button">我想自己接一句</button>
+      <div class="own-box" id="own-box" hidden>
+        <label for="own-answer">你的接话</label>
+        <textarea id="own-answer" placeholder="不用文绉绉，就写你会自然说出口的话"></textarea>
+        <button id="submit-own" type="button">就这么说</button>
+      </div>
+    </section>
+
+    <section class="reveal" id="reveal" aria-live="polite" hidden>
+      <div class="result-strip">
+        <span id="result-mark">接住了</span>
+        <p id="result-copy">你没有扫兴。再添一点动态，画面会更活。</p>
+      </div>
+      <div class="challenger">
+        <div class="portrait" aria-hidden="true">
+          <span class="hair"></span><span class="face"></span><span class="robe"></span>
+          <i>谢</i>
+        </div>
+        <div class="challenger-copy">
+          <p>古人踢馆 · 谢道韫</p>
+          <h2>她只换了一个比喻，<br>就被记了一千六百年。</h2>
+          <blockquote>“未若柳絮因风起。”</blockquote>
+          <small>没有说别人错，只用“未若”轻轻接过来；不仅比白色，更比出了雪飘动的样子。</small>
+        </div>
+      </div>
+      <div class="move-card">
+        <div class="card-face">
+          <span class="card-type">今日话术牌</span>
+          <b>先认下，再升级</b>
+          <p>“你这个说法也挺像。<br>不过不如说是……”</p>
+          <small>适合：别人打了个不够妙、但不必否定的比方</small>
+        </div>
+        <div class="card-action">
+          <p><b>你学到的不是一句诗，</b><br>而是一种不让人难堪的接话方式。</p>
+          <button id="collect-card" type="button">收下这张牌</button>
+          <span id="collect-status" role="status"></span>
+        </div>
+      </div>
+      <a class="next-round" href="#">下一局：朋友说自己胖了，该怎么接？</a>
+    </section>
+  </main>
+
+  <script src="play.js"></script>
+</body>
+</html>

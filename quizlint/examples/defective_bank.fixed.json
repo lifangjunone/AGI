@@ -1,0 +1,150 @@
+{
+  "title": "Grade 6 Science — corrected edition of the defective demo bank",
+  "language": "en",
+  "grade": 6,
+  "metadata": {
+    "author": "QuizLint fixture team",
+    "purpose": "The repaired version of defective_bank.json; should score 100/100",
+    "license": "CC0-1.0"
+  },
+  "questions": [
+    {
+      "id": "DEF-001",
+      "type": "single_choice",
+      "stem": "Which planet is known as the Red Planet?",
+      "options": ["Mars", "Venus", "Jupiter", "Mercury"],
+      "answer": "A",
+      "explanation": "A is correct because iron oxide dust gives Mars its reddish colour.",
+      "bloom": "remember",
+      "difficulty": "easy",
+      "grade": 6,
+      "tags": ["astronomy"]
+    },
+    {
+      "id": "DEF-002",
+      "type": "single_choice",
+      "stem": "Which observation supported the heliocentric model of the Solar System?",
+      "options": [
+        "The phases of Venus",
+        "The colour of Mars",
+        "The number of Earth's moons",
+        "The temperature of the Sun"
+      ],
+      "answer": "A",
+      "explanation": "A is correct because the phases of Venus are explained by a heliocentric model.",
+      "bloom": "understand",
+      "difficulty": "medium",
+      "grade": 7,
+      "tags": ["astronomy", "history-of-science"]
+    },
+    {
+      "id": "DEF-003",
+      "type": "single_choice",
+      "stem": "Which city is the capital of France?",
+      "options": ["Paris", "London", "Berlin", "Madrid"],
+      "answer": "A",
+      "explanation": "A is correct because Paris is the capital of France.",
+      "bloom": "remember",
+      "difficulty": "easy",
+      "grade": 5,
+      "image": {
+        "src": "assets/france-map.png",
+        "alt": "Map of Europe with France highlighted and Paris marked"
+      },
+      "tags": ["geography"]
+    },
+    {
+      "id": "DEF-004",
+      "type": "single_choice",
+      "stem": "Which process moves water vapour into the atmosphere?",
+      "options": ["Evaporation", "Condensation", "Precipitation", "Runoff"],
+      "answer": "A",
+      "explanation": "A is correct because evaporation turns liquid water into vapour that rises.",
+      "bloom": "understand",
+      "difficulty": "easy",
+      "grade": 6,
+      "tags": ["earth-science"]
+    },
+    {
+      "id": "DEF-005",
+      "type": "multiple_choice",
+      "stem": "Which colour absorbs the most light?",
+      "options": ["Red", "Green", "Blue", "Black"],
+      "answer": "D",
+      "explanation": "D is correct because black absorbs the most visible light.",
+      "bloom": "remember",
+      "difficulty": "easy",
+      "grade": 6,
+      "tags": ["physics", "light"]
+    },
+    {
+      "id": "DEF-006",
+      "type": "single_choice",
+      "stem": "Which statement about photosynthesis is correct?",
+      "options": [
+        "Plants use sunlight to make food",
+        "Animals make food from sunlight",
+        "Fungi absorb sunlight",
+        "Plants absorb water through roots"
+      ],
+      "answer": "A",
+      "explanation": "A is correct because plants use light energy to make food.",
+      "bloom": "understand",
+      "difficulty": "easy",
+      "grade": 7,
+      "tags": ["biology", "plants"]
+    },
+    {
+      "id": "DEF-007",
+      "type": "single_choice",
+      "stem": "Which city is the capital of Japan?",
+      "options": ["Tokyo", "Osaka", "Kyoto", "Nagoya"],
+      "answer": "A",
+      "explanation": "A is correct because Tokyo is the capital of Japan.",
+      "bloom": "remember",
+      "difficulty": "easy",
+      "grade": 5,
+      "image": {
+        "src": "assets/japan-map.png",
+        "alt": "Map of Japan with Tokyo marked on the eastern coast"
+      },
+      "tags": ["geography"]
+    },
+    {
+      "id": "DEF-008",
+      "type": "single_choice",
+      "stem": "Which layer of the atmosphere contains the ozone that absorbs ultraviolet radiation?",
+      "options": ["Stratosphere", "Troposphere", "Mesosphere", "Thermosphere"],
+      "answer": "A",
+      "explanation": "A is correct because the stratosphere contains ozone that blocks ultraviolet radiation.",
+      "bloom": "remember",
+      "difficulty": "medium",
+      "grade": 7,
+      "tags": ["earth-science", "atmosphere"]
+    },
+    {
+      "id": "DEF-009",
+      "type": "single_choice",
+      "stem": "Which instrument is most useful for measuring the temperature of a liquid?",
+      "options": ["Thermometer", "Ruler", "Scale", "Clock"],
+      "answer": "A",
+      "explanation": "A is correct because a thermometer measures temperature directly.",
+      "bloom": "apply",
+      "difficulty": "easy",
+      "grade": 7,
+      "tags": ["physics", "measurement"]
+    },
+    {
+      "id": "DEF-010",
+      "type": "single_choice",
+      "stem": "Which unit is used to measure temperature in the metric system?",
+      "options": ["Celsius", "Fahrenheit", "Kelvin", "Meters"],
+      "answer": "A",
+      "explanation": "A is correct because Celsius is the metric unit for temperature.",
+      "bloom": "remember",
+      "difficulty": "easy",
+      "grade": 6,
+      "tags": ["physics", "measurement"]
+    }
+  ]
+}

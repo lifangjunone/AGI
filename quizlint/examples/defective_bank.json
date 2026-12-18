@@ -1,0 +1,188 @@
+{
+  "title": "Defective demo bank — every rule should fire",
+  "language": "en",
+  "grade": 6,
+  "metadata": {
+    "author": "QuizLint fixture team",
+    "purpose": "Synthetic bank with known defects; used by tests and the 5-minute demo",
+    "license": "CC0-1.0"
+  },
+  "questions": [
+    {
+      "id": "DEF-001",
+      "type": "single_choice",
+      "stem": "Which planet is known as the Red Planet?",
+      "options": ["Mars", "Venus", "Jupiter", "Mercury"],
+      "bloom": "remember",
+      "difficulty": "easy",
+      "grade": 6,
+      "tags": ["astronomy"]
+    },
+    {
+      "id": "DEF-002",
+      "type": "single_choice",
+      "stem": "Which of the following is not a reason that scientists did not accept the heliocentric model?",
+      "options": [
+        "The phases of Venus",
+        "The colour of Mars",
+        "The number of Earth's moons",
+        "The temperature of the Sun"
+      ],
+      "answer": "E",
+      "explanation": "Option B is correct because the phases of Venus support the model.",
+      "bloom": "understand",
+      "difficulty": "medium",
+      "grade": 7,
+      "tags": ["astronomy", "history-of-science"]
+    },
+    {
+      "id": "DEF-003",
+      "type": "single_choice",
+      "stem": "Many students often think that the capital of France is which city?",
+      "options": ["Paris", "London", "Berlin", "Madrid"],
+      "answer": "Paris, Texas",
+      "explanation": "A is correct because Paris is the capital of France.",
+      "bloom": "remember",
+      "difficulty": "easy",
+      "grade": 6,
+      "image": {
+        "src": "assets/europe-map.png",
+        "alt": "picture"
+      },
+      "tags": ["geography"]
+    },
+    {
+      "id": "DEF-004",
+      "type": "single_choice",
+      "stem": "According to the above, which statement is correct?",
+      "options": [
+        "Water freezes at 0 C",
+        "Water boils at 50 C",
+        "Ice sinks in water",
+        "Steam is colder than ice"
+      ],
+      "answer": ["A", "B"],
+      "explanation": "Option C is correct.",
+      "bloom": "understand",
+      "difficulty": "easy",
+      "grade": 6,
+      "tags": ["physics", "water"]
+    },
+    {
+      "id": "DEF-005",
+      "type": "multiple_choice",
+      "stem": "Which colour absorbs the most light?",
+      "options": ["Red", "Green", "Blue", "Black"],
+      "answer": ["A", "A"],
+      "explanation": "Because.",
+      "bloom": "mastery",
+      "difficulty": "easy",
+      "grade": 6,
+      "tags": ["physics", "light"]
+    },
+    {
+      "id": "DEF-005",
+      "type": "single_choice",
+      "stem": "Which statement about photosynthesis is correct?",
+      "options": [
+        "Plants use sunlight to make food",
+        "plants use sunlight to make food",
+        "Animals make food from sunlight",
+        "Fungi absorb sunlight",
+        "All of the above"
+      ],
+      "answer": "A",
+      "explanation": "A is correct because plants use light energy to make food.",
+      "bloom": "understand",
+      "difficulty": "easy",
+      "grade": 7,
+      "tags": ["biology", "plants"]
+    },
+    {
+      "id": "DEF-007",
+      "type": "single_choice",
+      "stem": "Which city is the capital of France?",
+      "options": ["Paris", "Paris, France", "Lyon", "Nice"],
+      "answer": "A",
+      "explanation": "A is correct because Paris is the capital.",
+      "bloom": "remember",
+      "difficulty": "easy",
+      "grade": 5,
+      "image": {
+        "src": "assets/france-map.png",
+        "alt": ""
+      },
+      "tags": ["geography"]
+    },
+    {
+      "id": "DEF-008",
+      "type": "single_choice",
+      "stem": "Notwithstanding the considerable heterogeneity characterizing contemporary atmospheric stratification, anthropogenic amplification of radiative forcing constitutes the predominant mechanism underlying observed meteorological perturbations, and the layer that contains the ozone absorbing ultraviolet radiation is which of the following?",
+      "options": [
+        "Stratospheric ozone absorption",
+        "A copper trumpet",
+        "The month of March",
+        "A sour lemon"
+      ],
+      "answer": "A",
+      "explanation": "A is correct because ozone absorbs ultraviolet radiation.",
+      "bloom": "remember",
+      "difficulty": "hard",
+      "grade": 6,
+      "tags": ["earth-science", "atmosphere"]
+    },
+    {
+      "id": "DEF-009",
+      "type": "single_choice",
+      "stem": "Evaluate which instrument is most useful for measuring the temperature of a liquid, and justify your choice.",
+      "options": ["Thermometer", "Ruler", "Scale", "Clock"],
+      "answer": "A",
+      "explanation": "A is correct because a thermometer measures temperature.",
+      "bloom": "remember",
+      "difficulty": "medium",
+      "grade": 2,
+      "tags": ["physics", "measurement"]
+    },
+    {
+      "type": "single_choice",
+      "stem": "Temperature units",
+      "options": ["Celsius", ""],
+      "answer": "A",
+      "explanation": "A is correct because Celsius is a temperature unit.",
+      "bloom": "apply",
+      "difficulty": "easy",
+      "grade": 6,
+      "tags": ["physics", "measurement"]
+    },
+    {
+      "id": "DEF-011",
+      "type": "single_choice",
+      "stem": "Which planet is known as the Red Planet?",
+      "options": ["Mars", "Venus", "Jupiter", "Mercury"],
+      "answer": "A",
+      "explanation": "A is correct because Mars appears red.",
+      "bloom": "remember",
+      "difficulty": "easy",
+      "grade": 6,
+      "tags": ["astronomy"]
+    },
+    "This item was pasted as plain text instead of a question object.",
+    {
+      "id": "DEF-012",
+      "type": "single_choice",
+      "stem": "Which of the following is not a reason that researchers did not accept the heliocentric model?",
+      "options": [
+        "The phases of Venus",
+        "The colour of Mars",
+        "The number of Earth's moons",
+        "The temperature of the Sun"
+      ],
+      "answer": "A",
+      "explanation": "A is correct because the phases of Venus support the model.",
+      "bloom": "understand",
+      "difficulty": "medium",
+      "grade": 7,
+      "tags": ["astronomy", "history-of-science"]
+    }
+  ]
+}

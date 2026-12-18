@@ -4,6 +4,11 @@ LifeYouMe 的统一模型接入、路由、托管、计量与分发平台。第�
 OpenAI-compatible Chat Gateway 和 CPU 自托管中文 TTS，并为 ASR、图像和
 多模态能力保留统一的逻辑模型与 Runtime 边界。
 
+英文语音新增独立模型 `lym-tts-english`，为场景英语提供 CPU VITS 合成；
+运行文件为 `tts-runtime/english-server.py`，复现配置为 `deploy/compose.english.yml`。
+模型和内部 Token 在服务器受限目录配置，不进入 Git。
+注册步骤与部署边界见 [MaaS 服务记录](../deployments/services/maas.md)。
+
 ## 本地运行
 
 ```bash

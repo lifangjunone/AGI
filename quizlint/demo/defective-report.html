@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Defective demo bank — every rule should fire — QuizLint report</title>
+<style>
+:root {
+  --bg: #f3f5fa;
+  --card: #ffffff;
+  --ink: #17203a;
+  --muted: #5d677d;
+  --line: #e2e7f1;
+  --navy: #111a33;
+  --navy-soft: #1a2544;
+  --accent: #5b6ee1;
+  --red: #c0392b;
+  --amber: #b26a00;
+  --blue: #2d6da3;
+  --green: #2c7a5b;
+  --red-soft: #fdecea;
+  --amber-soft: #fff4df;
+  --blue-soft: #e8f2fa;
+  --green-soft: #e8f5ef;
+  --shadow: 0 10px 30px rgba(23, 32, 58, 0.07);
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+code, .mono, .rule-id { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: rgba(255,255,255,0.86);
+  backdrop-filter: blur(10px);
+  position: sticky; top: 0; z-index: 20;
+}
+.topbar-inner { display: flex; align-items: center; gap: 14px; height: 62px; }
+.brand { display: flex; align-items: baseline; gap: 10px; font-weight: 750; letter-spacing: -0.02em; font-size: 19px; }
+.brand-mark {
+  width: 26px; height: 26px; border-radius: 8px; display: inline-block;
+  background: linear-gradient(135deg, #6d7ff0, #3f51b5);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.25);
+  position: relative; top: 3px;
+}
+.brand-mark::after {
+  content: ""; position: absolute; left: 7px; top: 11px; width: 12px; height: 4px;
+  border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg);
+}
+.brand-sub { color: var(--muted); font-size: 12px; font-weight: 500; }
+.top-links { margin-left: auto; display: flex; align-items: center; gap: 18px; font-size: 13px; color: var(--muted); }
+.version {
+  border: 1px solid var(--line); background: #fff; border-radius: 999px;
+  padding: 3px 9px; font-size: 11px; color: var(--muted); font-weight: 600;
+}
+main { padding: 28px 0 56px; }
+.hero {
+  background:
+    radial-gradient(1100px 300px at 92% -20%, rgba(91,110,225,.55), transparent 62%),
+    radial-gradient(700px 240px at 6% 120%, rgba(60,214,177,.16), transparent 60%),
+    linear-gradient(135deg, var(--navy), var(--navy-soft));
+  color: #fff; border-radius: 24px; padding: 34px 38px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px;
+  align-items: center; box-shadow: 0 22px 48px rgba(17, 26, 51, 0.22);
+}
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 700; color: #aab6dd; margin: 0 0 10px; }
+.hero h1 { margin: 0 0 10px; font-size: clamp(26px, 3.6vw, 42px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 780; }
+.hero .path { color: #c5cce6; font-size: 13px; margin: 0 0 14px; word-break: break-all; }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: #aab4d6; font-size: 12px; margin: 0 0 18px; }
+.status {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; letter-spacing: .01em;
+}
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.status--blocked { background: rgba(192,57,43,.18); color: #ffb3a9; border: 1px solid rgba(255,140,125,.35); }
+.status--review { background: rgba(178,106,0,.18); color: #ffd79a; border: 1px solid rgba(255,196,110,.32); }
+.status--notes { background: rgba(45,109,163,.20); color: #a9d5f5; border: 1px solid rgba(120,190,240,.3); }
+.status--clean { background: rgba(44,122,91,.2); color: #9ee6c9; border: 1px solid rgba(110,220,180,.3); }
+.hero-blurb { color: #c8cfe8; font-size: 13px; margin: 10px 0 0; max-width: 60ch; }
+.score-box { text-align: center; min-width: 178px; }
+.score-ring {
+  --score: 0; --ring: #7b8cf0;
+  width: 158px; height: 158px; border-radius: 50%; margin: 0 auto 10px; position: relative;
+  background: conic-gradient(var(--ring) calc(var(--score) * 1%), rgba(255,255,255,.13) 0);
+  display: grid; place-items: center;
+}
+.score-ring::before { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: #16203c; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+.score-ring-inner { position: relative; z-index: 1; }
+.score-value { font-size: 42px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.score-outof { font-size: 11px; color: #aeb8d8; margin-top: 5px; letter-spacing: .05em; }
+.grade { margin-top: 8px; font-size: 12px; color: #c7cfea; }
+.grade b { color: #fff; font-size: 15px; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 18px 0 22px; }
+.kpi {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 17px 18px; box-shadow: var(--shadow);
+}
+.kpi .label { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); font-weight: 650; text-transform: uppercase; letter-spacing: .07em; }
+.kpi .label::before { content: ""; width: 8px; height: 8px; border-radius: 3px; background: var(--dot, #94a3b8); }
+.kpi .value { font-size: 30px; font-weight: 780; line-height: 1.1; margin-top: 9px; letter-spacing: -0.03em; }
+.kpi .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.kpi--error { --dot: var(--red); }
+.kpi--warning { --dot: var(--amber); }
+.kpi--info { --dot: var(--blue); }
+.kpi--clean { --dot: var(--green); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 26px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); }
+.panel h2, .section-head h2 { font-size: 15px; margin: 0 0 2px; letter-spacing: -0.01em; }
+.panel .hint, .section-head p { color: var(--muted); font-size: 12px; margin: 0 0 18px; }
+.bar-list { display: grid; gap: 13px; }
+.bar-row { display: grid; grid-template-columns: 88px minmax(0,1fr) 38px; gap: 10px; align-items: center; font-size: 12px; }
+.bar-label { color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 7px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot--error { background: var(--red); } .dot--warning { background: var(--amber); } .dot--info { background: var(--blue); } .dot--clean { background: var(--green); }
+.dot--stem { background: #7b61c9; } .dot--options { background: #2f8f9d; } .dot--answer { background: #c0392b; } .dot--bloom { background: #b26a00; } .dot--accessibility { background: #2d6da3; } .dot--metadata { background: #64748b; } .dot--structure { background: #111827; } .dot--internal { background: #7f1d1d; }
+.track { height: 8px; border-radius: 999px; background: #edf0f7; overflow: hidden; }
+.track > i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+.fill--error { background: var(--red) !important; } .fill--warning { background: var(--amber) !important; } .fill--info { background: var(--blue) !important; }
+.bar-num { text-align: right; font-weight: 700; font-size: 12px; }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin: 30px 0 13px; }
+.section-head h2 { font-size: 19px; letter-spacing: -0.025em; }
+.section-head p { margin: 4px 0 0; }
+.toolbar {
+  background: rgba(243,245,250,.94); backdrop-filter: blur(8px);
+  border: 1px solid var(--line); border-radius: 14px; padding: 12px;
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  position: sticky; top: 74px; z-index: 10; margin-bottom: 14px;
+  box-shadow: 0 6px 18px rgba(23,32,58,.05);
+}
+.search { flex: 1 1 260px; position: relative; }
+.search input {
+  width: 100%; border: 1px solid var(--line); background: #fff; border-radius: 9px;
+  padding: 9px 12px 9px 34px; font: inherit; font-size: 13px; color: var(--ink); outline: none;
+}
+.search input:focus, select:focus { border-color: #8a97ea; box-shadow: 0 0 0 3px rgba(91,110,225,.14); }
+.search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #8b95a8; }
+.chips { display: flex; gap: 4px; background: #fff; border: 1px solid var(--line); padding: 4px; border-radius: 10px; }
+.chip-btn {
+  border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 12px; font-weight: 650;
+  padding: 5px 9px; border-radius: 7px; cursor: pointer;
+}
+.chip-btn:hover { background: #f1f3f9; color: var(--ink); }
+.chip-btn.active { background: var(--ink); color: #fff; }
+.chip-btn .n { opacity: .7; font-weight: 600; margin-left: 3px; }
+select {
+  border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 8px 10px;
+  font: inherit; font-size: 12px; color: var(--ink); max-width: 190px; outline: none;
+}
+.ghost-btn {
+  border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 12px;
+  font-weight: 650; padding: 8px 11px; border-radius: 9px; cursor: pointer;
+}
+.ghost-btn:hover { border-color: #b9c2d8; background: #fbfcff; }
+.showing { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.finding {
+  background: var(--card); border: 1px solid var(--line); border-radius: 13px;
+  margin-bottom: 9px; overflow: hidden; box-shadow: 0 2px 5px rgba(23,32,58,.035);
+}
+.finding[open] { box-shadow: 0 8px 24px rgba(23,32,58,.08); border-color: #cdd5e7; }
+.finding summary {
+  list-style: none; cursor: pointer; display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto 18px; gap: 12px; align-items: center;
+  padding: 13px 15px; user-select: none;
+}
+.finding summary::-webkit-details-marker { display: none; }
+.finding summary:hover { background: #fbfcff; }
+.sev {
+  display: inline-flex; justify-content: center; align-items: center; gap: 5px;
+  font-size: 10px; font-weight: 800; letter-spacing: .06em; padding: 4px 7px; border-radius: 6px;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.sev--error { background: var(--red-soft); color: var(--red); border-color: #f5c9c3; }
+.sev--warning { background: var(--amber-soft); color: var(--amber); border-color: #f0d9b0; }
+.sev--info { background: var(--blue-soft); color: var(--blue); border-color: #c8e0f0; }
+.finding-title { min-width: 0; font-size: 13.5px; font-weight: 650; }
+.rule-id { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-right: 7px; }
+.finding-q { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.chev { width: 8px; height: 8px; border-right: 1.8px solid #8a95ab; border-bottom: 1.8px solid #8a95ab; transform: rotate(45deg); transition: transform .18s ease; }
+.finding[open] .chev { transform: rotate(225deg); }
+.finding-content { border-top: 1px solid var(--line); padding: 16px 18px 18px; background: #fcfdff; }
+.message { margin: 0 0 13px; font-size: 14px; }
+.stemline { margin: -4px 0 14px; color: var(--muted); font-size: 12.5px; font-style: italic; }
+.evidence { display: grid; gap: 6px; margin: 0 0 14px; }
+.ev-row { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 12px; font-size: 12.5px; }
+.ev-label { color: #7a8499; font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; overflow-wrap: anywhere; }
+.ev-value { color: #2b3550; overflow-wrap: anywhere; }
+.fix { display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 10px; align-items: start; background: var(--green-soft); border: 1px solid #cfe9dd; border-radius: 9px; padding: 10px 12px; }
+.fix b { color: var(--green); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; padding-top: 2px; }
+.fix p { margin: 0; font-size: 12.5px; color: #235c46; }
+.no-matches { background: #fff; border: 1px dashed #cbd3e3; border-radius: 12px; padding: 26px; text-align: center; color: var(--muted); font-size: 13px; }
+.empty-clean { background: linear-gradient(135deg, #edf9f3, #f7fcfa); border: 1px solid #cbe9dc; border-radius: var(--radius); padding: 30px; display: flex; gap: 18px; align-items: center; }
+.empty-mark { width: 46px; height: 46px; border-radius: 14px; background: var(--green); color: #fff; display: grid; place-items: center; font-size: 22px; font-weight: 700; flex: 0 0 auto; }
+.empty-clean h3 { margin: 0 0 4px; font-size: 17px; }
+.empty-clean p { margin: 0; color: #3d6a58; font-size: 13px; }
+.table-wrap { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: auto; box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th { text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 12px 14px; border-bottom: 1px solid var(--line); background: #fafbfe; white-space: nowrap; }
+td { padding: 11px 14px; border-bottom: 1px solid #edf0f6; vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+tr:hover td { background: #fbfcff; }
+.cell-num { color: var(--muted); font-variant-numeric: tabular-nums; }
+.qid { font-weight: 700; white-space: nowrap; }
+.qstem { max-width: 500px; color: #3b4660; }
+.qscore { font-weight: 750; white-space: nowrap; }
+.status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.status-pill--error { background: var(--red-soft); color: var(--red); }
+.status-pill--warning { background: var(--amber-soft); color: var(--amber); }
+.status-pill--info { background: var(--blue-soft); color: var(--blue); }
+.status-pill--clean { background: var(--green-soft); color: var(--green); }
+.rule-chip { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; background: #f0f3fa; color: #4a5570; border-radius: 5px; padding: 1px 5px; margin: 1px 2px 1px 0; }
+.sev-text--error { color: var(--red); font-weight: 700; } .sev-text--warning { color: var(--amber); font-weight: 700; } .sev-text--info { color: var(--blue); font-weight: 700; } .sev-text--clean { color: var(--green); font-weight: 700; }
+.method { margin-top: 34px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow); }
+.method h2 { font-size: 15px; margin: 0 0 8px; }
+.method p { color: var(--muted); font-size: 12.5px; margin: 0 0 14px; max-width: 95ch; }
+.method-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.method-grid .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+.method-grid .v { font-size: 12.5px; margin-top: 3px; word-break: break-all; }
+footer { color: #8a93a8; font-size: 11.5px; text-align: center; padding: 26px 0 4px; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 26px; }
+  .score-box { display: flex; align-items: center; gap: 18px; text-align: left; }
+  .score-ring { width: 118px; height: 118px; margin: 0; }
+  .score-value { font-size: 32px; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .method-grid { grid-template-columns: 1fr 1fr; }
+  .finding summary { grid-template-columns: 70px minmax(0,1fr) 16px; }
+  .finding-q { display: none; }
+  .ev-row { grid-template-columns: 1fr; gap: 2px; }
+  .toolbar { top: 68px; }
+}
+@media (max-width: 560px) {
+  .shell { width: calc(100% - 24px); }
+  .kpis { grid-template-columns: 1fr; }
+  .method-grid { grid-template-columns: 1fr; }
+  .chips { width: 100%; overflow-x: auto; }
+  .showing { margin-left: 0; }
+}
+@media print {
+  body { background: #fff; }
+  .topbar, .toolbar { display: none !important; }
+  .hero { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .finding, .panel, .method, .table-wrap { box-shadow: none; }
+  .finding { break-inside: avoid; }
+  .finding-content { display: block !important; }
+  .table-wrap { overflow: visible; }
+  table { font-size: 10.5px; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  .shell { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>QuizLint <span class="brand-sub">deterministic quiz QA</span></div>
+    <div class="top-links">
+      <a href="#findings">Findings</a>
+      <a href="#questions">Questions</a>
+      <span class="version">v1.0.0</span>
+    </div>
+  </div>
+</div>
+<main class="shell">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Quiz bank quality report</p>
+      <h1>Defective demo bank — every rule should fire</h1>
+      <p class="path"><code>examples/defective_bank.json</code></p>
+      <div class="meta">
+        <span>13 questions</span>
+        <span>JSON input</span>
+        <span>Generated 2026-12-15T16:01:34+00:00</span>
+        <span>3.9 ms</span>
+      </div>
+      <span class="status status--blocked">Blocked</span>
+      <p class="hero-blurb">Fix the errors below before this bank is used by learners.</p>
+    </div>
+    <div class="score-box">
+      <div class="score-ring" style="--score: 57.1; --ring: #e46b5e" role="img" aria-label="Quality score 57.1 out of 100">
+        <div class="score-ring-inner">
+          <div class="score-value">57.1</div>
+          <div class="score-outof">OUT OF 100</div>
+        </div>
+      </div>
+      <div class="grade">Grade <b>F</b></div>
+    </div>
+  </section>
+
+  <section class="kpis" aria-label="Summary">
+    <div class="kpi kpi--error"><div class="label">Errors</div><div class="value">11</div><div class="sub">block publication</div></div>
+    <div class="kpi kpi--warning"><div class="label">Warnings</div><div class="value">17</div><div class="sub">review before shipping</div></div>
+    <div class="kpi kpi--info"><div class="label">Info</div><div class="value">4</div><div class="sub">style and polish</div></div>
+    <div class="kpi kpi--clean"><div class="label">Clean questions</div><div class="value">0</div><div class="sub">of 13 without findings</div></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel">
+      <h2>Severity mix</h2>
+      <p class="hint">32 findings across 13 questions.</p>
+      <div class="bar-list">
+        <div class="bar-row">
+          <span class="bar-label"><span class="dot dot--error"></span>Errors</span>
+          <span class="track"><i class="fill--error" style="width: 34.4%"></i></span>
+          <span class="bar-num">11</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label"><span class="dot dot--warning"></span>Warnings</span>
+          <span class="track"><i class="fill--warning" style="width: 53.1%"></i></span>
+          <span class="bar-num">17</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label"><span class="dot dot--info"></span>Info</span>
+          <span class="track"><i class="fill--info" style="width: 12.5%"></i></span>
+          <span class="bar-num">4</span>
+        </div></div>
+    </div>
+    <div class="panel">
+      <h2>Where findings come from</h2>
+      <p class="hint">Rule categories, by number of findings.</p>
+      <div class="bar-list">
+        <div class="bar-row">
+          <span class="bar-label"><span class="dot dot--metadata"></span>Metadata</span>
+          <span class="track"><i style="width: 21.9%"></i></span>
+          <span class="bar-num">7</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label"><span class="dot dot--options"></span>Options</span>
+          <span class="track"><i style="width: 21.9%"></i></span>
+          <span class="bar-num">7</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label"><span class="dot dot--accessibility"></span>Accessibility</span>
+          <span class="track"><i style="width: 15.6%"></i></span>
+          <span class="bar-num">5</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label"><span class="dot dot--answer"></span>Answer</span>
+          <span class="track"><i style="width: 15.6%"></i></span>
+          <span class="bar-num">5</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label"><span class="dot dot--stem"></span>Stem</span>
+          <span class="track"><i style="width: 15.6%"></i></span>
+          <span class="bar-num">5</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label"><span class="dot dot--bloom"></span>Bloom</span>
+          <span class="track"><i style="width: 6.2%"></i></span>
+          <span class="bar-num">2</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label"><span class="dot dot--structure"></span>Structure</span>
+          <span class="track"><i style="width: 3.1%"></i></span>
+          <span class="bar-num">1</span>
+        </div></div>
+    </div>
+  </section>
+
+
+    <div class="section-head" id="findings">
+      <div>
+        <h2>Findings</h2>
+        <p>Every finding includes the rule, the evidence QuizLint used, and a concrete fix.</p>
+      </div>
+      <span class="showing" id="showing-count">32 of 32</span>
+    </div>
+    <div class="toolbar">
+      <label class="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16" y1="16" x2="21" y2="21"></line></svg>
+        <input id="finding-search" type="search" placeholder="Search findings, rules, question ids..." aria-label="Search findings">
+      </label>
+      <div class="chips" role="group" aria-label="Filter by severity">
+        <button class="chip-btn active" data-severity-filter="all">All <span class="n">32</span></button>
+        <button class="chip-btn" data-severity-filter="error">Errors <span class="n">11</span></button>
+        <button class="chip-btn" data-severity-filter="warning">Warnings <span class="n">17</span></button>
+        <button class="chip-btn" data-severity-filter="info">Info <span class="n">4</span></button>
+      </div>
+      <select id="category-filter" aria-label="Filter by category">
+        <option value="all">All categories</option><option value="accessibility">Accessibility</option><option value="answer">Answer</option><option value="bloom">Bloom</option><option value="metadata">Metadata</option><option value="options">Options</option><option value="stem">Stem</option><option value="structure">Structure</option>
+      </select>
+      <select id="rule-filter" aria-label="Filter by rule">
+        <option value="all">All rules</option><option value="QL001">QL001 &middot; Malformed question object</option><option value="QL101">QL101 &middot; Missing answer key</option><option value="QL102">QL102 &middot; Answer key does not resolve</option><option value="QL103">QL103 &middot; Answer text does not match options</option><option value="QL104">QL104 &middot; Several keys in a single-choice item</option><option value="QL105">QL105 &middot; Repeated answer key</option><option value="QL201">QL201 &middot; Duplicate options</option><option value="QL202">QL202 &middot; Option contains another option</option><option value="QL203">QL203 &middot; Implausible distractors</option><option value="QL204">QL204 &middot; Option length cue</option><option value="QL205">QL205 &middot; Unusual option count</option><option value="QL206">QL206 &middot; Meta-option present</option><option value="QL207">QL207 &middot; Empty option</option><option value="QL301">QL301 &middot; Multiple negations in stem</option><option value="QL302">QL302 &middot; Vague quantifier</option><option value="QL303">QL303 &middot; Underspecified stem</option><option value="QL304">QL304 &middot; Dangling external reference</option><option value="QL401">QL401 &middot; Bloom level mismatch</option><option value="QL402">QL402 &middot; Unknown Bloom level</option><option value="QL501">QL501 &middot; Image without alternative text</option><option value="QL502">QL502 &middot; Reading level too high</option><option value="QL503">QL503 &middot; Reading level above target grade</option><option value="QL504">QL504 &middot; Uninformative alt text</option><option value="QL601">QL601 &middot; Missing explanation</option><option value="QL602">QL602 &middot; Explanation cites a different option</option><option value="QL603">QL603 &middot; Explanation too brief</option><option value="QL604">QL604 &middot; Missing question id</option><option value="QL605">QL605 &middot; Duplicate question id</option><option value="QL606">QL606 &middot; Duplicate stem</option><option value="QL607">QL607 &middot; Near-duplicate stem</option>
+      </select>
+      <button class="ghost-btn" id="expand-all">Expand all</button>
+      <button class="ghost-btn" id="collapse-all">Collapse all</button>
+    </div>
+    <div id="findings-list">
+    <details class="finding" data-severity="error" data-category="answer" data-rule="QL101" data-question="DEF-001" data-search="ql101 missing answer key answer error the question has no answer key. add an &#x27;answer&#x27; field using an option letter (e.g. &quot;b&quot;), a 1-based index, an exact option text, or a list for multi-select items. def-001 1 which planet is known as the red planet? none single_choice 4">
+      <summary>
+        <span class="sev sev--error">ERROR</span>
+        <span class="finding-title"><span class="rule-id">QL101</span>Missing answer key</span>
+        <span class="finding-q">#1 &middot; DEF-001</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">The question has no answer key.</p>
+        <p class="stemline">Which planet is known as the Red Planet?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">answer</span><span class="ev-value">None</span></div><div class="ev-row"><span class="ev-label">question_type</span><span class="ev-value">single_choice</span></div><div class="ev-row"><span class="ev-label">option_count</span><span class="ev-value">4</span></div></div>
+        <div class="fix"><b>Fix</b><p>Add an &#x27;answer&#x27; field using an option letter (e.g. &quot;B&quot;), a 1-based index, an exact option text, or a list for multi-select items.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="error" data-category="answer" data-rule="QL102" data-question="DEF-002" data-search="ql102 answer key does not resolve answer error the answer key does not match any available option: &#x27;e&#x27; is not one of the available keys (a, b, c, d). use one of the listed option keys or 1-based indexes, or add the option that the key refers to. def-002 2 which of the following is not a reason that scientists did not accept the heliocentric model? &#x27;e&#x27; a, b, c, d 4 &#x27;e&#x27; is not one of the available keys (a, b, c, d).">
+      <summary>
+        <span class="sev sev--error">ERROR</span>
+        <span class="finding-title"><span class="rule-id">QL102</span>Answer key does not resolve</span>
+        <span class="finding-q">#2 &middot; DEF-002</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">The answer key does not match any available option: &#x27;E&#x27; is not one of the available keys (A, B, C, D).</p>
+        <p class="stemline">Which of the following is not a reason that scientists did not accept the heliocentric model?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">answer</span><span class="ev-value">&#x27;E&#x27;</span></div><div class="ev-row"><span class="ev-label">available_keys</span><span class="ev-value">A, B, C, D</span></div><div class="ev-row"><span class="ev-label">option_count</span><span class="ev-value">4</span></div><div class="ev-row"><span class="ev-label">resolution_error</span><span class="ev-value">&#x27;E&#x27; is not one of the available keys (A, B, C, D).</span></div></div>
+        <div class="fix"><b>Fix</b><p>Use one of the listed option keys or 1-based indexes, or add the option that the key refers to.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="error" data-category="answer" data-rule="QL103" data-question="DEF-003" data-search="ql103 answer text does not match options answer error the answer text does not match any option: no option text matches &quot;paris, texas&quot;. closest option: &quot;paris&quot; (59% similar). use the option letter, or copy the option text exactly. matching ignores case, surrounding punctuation and extra whitespace. def-003 3 many students often think that the capital of france is which city? &#x27;paris, texas&#x27; a. paris | b. london | c. berlin | d. madrid no option text matches &quot;paris, texas&quot;. closest option: &quot;paris&quot; (59% similar).">
+      <summary>
+        <span class="sev sev--error">ERROR</span>
+        <span class="finding-title"><span class="rule-id">QL103</span>Answer text does not match options</span>
+        <span class="finding-q">#3 &middot; DEF-003</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">The answer text does not match any option: No option text matches &quot;Paris, Texas&quot;. Closest option: &quot;Paris&quot; (59% similar).</p>
+        <p class="stemline">Many students often think that the capital of France is which city?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">answer</span><span class="ev-value">&#x27;Paris, Texas&#x27;</span></div><div class="ev-row"><span class="ev-label">options</span><span class="ev-value">A. Paris | B. London | C. Berlin | D. Madrid</span></div><div class="ev-row"><span class="ev-label">resolution_error</span><span class="ev-value">No option text matches &quot;Paris, Texas&quot;. Closest option: &quot;Paris&quot; (59% similar).</span></div></div>
+        <div class="fix"><b>Fix</b><p>Use the option letter, or copy the option text exactly. Matching ignores case, surrounding punctuation and extra whitespace.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="error" data-category="answer" data-rule="QL104" data-question="DEF-004" data-search="ql104 several keys in a single-choice item answer error single-choice question resolves to 2 correct options (a, b). keep exactly one key, or change the type to &#x27;multiple_choice&#x27; if several options really are correct. def-004 4 according to the above, which statement is correct? single_choice a, b water freezes at 0 c | water boils at 50 c">
+      <summary>
+        <span class="sev sev--error">ERROR</span>
+        <span class="finding-title"><span class="rule-id">QL104</span>Several keys in a single-choice item</span>
+        <span class="finding-q">#4 &middot; DEF-004</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">Single-choice question resolves to 2 correct options (A, B).</p>
+        <p class="stemline">According to the above, which statement is correct?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">question_type</span><span class="ev-value">single_choice</span></div><div class="ev-row"><span class="ev-label">resolved_keys</span><span class="ev-value">A, B</span></div><div class="ev-row"><span class="ev-label">answer_texts</span><span class="ev-value">Water freezes at 0 C | Water boils at 50 C</span></div></div>
+        <div class="fix"><b>Fix</b><p>Keep exactly one key, or change the type to &#x27;multiple_choice&#x27; if several options really are correct.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="error" data-category="metadata" data-rule="QL602" data-question="DEF-004" data-search="ql602 explanation cites a different option metadata error the explanation cites option(s) c but the key is a, b. update the explanation to match the key, or correct the key if the explanation is right. def-004 4 according to the above, which statement is correct? a, b c option c is correct. a. water freezes at 0 c | b. water boils at 50 c | c. ice sinks in water | d. steam is colder than ice">
+      <summary>
+        <span class="sev sev--error">ERROR</span>
+        <span class="finding-title"><span class="rule-id">QL602</span>Explanation cites a different option</span>
+        <span class="finding-q">#4 &middot; DEF-004</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">The explanation cites option(s) C but the key is A, B.</p>
+        <p class="stemline">According to the above, which statement is correct?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">answer_key</span><span class="ev-value">A, B</span></div><div class="ev-row"><span class="ev-label">referenced_in_explanation</span><span class="ev-value">C</span></div><div class="ev-row"><span class="ev-label">explanation</span><span class="ev-value">Option C is correct.</span></div><div class="ev-row"><span class="ev-label">options</span><span class="ev-value">A. Water freezes at 0 C | B. Water boils at 50 C | C. Ice sinks in water | D. Steam is colder than ice</span></div></div>
+        <div class="fix"><b>Fix</b><p>Update the explanation to match the key, or correct the key if the explanation is right.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="error" data-category="options" data-rule="QL201" data-question="DEF-005" data-search="ql201 duplicate options options error options a and b are duplicates (&quot;plants use sunlight to make food&quot;). delete one duplicate or rewrite it as a distinct distractor. def-005 6 which statement about photosynthesis is correct? a / b plants use sunlight to make food 5">
+      <summary>
+        <span class="sev sev--error">ERROR</span>
+        <span class="finding-title"><span class="rule-id">QL201</span>Duplicate options</span>
+        <span class="finding-q">#6 &middot; DEF-005</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">Options A and B are duplicates (&quot;plants use sunlight to make food&quot;).</p>
+        <p class="stemline">Which statement about photosynthesis is correct?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">options</span><span class="ev-value">A / B</span></div><div class="ev-row"><span class="ev-label">normalised_text</span><span class="ev-value">plants use sunlight to make food</span></div><div class="ev-row"><span class="ev-label">option_count</span><span class="ev-value">5</span></div></div>
+        <div class="fix"><b>Fix</b><p>Delete one duplicate or rewrite it as a distinct distractor.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="error" data-category="metadata" data-rule="QL605" data-question="DEF-005" data-search="ql605 duplicate question id metadata error question id &quot;def-005&quot; is also used by question #5. give every question a unique id; keep a prefix per bank or unit. def-005 6 which statement about photosynthesis is correct? def-005 #5 #6 2">
+      <summary>
+        <span class="sev sev--error">ERROR</span>
+        <span class="finding-title"><span class="rule-id">QL605</span>Duplicate question id</span>
+        <span class="finding-q">#6 &middot; DEF-005</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">Question id &quot;DEF-005&quot; is also used by question #5.</p>
+        <p class="stemline">Which statement about photosynthesis is correct?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">question_id</span><span class="ev-value">DEF-005</span></div><div class="ev-row"><span class="ev-label">first_occurrence</span><span class="ev-value">#5</span></div><div class="ev-row"><span class="ev-label">duplicate_occurrence</span><span class="ev-value">#6</span></div><div class="ev-row"><span class="ev-label">occurrences</span><span class="ev-value">2</span></div></div>
+        <div class="fix"><b>Fix</b><p>Give every question a unique id; keep a prefix per bank or unit.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="error" data-category="accessibility" data-rule="QL501" data-question="DEF-007" data-search="ql501 image without alternative text accessibility error image &#x27;assets/france-map.png&#x27; in the stem has no alternative text. add concise alt text that conveys the information needed to answer. use alt=&quot;&quot; only when the image is purely decorative. def-007 7 which city is the capital of france? assets/france-map.png stem (missing or empty) single_choice">
+      <summary>
+        <span class="sev sev--error">ERROR</span>
+        <span class="finding-title"><span class="rule-id">QL501</span>Image without alternative text</span>
+        <span class="finding-q">#7 &middot; DEF-007</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">Image &#x27;assets/france-map.png&#x27; in the stem has no alternative text.</p>
+        <p class="stemline">Which city is the capital of France?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">image_src</span><span class="ev-value">assets/france-map.png</span></div><div class="ev-row"><span class="ev-label">location</span><span class="ev-value">stem</span></div><div class="ev-row"><span class="ev-label">alt_text</span><span class="ev-value">(missing or empty)</span></div><div class="ev-row"><span class="ev-label">question_type</span><span class="ev-value">single_choice</span></div></div>
+        <div class="fix"><b>Fix</b><p>Add concise alt text that conveys the information needed to answer. Use alt=&quot;&quot; only when the image is purely decorative.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="error" data-category="options" data-rule="QL207" data-question="Q10" data-search="ql207 empty option options error option b is empty. fill in the option text or remove the option and renumber the key. q10 10 temperature units b 2 2">
+      <summary>
+        <span class="sev sev--error">ERROR</span>
+        <span class="finding-title"><span class="rule-id">QL207</span>Empty option</span>
+        <span class="finding-q">#10 &middot; Q10</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">Option B is empty.</p>
+        <p class="stemline">Temperature units</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">option_key</span><span class="ev-value">B</span></div><div class="ev-row"><span class="ev-label">option_position</span><span class="ev-value">2</span></div><div class="ev-row"><span class="ev-label">option_count</span><span class="ev-value">2</span></div></div>
+        <div class="fix"><b>Fix</b><p>Fill in the option text or remove the option and renumber the key.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="error" data-category="metadata" data-rule="QL606" data-question="DEF-011" data-search="ql606 duplicate stem metadata error the stem duplicates question #1 (def-001). remove the duplicate or rewrite the stem to assess a different objective. def-011 11 which planet is known as the red planet? which planet is known as the red planet? #1 (def-001) 2">
+      <summary>
+        <span class="sev sev--error">ERROR</span>
+        <span class="finding-title"><span class="rule-id">QL606</span>Duplicate stem</span>
+        <span class="finding-q">#11 &middot; DEF-011</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">The stem duplicates question #1 (DEF-001).</p>
+        <p class="stemline">Which planet is known as the Red Planet?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">stem</span><span class="ev-value">Which planet is known as the Red Planet?</span></div><div class="ev-row"><span class="ev-label">first_occurrence</span><span class="ev-value">#1 (DEF-001)</span></div><div class="ev-row"><span class="ev-label">occurrences</span><span class="ev-value">2</span></div></div>
+        <div class="fix"><b>Fix</b><p>Remove the duplicate or rewrite the stem to assess a different objective.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="error" data-category="structure" data-rule="QL001" data-question="Q12" data-search="ql001 malformed question object structure error question entry #12 is str, not an object. represent every question as an object with a non-empty &#x27;stem&#x27; and, for choice items, a list of &#x27;options&#x27;. q12 12  12 q12 question entry #12 is str, not an object. &#x27;this item was pasted as plain text instead of a question object.&#x27;">
+      <summary>
+        <span class="sev sev--error">ERROR</span>
+        <span class="finding-title"><span class="rule-id">QL001</span>Malformed question object</span>
+        <span class="finding-q">#12 &middot; Q12</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">Question entry #12 is str, not an object.</p>
+
+        <div class="evidence"><div class="ev-row"><span class="ev-label">question_index</span><span class="ev-value">12</span></div><div class="ev-row"><span class="ev-label">question_id</span><span class="ev-value">Q12</span></div><div class="ev-row"><span class="ev-label">problem</span><span class="ev-value">Question entry #12 is str, not an object.</span></div><div class="ev-row"><span class="ev-label">entry</span><span class="ev-value">&#x27;This item was pasted as plain text instead of a question object.&#x27;</span></div></div>
+        <div class="fix"><b>Fix</b><p>Represent every question as an object with a non-empty &#x27;stem&#x27; and, for choice items, a list of &#x27;options&#x27;.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="metadata" data-rule="QL601" data-question="DEF-001" data-search="ql601 missing explanation metadata warning the question has no explanation. add a rationale that explains why the key is correct and, ideally, why the strongest distractor is wrong. def-001 1 which planet is known as the red planet? single_choice (unresolved)">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL601</span>Missing explanation</span>
+        <span class="finding-q">#1 &middot; DEF-001</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">The question has no explanation.</p>
+        <p class="stemline">Which planet is known as the Red Planet?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">question_type</span><span class="ev-value">single_choice</span></div><div class="ev-row"><span class="ev-label">answer_keys</span><span class="ev-value">(unresolved)</span></div></div>
+        <div class="fix"><b>Fix</b><p>Add a rationale that explains why the key is correct and, ideally, why the strongest distractor is wrong.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="stem" data-rule="QL301" data-question="DEF-002" data-search="ql301 multiple negations in stem stem warning the stem contains 2 negation cues (not, not). rewrite the stem in positive form, or split it into two questions. if a negative stem is essential, highlight the negative word (e.g. not). def-002 2 which of the following is not a reason that scientists did not accept the heliocentric model? not, not which of the following is not a reason that scientists did not accept the heliocentric model?">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL301</span>Multiple negations in stem</span>
+        <span class="finding-q">#2 &middot; DEF-002</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">The stem contains 2 negation cues (not, not).</p>
+        <p class="stemline">Which of the following is not a reason that scientists did not accept the heliocentric model?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">negation_cues</span><span class="ev-value">not, not</span></div><div class="ev-row"><span class="ev-label">stem</span><span class="ev-value">Which of the following is not a reason that scientists did not accept the heliocentric model?</span></div></div>
+        <div class="fix"><b>Fix</b><p>Rewrite the stem in positive form, or split it into two questions. If a negative stem is essential, highlight the negative word (e.g. NOT).</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="stem" data-rule="QL304" data-question="DEF-004" data-search="ql304 dangling external reference stem warning the stem refers to external context (&quot;according to the above&quot;) without including it. inline the passage, figure or previous result inside the stem, or use a shared stimulus block that is always displayed with the question. def-004 4 according to the above, which statement is correct? according to the above according to the above, which statement is correct?">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL304</span>Dangling external reference</span>
+        <span class="finding-q">#4 &middot; DEF-004</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">The stem refers to external context (&quot;According to the above&quot;) without including it.</p>
+        <p class="stemline">According to the above, which statement is correct?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">reference</span><span class="ev-value">According to the above</span></div><div class="ev-row"><span class="ev-label">stem</span><span class="ev-value">According to the above, which statement is correct?</span></div></div>
+        <div class="fix"><b>Fix</b><p>Inline the passage, figure or previous result inside the stem, or use a shared stimulus block that is always displayed with the question.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="answer" data-rule="QL105" data-question="DEF-005" data-search="ql105 repeated answer key answer warning the answer list repeats a key: a (positions 1 and 2). remove the repeated entry so each correct option appears once. def-005 5 which colour absorbs the most light? [&#x27;a&#x27;, &#x27;a&#x27;] a a (positions 1 and 2)">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL105</span>Repeated answer key</span>
+        <span class="finding-q">#5 &middot; DEF-005</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">The answer list repeats a key: A (positions 1 and 2).</p>
+        <p class="stemline">Which colour absorbs the most light?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">raw_answer</span><span class="ev-value">[&#x27;A&#x27;, &#x27;A&#x27;]</span></div><div class="ev-row"><span class="ev-label">resolved_keys</span><span class="ev-value">A</span></div><div class="ev-row"><span class="ev-label">duplicates</span><span class="ev-value">A (positions 1 and 2)</span></div></div>
+        <div class="fix"><b>Fix</b><p>Remove the repeated entry so each correct option appears once.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="bloom" data-rule="QL402" data-question="DEF-005" data-search="ql402 unknown bloom level bloom warning unrecognised bloom level &quot;mastery&quot;. use one of: remember, understand, apply, analyze, evaluate, create. common aliases are accepted automatically. def-005 5 which colour absorbs the most light? mastery remember, understand, apply, analyze, evaluate, create knowledge, comprehension, application, analysis, synthesis, evaluation">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL402</span>Unknown Bloom level</span>
+        <span class="finding-q">#5 &middot; DEF-005</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">Unrecognised Bloom level &quot;mastery&quot;.</p>
+        <p class="stemline">Which colour absorbs the most light?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">declared_value</span><span class="ev-value">mastery</span></div><div class="ev-row"><span class="ev-label">accepted_levels</span><span class="ev-value">remember, understand, apply, analyze, evaluate, create</span></div><div class="ev-row"><span class="ev-label">accepted_aliases</span><span class="ev-value">knowledge, comprehension, application, analysis, synthesis, evaluation</span></div></div>
+        <div class="fix"><b>Fix</b><p>Use one of: remember, understand, apply, analyze, evaluate, create. Common aliases are accepted automatically.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="options" data-rule="QL202" data-question="DEF-007" data-search="ql202 option contains another option options warning option a (&quot;paris&quot;) is contained in option b (&quot;paris, france&quot;). rewrite the nested option so it tests a separate misconception; avoid repeating the longer option&#x27;s wording verbatim. def-007 7 which city is the capital of france? a. paris b. paris, france a. paris | b. paris, france | c. lyon | d. nice">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL202</span>Option contains another option</span>
+        <span class="finding-q">#7 &middot; DEF-007</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">Option A (&quot;Paris&quot;) is contained in option B (&quot;Paris, France&quot;).</p>
+        <p class="stemline">Which city is the capital of France?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">contained_option</span><span class="ev-value">A. Paris</span></div><div class="ev-row"><span class="ev-label">containing_option</span><span class="ev-value">B. Paris, France</span></div><div class="ev-row"><span class="ev-label">all_options</span><span class="ev-value">A. Paris | B. Paris, France | C. Lyon | D. Nice</span></div></div>
+        <div class="fix"><b>Fix</b><p>Rewrite the nested option so it tests a separate misconception; avoid repeating the longer option&#x27;s wording verbatim.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="options" data-rule="QL203" data-question="DEF-008" data-search="ql203 implausible distractors options warning 3 of 3 distractors share no vocabulary with the stem or the correct answer. replace off-topic options with plausible misconceptions that reuse key terms from the stem; keep all options in the same semantic domain. def-008 8 notwithstanding the considerable heterogeneity characterizing contemporary atmospheric stratification, anthropogenic amplification of radiative forcing constitutes the predominant mechanism underlying observed meteoro… b. a copper trumpet, c. the month of march, d. a sour lemon absorbing, amplification, anthropogenic, atmospheric, characterizing, considerable, constitutes, contains, contemporary, following ozone">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL203</span>Implausible distractors</span>
+        <span class="finding-q">#8 &middot; DEF-008</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">3 of 3 distractors share no vocabulary with the stem or the correct answer.</p>
+        <p class="stemline">Notwithstanding the considerable heterogeneity characterizing contemporary atmospheric stratification, anthropogenic amplification of radiative forcing constitutes the predominant mechanism underlying observed meteoro…</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">off_topic_options</span><span class="ev-value">B. A copper trumpet, C. The month of March, D. A sour lemon</span></div><div class="ev-row"><span class="ev-label">stem_keywords</span><span class="ev-value">absorbing, amplification, anthropogenic, atmospheric, characterizing, considerable, constitutes, contains, contemporary, following</span></div><div class="ev-row"><span class="ev-label">key_overlap</span><span class="ev-value">ozone</span></div></div>
+        <div class="fix"><b>Fix</b><p>Replace off-topic options with plausible misconceptions that reuse key terms from the stem; keep all options in the same semantic domain.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="options" data-rule="QL204" data-question="DEF-008" data-search="ql204 option length cue options warning the keyed option is 2.0x longer than the average distractor. shorten the correct option or add comparable detail to distractors so length is not a clue. def-008 8 notwithstanding the considerable heterogeneity characterizing contemporary atmospheric stratification, anthropogenic amplification of radiative forcing constitutes the predominant mechanism underlying observed meteoro… a. stratospheric ozone absorption a=30, b=16, c=18, d=12 15.3 1.96">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL204</span>Option length cue</span>
+        <span class="finding-q">#8 &middot; DEF-008</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">The keyed option is 2.0x longer than the average distractor.</p>
+        <p class="stemline">Notwithstanding the considerable heterogeneity characterizing contemporary atmospheric stratification, anthropogenic amplification of radiative forcing constitutes the predominant mechanism underlying observed meteoro…</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">key_option</span><span class="ev-value">A. Stratospheric ozone absorption</span></div><div class="ev-row"><span class="ev-label">option_lengths</span><span class="ev-value">A=30, B=16, C=18, D=12</span></div><div class="ev-row"><span class="ev-label">mean_distractor_length</span><span class="ev-value">15.3</span></div><div class="ev-row"><span class="ev-label">ratio</span><span class="ev-value">1.96</span></div></div>
+        <div class="fix"><b>Fix</b><p>Shorten the correct option or add comparable detail to distractors so length is not a clue.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="accessibility" data-rule="QL502" data-question="DEF-008" data-search="ql502 reading level too high accessibility warning reading difficulty is above the configured limit (grade 32.5 &gt; 12.0; reading ease 0.0 &lt; 30.0). split long sentences, replace rare technical vocabulary with a glossary link, or move unnecessary context into a separate stimulus. def-008 8 notwithstanding the considerable heterogeneity characterizing contemporary atmospheric stratification, anthropogenic amplification of radiative forcing constitutes the predominant mechanism underlying observed meteoro… 32.5 0.0 36 1 grade &lt;= 12.0, ease &gt;= 30.0">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL502</span>Reading level too high</span>
+        <span class="finding-q">#8 &middot; DEF-008</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">Reading difficulty is above the configured limit (grade 32.5 &gt; 12.0; reading ease 0.0 &lt; 30.0).</p>
+        <p class="stemline">Notwithstanding the considerable heterogeneity characterizing contemporary atmospheric stratification, anthropogenic amplification of radiative forcing constitutes the predominant mechanism underlying observed meteoro…</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">grade_level</span><span class="ev-value">32.5</span></div><div class="ev-row"><span class="ev-label">reading_ease</span><span class="ev-value">0.0</span></div><div class="ev-row"><span class="ev-label">words</span><span class="ev-value">36</span></div><div class="ev-row"><span class="ev-label">sentences</span><span class="ev-value">1</span></div><div class="ev-row"><span class="ev-label">thresholds</span><span class="ev-value">grade &lt;= 12.0, ease &gt;= 30.0</span></div></div>
+        <div class="fix"><b>Fix</b><p>Split long sentences, replace rare technical vocabulary with a glossary link, or move unnecessary context into a separate stimulus.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="accessibility" data-rule="QL503" data-question="DEF-008" data-search="ql503 reading level above target grade accessibility warning item reads at grade 32.5 but is tagged for grade 6 (gap 26.5). simplify vocabulary and sentence length, or retag the item for the grade level it actually requires. def-008 8 notwithstanding the considerable heterogeneity characterizing contemporary atmospheric stratification, anthropogenic amplification of radiative forcing constitutes the predominant mechanism underlying observed meteoro… 6 32.5 26.5 36">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL503</span>Reading level above target grade</span>
+        <span class="finding-q">#8 &middot; DEF-008</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">Item reads at grade 32.5 but is tagged for grade 6 (gap 26.5).</p>
+        <p class="stemline">Notwithstanding the considerable heterogeneity characterizing contemporary atmospheric stratification, anthropogenic amplification of radiative forcing constitutes the predominant mechanism underlying observed meteoro…</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">target_grade</span><span class="ev-value">6</span></div><div class="ev-row"><span class="ev-label">observed_grade</span><span class="ev-value">32.5</span></div><div class="ev-row"><span class="ev-label">gap</span><span class="ev-value">26.5</span></div><div class="ev-row"><span class="ev-label">words</span><span class="ev-value">36</span></div></div>
+        <div class="fix"><b>Fix</b><p>Simplify vocabulary and sentence length, or retag the item for the grade level it actually requires.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="bloom" data-rule="QL401" data-question="DEF-009" data-search="ql401 bloom level mismatch bloom warning declared bloom level &#x27;remember&#x27; conflicts with the stem, which reads as &#x27;evaluate&#x27; (gap 4). either retag the item as &#x27;evaluate&#x27;, or rewrite the stem so it demands the declared &#x27;remember&#x27; thinking. def-009 9 evaluate which instrument is most useful for measuring the temperature of a liquid, and justify your choice. remember (rank 1) evaluate (rank 5) task verb(s): evaluate high evaluate which instrument is most useful for measuring the temperature of a liquid, and justify your choice.">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL401</span>Bloom level mismatch</span>
+        <span class="finding-q">#9 &middot; DEF-009</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">Declared Bloom level &#x27;remember&#x27; conflicts with the stem, which reads as &#x27;evaluate&#x27; (gap 4).</p>
+        <p class="stemline">Evaluate which instrument is most useful for measuring the temperature of a liquid, and justify your choice.</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">declared_level</span><span class="ev-value">remember (rank 1)</span></div><div class="ev-row"><span class="ev-label">observed_level</span><span class="ev-value">evaluate (rank 5)</span></div><div class="ev-row"><span class="ev-label">signal</span><span class="ev-value">task verb(s): evaluate</span></div><div class="ev-row"><span class="ev-label">confidence</span><span class="ev-value">high</span></div><div class="ev-row"><span class="ev-label">stem</span><span class="ev-value">Evaluate which instrument is most useful for measuring the temperature of a liquid, and justify your choice.</span></div></div>
+        <div class="fix"><b>Fix</b><p>Either retag the item as &#x27;evaluate&#x27;, or rewrite the stem so it demands the declared &#x27;remember&#x27; thinking.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="accessibility" data-rule="QL503" data-question="DEF-009" data-search="ql503 reading level above target grade accessibility warning item reads at grade 12.6 but is tagged for grade 2 (gap 10.6). simplify vocabulary and sentence length, or retag the item for the grade level it actually requires. def-009 9 evaluate which instrument is most useful for measuring the temperature of a liquid, and justify your choice. 2 12.6 10.6 17">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL503</span>Reading level above target grade</span>
+        <span class="finding-q">#9 &middot; DEF-009</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">Item reads at grade 12.6 but is tagged for grade 2 (gap 10.6).</p>
+        <p class="stemline">Evaluate which instrument is most useful for measuring the temperature of a liquid, and justify your choice.</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">target_grade</span><span class="ev-value">2</span></div><div class="ev-row"><span class="ev-label">observed_grade</span><span class="ev-value">12.6</span></div><div class="ev-row"><span class="ev-label">gap</span><span class="ev-value">10.6</span></div><div class="ev-row"><span class="ev-label">words</span><span class="ev-value">17</span></div></div>
+        <div class="fix"><b>Fix</b><p>Simplify vocabulary and sentence length, or retag the item for the grade level it actually requires.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="options" data-rule="QL205" data-question="Q10" data-search="ql205 unusual option count options warning single choice question has 2 options; expected 3-5. use 3-5 options and ensure each one is a distinct, plausible choice. q10 10 temperature units single_choice 2 3-5">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL205</span>Unusual option count</span>
+        <span class="finding-q">#10 &middot; Q10</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">single choice question has 2 options; expected 3-5.</p>
+        <p class="stemline">Temperature units</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">question_type</span><span class="ev-value">single_choice</span></div><div class="ev-row"><span class="ev-label">option_count</span><span class="ev-value">2</span></div><div class="ev-row"><span class="ev-label">expected_range</span><span class="ev-value">3-5</span></div></div>
+        <div class="fix"><b>Fix</b><p>Use 3-5 options and ensure each one is a distinct, plausible choice.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="stem" data-rule="QL303" data-question="Q10" data-search="ql303 underspecified stem stem warning the stem is only 2 words long and contains no question mark, blank or task verb. write a complete question, for example &#x27;which unit is used to measure temperature?&#x27; or add a completion blank. q10 10 temperature units temperature units 2 11">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL303</span>Underspecified stem</span>
+        <span class="finding-q">#10 &middot; Q10</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">The stem is only 2 words long and contains no question mark, blank or task verb.</p>
+        <p class="stemline">Temperature units</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">stem</span><span class="ev-value">Temperature units</span></div><div class="ev-row"><span class="ev-label">word_count</span><span class="ev-value">2</span></div><div class="ev-row"><span class="ev-label">max_words</span><span class="ev-value">11</span></div></div>
+        <div class="fix"><b>Fix</b><p>Write a complete question, for example &#x27;Which unit is used to measure temperature?&#x27; or add a completion blank.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="metadata" data-rule="QL604" data-question="Q10" data-search="ql604 missing question id metadata warning the question has no id; the positional id &#x27;q10&#x27; was generated. add a stable, unique &quot;id&quot; such as &quot;sci-042&quot;. q10 10 temperature units 10 q10">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL604</span>Missing question id</span>
+        <span class="finding-q">#10 &middot; Q10</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">The question has no id; the positional id &#x27;Q10&#x27; was generated.</p>
+        <p class="stemline">Temperature units</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">question_index</span><span class="ev-value">10</span></div><div class="ev-row"><span class="ev-label">generated_id</span><span class="ev-value">Q10</span></div></div>
+        <div class="fix"><b>Fix</b><p>Add a stable, unique &quot;id&quot; such as &quot;SCI-042&quot;.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="stem" data-rule="QL301" data-question="DEF-012" data-search="ql301 multiple negations in stem stem warning the stem contains 2 negation cues (not, not). rewrite the stem in positive form, or split it into two questions. if a negative stem is essential, highlight the negative word (e.g. not). def-012 13 which of the following is not a reason that researchers did not accept the heliocentric model? not, not which of the following is not a reason that researchers did not accept the heliocentric model?">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL301</span>Multiple negations in stem</span>
+        <span class="finding-q">#13 &middot; DEF-012</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">The stem contains 2 negation cues (not, not).</p>
+        <p class="stemline">Which of the following is not a reason that researchers did not accept the heliocentric model?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">negation_cues</span><span class="ev-value">not, not</span></div><div class="ev-row"><span class="ev-label">stem</span><span class="ev-value">Which of the following is not a reason that researchers did not accept the heliocentric model?</span></div></div>
+        <div class="fix"><b>Fix</b><p>Rewrite the stem in positive form, or split it into two questions. If a negative stem is essential, highlight the negative word (e.g. NOT).</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="warning" data-category="metadata" data-rule="QL607" data-question="DEF-012" data-search="ql607 near-duplicate stem metadata warning the stem is 87% identical to question #2 (def-002). rewrite one of the stems so each item tests a distinct objective. def-012 13 which of the following is not a reason that researchers did not accept the heliocentric model? 0.87 which of the following is not a reason that researchers did not accept the heliocentric model? #2: which of the following is not a reason that scientists did not accept the heliocentric model? 0.85">
+      <summary>
+        <span class="sev sev--warning">WARNING</span>
+        <span class="finding-title"><span class="rule-id">QL607</span>Near-duplicate stem</span>
+        <span class="finding-q">#13 &middot; DEF-012</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">The stem is 87% identical to question #2 (DEF-002).</p>
+        <p class="stemline">Which of the following is not a reason that researchers did not accept the heliocentric model?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">similarity</span><span class="ev-value">0.87</span></div><div class="ev-row"><span class="ev-label">stem</span><span class="ev-value">Which of the following is not a reason that researchers did not accept the heliocentric model?</span></div><div class="ev-row"><span class="ev-label">similar_stem</span><span class="ev-value">#2: Which of the following is not a reason that scientists did not accept the heliocentric model?</span></div><div class="ev-row"><span class="ev-label">threshold</span><span class="ev-value">0.85</span></div></div>
+        <div class="fix"><b>Fix</b><p>Rewrite one of the stems so each item tests a distinct objective.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="info" data-category="stem" data-rule="QL302" data-question="DEF-003" data-search="ql302 vague quantifier stem info the stem uses vague quantification: often, many students. replace vague quantifiers with a measurable range, count or explicit condition (e.g. &#x27;more than half of the students&#x27;). def-003 3 many students often think that the capital of france is which city? often, many students many students often think that the capital of france is which city?">
+      <summary>
+        <span class="sev sev--info">INFO</span>
+        <span class="finding-title"><span class="rule-id">QL302</span>Vague quantifier</span>
+        <span class="finding-q">#3 &middot; DEF-003</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">The stem uses vague quantification: often, Many students.</p>
+        <p class="stemline">Many students often think that the capital of France is which city?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">quantifiers</span><span class="ev-value">often, Many students</span></div><div class="ev-row"><span class="ev-label">stem</span><span class="ev-value">Many students often think that the capital of France is which city?</span></div></div>
+        <div class="fix"><b>Fix</b><p>Replace vague quantifiers with a measurable range, count or explicit condition (e.g. &#x27;more than half of the students&#x27;).</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="info" data-category="accessibility" data-rule="QL504" data-question="DEF-003" data-search="ql504 uninformative alt text accessibility info alt text &quot;picture&quot; is generic. describe the information the image conveys, not the fact that it is an image (e.g. &quot;map highlighting france in western europe&quot;). def-003 3 many students often think that the capital of france is which city? assets/europe-map.png stem picture generic">
+      <summary>
+        <span class="sev sev--info">INFO</span>
+        <span class="finding-title"><span class="rule-id">QL504</span>Uninformative alt text</span>
+        <span class="finding-q">#3 &middot; DEF-003</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">Alt text &quot;picture&quot; is generic.</p>
+        <p class="stemline">Many students often think that the capital of France is which city?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">image_src</span><span class="ev-value">assets/europe-map.png</span></div><div class="ev-row"><span class="ev-label">location</span><span class="ev-value">stem</span></div><div class="ev-row"><span class="ev-label">alt_text</span><span class="ev-value">picture</span></div><div class="ev-row"><span class="ev-label">reason</span><span class="ev-value">generic</span></div></div>
+        <div class="fix"><b>Fix</b><p>Describe the information the image conveys, not the fact that it is an image (e.g. &quot;Map highlighting France in western Europe&quot;).</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="info" data-category="metadata" data-rule="QL603" data-question="DEF-005" data-search="ql603 explanation too brief metadata info explanation is only 8 characters long (minimum 20). explain the reasoning in a full sentence, not just &#x27;because&#x27; or the answer letter. def-005 5 which colour absorbs the most light? because. 8 20">
+      <summary>
+        <span class="sev sev--info">INFO</span>
+        <span class="finding-title"><span class="rule-id">QL603</span>Explanation too brief</span>
+        <span class="finding-q">#5 &middot; DEF-005</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">Explanation is only 8 characters long (minimum 20).</p>
+        <p class="stemline">Which colour absorbs the most light?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">explanation</span><span class="ev-value">Because.</span></div><div class="ev-row"><span class="ev-label">length</span><span class="ev-value">8</span></div><div class="ev-row"><span class="ev-label">minimum</span><span class="ev-value">20</span></div></div>
+        <div class="fix"><b>Fix</b><p>Explain the reasoning in a full sentence, not just &#x27;Because&#x27; or the answer letter.</p></div>
+      </div>
+    </details>
+    <details class="finding" data-severity="info" data-category="options" data-rule="QL206" data-question="DEF-005" data-search="ql206 meta-option present options info option e is a meta-option (&quot;all of the above&quot;). replace the meta-option with a content-based distractor, or confirm that the local style guide allows it. def-005 6 which statement about photosynthesis is correct? e. all of the above a. plants use sunlight to make food | b. plants use sunlight to make food | c. animals make food from sunlight | d. fungi absorb sunlight | e. all of the above">
+      <summary>
+        <span class="sev sev--info">INFO</span>
+        <span class="finding-title"><span class="rule-id">QL206</span>Meta-option present</span>
+        <span class="finding-q">#6 &middot; DEF-005</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="finding-content">
+        <p class="message">Option E is a meta-option (&quot;All of the above&quot;).</p>
+        <p class="stemline">Which statement about photosynthesis is correct?</p>
+        <div class="evidence"><div class="ev-row"><span class="ev-label">option</span><span class="ev-value">E. All of the above</span></div><div class="ev-row"><span class="ev-label">options</span><span class="ev-value">A. Plants use sunlight to make food | B. plants use sunlight to make food | C. Animals make food from sunlight | D. Fungi absorb sunlight | E. All of the above</span></div></div>
+        <div class="fix"><b>Fix</b><p>Replace the meta-option with a content-based distractor, or confirm that the local style guide allows it.</p></div>
+      </div>
+    </details></div>
+    <div class="no-matches" id="no-matches" hidden>No findings match the current filters.</div>
+
+  <div class="section-head" id="questions">
+    <div>
+      <h2>Question matrix</h2>
+      <p>Per-question score uses the same weights and budget; use it to triage fixes.</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>ID</th><th>Type</th><th>Stem</th><th>Status</th><th>Score</th><th>Findings</th></tr></thead>
+      <tbody>
+      <tr>
+        <td class="cell-num">1</td>
+        <td class="qid">DEF-001</td>
+        <td class="cell-num">single choice</td>
+        <td class="qstem">Which planet is known as the Red Planet?</td>
+        <td><span class="status-pill status-pill--error">error</span></td>
+        <td class="qscore">57.5</td>
+        <td><span class="sev-text--error">1E</span> <span class="sev-text--warning">1W</span> <div><span class="rule-chip">QL101</span><span class="rule-chip">QL601</span></div></td>
+      </tr>
+      <tr>
+        <td class="cell-num">2</td>
+        <td class="qid">DEF-002</td>
+        <td class="cell-num">single choice</td>
+        <td class="qstem">Which of the following is not a reason that scientists did not accept the heliocentric model?</td>
+        <td><span class="status-pill status-pill--error">error</span></td>
+        <td class="qscore">57.5</td>
+        <td><span class="sev-text--error">1E</span> <span class="sev-text--warning">1W</span> <div><span class="rule-chip">QL102</span><span class="rule-chip">QL301</span></div></td>
+      </tr>
+      <tr>
+        <td class="cell-num">3</td>
+        <td class="qid">DEF-003</td>
+        <td class="cell-num">single choice</td>
+        <td class="qstem">Many students often think that the capital of France is which city?</td>
+        <td><span class="status-pill status-pill--error">error</span></td>
+        <td class="qscore">62.5</td>
+        <td><span class="sev-text--error">1E</span> <span class="sev-text--info">2I</span><div><span class="rule-chip">QL103</span><span class="rule-chip">QL302</span><span class="rule-chip">QL504</span></div></td>
+      </tr>
+      <tr>
+        <td class="cell-num">4</td>
+        <td class="qid">DEF-004</td>
+        <td class="cell-num">single choice</td>
+        <td class="qstem">According to the above, which statement is correct?</td>
+        <td><span class="status-pill status-pill--error">error</span></td>
+        <td class="qscore">27.5</td>
+        <td><span class="sev-text--error">2E</span> <span class="sev-text--warning">1W</span> <div><span class="rule-chip">QL104</span><span class="rule-chip">QL304</span><span class="rule-chip">QL602</span></div></td>
+      </tr>
+      <tr>
+        <td class="cell-num">5</td>
+        <td class="qid">DEF-005</td>
+        <td class="cell-num">multiple choice</td>
+        <td class="qstem">Which colour absorbs the most light?</td>
+        <td><span class="status-pill status-pill--warning">warning</span></td>
+        <td class="qscore">71.2</td>
+        <td><span class="sev-text--warning">2W</span> <span class="sev-text--info">1I</span><div><span class="rule-chip">QL105</span><span class="rule-chip">QL402</span><span class="rule-chip">QL603</span></div></td>
+      </tr>
+      <tr>
+        <td class="cell-num">6</td>
+        <td class="qid">DEF-005</td>
+        <td class="cell-num">single choice</td>
+        <td class="qstem">Which statement about photosynthesis is correct?</td>
+        <td><span class="status-pill status-pill--error">error</span></td>
+        <td class="qscore">36.3</td>
+        <td><span class="sev-text--error">2E</span> <span class="sev-text--info">1I</span><div><span class="rule-chip">QL201</span><span class="rule-chip">QL206</span><span class="rule-chip">QL605</span></div></td>
+      </tr>
+      <tr>
+        <td class="cell-num">7</td>
+        <td class="qid">DEF-007</td>
+        <td class="cell-num">single choice</td>
+        <td class="qstem">Which city is the capital of France?</td>
+        <td><span class="status-pill status-pill--error">error</span></td>
+        <td class="qscore">57.5</td>
+        <td><span class="sev-text--error">1E</span> <span class="sev-text--warning">1W</span> <div><span class="rule-chip">QL202</span><span class="rule-chip">QL501</span></div></td>
+      </tr>
+      <tr>
+        <td class="cell-num">8</td>
+        <td class="qid">DEF-008</td>
+        <td class="cell-num">single choice</td>
+        <td class="qstem">Notwithstanding the considerable heterogeneity characterizing contemporary atmospheric stratification, anthropogenic…</td>
+        <td><span class="status-pill status-pill--warning">warning</span></td>
+        <td class="qscore">50.0</td>
+        <td><span class="sev-text--warning">4W</span> <div><span class="rule-chip">QL203</span><span class="rule-chip">QL204</span><span class="rule-chip">QL502</span><span class="rule-chip">QL503</span></div></td>
+      </tr>
+      <tr>
+        <td class="cell-num">9</td>
+        <td class="qid">DEF-009</td>
+        <td class="cell-num">single choice</td>
+        <td class="qstem">Evaluate which instrument is most useful for measuring the temperature of a liquid, and justify your choice.</td>
+        <td><span class="status-pill status-pill--warning">warning</span></td>
+        <td class="qscore">75.0</td>
+        <td><span class="sev-text--warning">2W</span> <div><span class="rule-chip">QL401</span><span class="rule-chip">QL503</span></div></td>
+      </tr>
+      <tr>
+        <td class="cell-num">10</td>
+        <td class="qid">Q10</td>
+        <td class="cell-num">single choice</td>
+        <td class="qstem">Temperature units</td>
+        <td><span class="status-pill status-pill--error">error</span></td>
+        <td class="qscore">32.5</td>
+        <td><span class="sev-text--error">1E</span> <span class="sev-text--warning">3W</span> <div><span class="rule-chip">QL205</span><span class="rule-chip">QL207</span><span class="rule-chip">QL303</span><span class="rule-chip">QL604</span></div></td>
+      </tr>
+      <tr>
+        <td class="cell-num">11</td>
+        <td class="qid">DEF-011</td>
+        <td class="cell-num">single choice</td>
+        <td class="qstem">Which planet is known as the Red Planet?</td>
+        <td><span class="status-pill status-pill--error">error</span></td>
+        <td class="qscore">70.0</td>
+        <td><span class="sev-text--error">1E</span> <div><span class="rule-chip">QL606</span></div></td>
+      </tr>
+      <tr>
+        <td class="cell-num">12</td>
+        <td class="qid">Q12</td>
+        <td class="cell-num">short answer</td>
+        <td class="qstem"><em>(no stem)</em></td>
+        <td><span class="status-pill status-pill--error">error</span></td>
+        <td class="qscore">70.0</td>
+        <td><span class="sev-text--error">1E</span> <div><span class="rule-chip">QL001</span></div></td>
+      </tr>
+      <tr>
+        <td class="cell-num">13</td>
+        <td class="qid">DEF-012</td>
+        <td class="cell-num">single choice</td>
+        <td class="qstem">Which of the following is not a reason that researchers did not accept the heliocentric model?</td>
+        <td><span class="status-pill status-pill--warning">warning</span></td>
+        <td class="qscore">75.0</td>
+        <td><span class="sev-text--warning">2W</span> <div><span class="rule-chip">QL301</span><span class="rule-chip">QL607</span></div></td>
+      </tr></tbody>
+    </table>
+  </div>
+
+
+    <div class="section-head"><div><h2>Rules triggered</h2><p>Grouped counts make it easy to see systemic authoring issues.</p></div></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Rule</th><th>Name</th><th>Category</th><th>Severity</th><th>Findings</th></tr></thead>
+        <tbody>
+      <tr>
+        <td class="mono">QL001</td>
+        <td>Malformed question object</td>
+        <td class="cell-num">structure</td>
+        <td><span class="sev sev--error">error</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL101</td>
+        <td>Missing answer key</td>
+        <td class="cell-num">answer</td>
+        <td><span class="sev sev--error">error</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL102</td>
+        <td>Answer key does not resolve</td>
+        <td class="cell-num">answer</td>
+        <td><span class="sev sev--error">error</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL103</td>
+        <td>Answer text does not match options</td>
+        <td class="cell-num">answer</td>
+        <td><span class="sev sev--error">error</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL104</td>
+        <td>Several keys in a single-choice item</td>
+        <td class="cell-num">answer</td>
+        <td><span class="sev sev--error">error</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL105</td>
+        <td>Repeated answer key</td>
+        <td class="cell-num">answer</td>
+        <td><span class="sev sev--warning">warning</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL201</td>
+        <td>Duplicate options</td>
+        <td class="cell-num">options</td>
+        <td><span class="sev sev--error">error</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL202</td>
+        <td>Option contains another option</td>
+        <td class="cell-num">options</td>
+        <td><span class="sev sev--warning">warning</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL203</td>
+        <td>Implausible distractors</td>
+        <td class="cell-num">options</td>
+        <td><span class="sev sev--warning">warning</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL204</td>
+        <td>Option length cue</td>
+        <td class="cell-num">options</td>
+        <td><span class="sev sev--warning">warning</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL205</td>
+        <td>Unusual option count</td>
+        <td class="cell-num">options</td>
+        <td><span class="sev sev--warning">warning</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL206</td>
+        <td>Meta-option present</td>
+        <td class="cell-num">options</td>
+        <td><span class="sev sev--info">info</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL207</td>
+        <td>Empty option</td>
+        <td class="cell-num">options</td>
+        <td><span class="sev sev--error">error</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL301</td>
+        <td>Multiple negations in stem</td>
+        <td class="cell-num">stem</td>
+        <td><span class="sev sev--warning">warning</span></td>
+        <td class="qscore">2</td>
+      </tr>
+      <tr>
+        <td class="mono">QL302</td>
+        <td>Vague quantifier</td>
+        <td class="cell-num">stem</td>
+        <td><span class="sev sev--info">info</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL303</td>
+        <td>Underspecified stem</td>
+        <td class="cell-num">stem</td>
+        <td><span class="sev sev--warning">warning</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL304</td>
+        <td>Dangling external reference</td>
+        <td class="cell-num">stem</td>
+        <td><span class="sev sev--warning">warning</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL401</td>
+        <td>Bloom level mismatch</td>
+        <td class="cell-num">bloom</td>
+        <td><span class="sev sev--warning">warning</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL402</td>
+        <td>Unknown Bloom level</td>
+        <td class="cell-num">bloom</td>
+        <td><span class="sev sev--warning">warning</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL501</td>
+        <td>Image without alternative text</td>
+        <td class="cell-num">accessibility</td>
+        <td><span class="sev sev--error">error</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL502</td>
+        <td>Reading level too high</td>
+        <td class="cell-num">accessibility</td>
+        <td><span class="sev sev--warning">warning</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL503</td>
+        <td>Reading level above target grade</td>
+        <td class="cell-num">accessibility</td>
+        <td><span class="sev sev--warning">warning</span></td>
+        <td class="qscore">2</td>
+      </tr>
+      <tr>
+        <td class="mono">QL504</td>
+        <td>Uninformative alt text</td>
+        <td class="cell-num">accessibility</td>
+        <td><span class="sev sev--info">info</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL601</td>
+        <td>Missing explanation</td>
+        <td class="cell-num">metadata</td>
+        <td><span class="sev sev--warning">warning</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL602</td>
+        <td>Explanation cites a different option</td>
+        <td class="cell-num">metadata</td>
+        <td><span class="sev sev--error">error</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL603</td>
+        <td>Explanation too brief</td>
+        <td class="cell-num">metadata</td>
+        <td><span class="sev sev--info">info</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL604</td>
+        <td>Missing question id</td>
+        <td class="cell-num">metadata</td>
+        <td><span class="sev sev--warning">warning</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL605</td>
+        <td>Duplicate question id</td>
+        <td class="cell-num">metadata</td>
+        <td><span class="sev sev--error">error</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL606</td>
+        <td>Duplicate stem</td>
+        <td class="cell-num">metadata</td>
+        <td><span class="sev sev--error">error</span></td>
+        <td class="qscore">1</td>
+      </tr>
+      <tr>
+        <td class="mono">QL607</td>
+        <td>Near-duplicate stem</td>
+        <td class="cell-num">metadata</td>
+        <td><span class="sev sev--warning">warning</span></td>
+        <td class="qscore">1</td>
+      </tr></tbody>
+      </table>
+    </div>
+
+  <section class="method">
+    <h2>Method &amp; configuration</h2>
+    <p>QuizLint is deterministic: no LLM, no network calls, no hidden judgement. Every rule is a documented heuristic with inspectable evidence. Score = 100 x max(0, 1 - penalty / (questions x budget)); penalties are error=12, warning=5, info=1.5, with a budget of 40 points per question.</p>
+    <div class="method-grid">
+      <div><div class="k">Rules enabled</div><div class="v">30 of 30</div></div>
+      <div><div class="k">Config source</div><div class="v"><code>&lt;defaults&gt;</code></div></div>
+      <div><div class="k">Ignore rules</div><div class="v">0</div></div>
+      <div><div class="k">Engine</div><div class="v">QuizLint v1.0.0</div></div>
+    </div>
+    <p style="margin-top:16px;margin-bottom:0">Readability checks run for English-language banks only. The report is a single static HTML file and can be archived, emailed or opened without a server.</p>
+  </section>
+
+  <footer>Generated by QuizLint 1.0.0 on 2026-12-15T16:01:34+00:00. Deterministic, offline, CPU-only.</footer>
+</main>
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll("details.finding"));
+  if (!cards.length) return;
+  var search = document.getElementById("finding-search");
+  var chips = Array.prototype.slice.call(document.querySelectorAll("[data-severity-filter]"));
+  var category = document.getElementById("category-filter");
+  var rule = document.getElementById("rule-filter");
+  var showing = document.getElementById("showing-count");
+  var noMatches = document.getElementById("no-matches");
+  var severity = "all";
+
+  function apply() {
+    var query = (search.value || "").trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (card) {
+      var matches = (severity === "all" || card.dataset.severity === severity) &&
+        (!category.value || category.value === "all" || card.dataset.category === category.value) &&
+        (!rule.value || rule.value === "all" || card.dataset.rule === rule.value) &&
+        (!query || (card.dataset.search || "").indexOf(query) !== -1);
+      card.hidden = !matches;
+      if (matches) visible += 1;
+    });
+    if (showing) showing.textContent = visible + " of " + cards.length;
+    if (noMatches) noMatches.hidden = visible !== 0;
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (other) { other.classList.remove("active"); });
+      chip.classList.add("active");
+      severity = chip.dataset.severityFilter;
+      apply();
+    });
+  });
+  if (search) search.addEventListener("input", apply);
+  if (category) category.addEventListener("change", apply);
+  if (rule) rule.addEventListener("change", apply);
+  var expand = document.getElementById("expand-all");
+  if (expand) expand.addEventListener("click", function () { cards.forEach(function (c) { c.open = true; }); });
+  var collapse = document.getElementById("collapse-all");
+  if (collapse) collapse.addEventListener("click", function () { cards.forEach(function (c) { c.open = false; }); });
+  window.addEventListener("beforeprint", function () { cards.forEach(function (c) { c.open = true; }); });
+  apply();
+})();
+</script>
+</body>
+</html>

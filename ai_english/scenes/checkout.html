@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+palette: #FFF4E6 ground · #0F766E accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句话就能退房、寄存行李、叫车，"Could you ___ for me?" 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: hotel-checkout.png — hotel checkout desk with luggage storage, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(15,118,110,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#0a3d38;margin:0 0 4px;}
+.ipa{font-size:15px;color:#3a8a82;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 29 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#0F766E;font-weight:900;">🧳 退房和离开</h1>
+  </div>
+  <img data-element-id="scene" data-caption="退房场景" src="hotel-checkout.png" alt="旅客在酒店前台退房，旁边是行李寄存处" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#CCFBF1;">🙋</div><div>
+      <p class="en">I'd like to check out, please. 🔑</p><p class="ipa">check out 退房 · 前台可能问：Did you use the minibar?</p><p class="zh">我要退房。</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#F0FDFA;"><div class="who" style="background:#CCFBF1;">🙋</div><div>
+      <p class="en">Can I leave my luggage here until 5? 🧳</p><p class="ipa">until /ənˈtɪl/ 直到 · 取行李时：I'm here to pick up my bags.</p><p class="zh">我能把行李寄存到5点吗？</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#CCFBF1;">🙋</div><div>
+      <p class="en">Could you call a taxi to the airport for me? 🚕</p><p class="ipa">大概多久到机场：How long does it take to get there?</p><p class="zh">能帮我叫一辆去机场的出租车吗？</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#0F766E;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 万能句型：Could you ___ for me?</div>
+    <div style="font-size:18px;line-height:1.6;">请前台帮忙：<br>Could you <b>print this</b> for me? · Could you <b>book a taxi</b> for me? · Could you <b>keep my bags</b> for me?<br><span style="color:#99F6E4;">核对账单：Could I see the bill? I think there's a mistake.</span></div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,561 @@
+{
+  "schema": "eval-mvp-content/products",
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-16",
+  "source_report": "个人助理AI产品评测产品范围定义报告.md",
+  "report_section": "1.4-1.6, 2.7.3",
+  "selection": {
+    "ranked_product_count": 6,
+    "reference_product_count": 2,
+    "rule": "6 个参评产品严格按报告 2.7.3 选定；M365 Copilot 与 Gemini for Workspace 为套件绑定型参照，只做事实卡与 2-3 个任务，不进入总榜、不与独立助理混排。",
+    "coverage_note": "6 个参评产品覆盖：国内办公 Agent 工作台（千问办公/WorkBuddy/豆包工作/Kimi Work）、国内独立通用助理（腾讯元宝）、海外代表（ChatGPT Business）；套件绑定型由同文件 reference_products 中的 M365 Copilot、Gemini for Workspace 承担。若产品方要求套件型进入参评六席，建议以 m365_copilot 替换 tencent_yuanbao，但需同步调整任务权重与榜单口径（报告 1.2 指出两类总分不可直接比较）。"
+  },
+  "conventions": {
+    "price_as_of": "2026-12-16",
+    "price_disclaimer": "价格为调研时点官方定价页/帮助中心或权威媒体口径，随套餐调整与地区税费变化，实际以结算页/合同为准；标记 media_unverified 的条目未经官方页确认，开发不得作为结算依据。",
+    "capability_marks": {
+      "strong": "官方明示或强证据（对应报告矩阵 ●）",
+      "limited": "有能力但需验证或能力有限（对应 ○）",
+      "none": "未见公开说明（对应 —）"
+    },
+    "evidence_levels": {
+      "E0": "厂商官网/帮助中心/定价页/白皮书：可证功能存在、定价、入口、公开限制",
+      "E1": "厂商演示/发布会/销售材料：可证声称能力与典型场景",
+      "E2": "用户截图/录屏/账单/后台配置：可证单次事实、成本、权限设置",
+      "E3": "导出的原生产物文件：可证输出质量、格式保真、可编辑性",
+      "E4": "受控完整运行记录（录屏+日志+产物+多次重复）：可证完成率、pass^k、时延、成本"
+    }
+  },
+  "products": [
+    {
+      "id": "qwenwork",
+      "name": "千问办公",
+      "name_en": "QwenWork",
+      "vendor": "阿里巴巴集团 / 阿里云",
+      "vendor_country": "CN",
+      "category": {
+        "layer": "B",
+        "layer_name": "办公 Agent 工作台",
+        "assistant_class": "核心个人助理",
+        "secondary_layers": []
+      },
+      "mvp_role": "ranked",
+      "positioning": "阿里巴巴一站式办公 AI 智能体平台，主张“不止于对话，更注重交付”，可完成数据分析、PPT、视频剪辑、网页搭建等任务。",
+      "target_users": ["个人用户", "钉钉生态内组织与员工", "电商/教培/营销/财务/市场研究岗位"],
+      "entry_points": [
+        {"type": "web", "detail": "网页版", "url": "https://qwenwork.cn", "verification": "E0"},
+        {"type": "desktop", "platforms": ["Windows", "macOS"], "detail": "桌面客户端；浏览器自动化目前仅客户端支持", "verification": "E0"},
+        {"type": "suite_embed", "suite": "钉钉", "detail": "钉钉 PC/移动端内嵌入口；公测期宣布即将开放，当前可用性待验证", "verification": "E1", "status": "pending_verification"}
+      ],
+      "pricing": {
+        "currency": "CNY",
+        "billing_model": "订阅席位 + 积分制，连续包月/年付有折扣",
+        "tiers": [
+          {"name": "个人免费版", "price": 0, "currency": "CNY", "billing_cycle": "month", "verification": "official"},
+          {"name": "个人基础版", "price": 28, "currency": "CNY", "billing_cycle": "per_month_list", "verification": "official"},
+          {"name": "个人标准版", "price": 98, "currency": "CNY", "billing_cycle": "per_month_list", "verification": "official"},
+          {"name": "个人高级版", "price": 198, "currency": "CNY", "billing_cycle": "per_month_list", "verification": "official"},
+          {"name": "企业标准版", "price": 198, "currency": "CNY", "billing_cycle": "per_seat_per_month", "verification": "official"},
+          {"name": "企业旗舰版", "price": 298, "currency": "CNY", "billing_cycle": "per_seat_per_month", "verification": "official"}
+        ],
+        "notes": ["积分制，积分消耗规则以定价页与帮助中心为准", "企业安全能力（VPC、专属市场、可信网络）需企业版"]
+      },
+      "capability_tags": ["writing", "spreadsheet", "slides", "meeting", "email", "cross_app", "agent", "browser_automation", "local_files", "scheduled_tasks", "web_app_building", "dingtalk_ecosystem"],
+      "capabilities": {
+        "writing": {"mark": "strong", "evidence": "E0", "note": "官方文档明示"},
+        "spreadsheet": {"mark": "strong", "evidence": "E0", "note": "数据分析为核心场景"},
+        "slides": {"mark": "strong", "evidence": "E0", "note": "PPT 生成"},
+        "meeting": {"mark": "limited", "evidence": "E1", "note": "会议能力公开描述有限，待实测"},
+        "email": {"mark": "strong", "evidence": "E0", "note": "钉钉内邮件编辑/周报"},
+        "cross_app": {"mark": "strong", "evidence": "E0", "note": "钉钉、本地文件、浏览器自动化"},
+        "agent": {"mark": "strong", "evidence": "E0", "note": "任务自主规划与交付、云端定时任务"},
+        "multimodal": {"mark": "limited", "evidence": "E1", "note": "视频剪辑等声明能力，实测待补"}
+      },
+      "public_limits": [
+        "浏览器自动化目前仅客户端支持",
+        "网页全栈制作目前支持网页版和钉钉端，客户端即将开放",
+        "深度依赖钉钉账号与生态",
+        "企业安全能力（VPC、专属市场、可信网络）需企业版",
+        "公测期功能与价格可能调整"
+      ],
+      "evaluation_focus": ["钉钉内闭环是否减少切换成本", "本地文件读写与浏览器自动化权限边界", "长任务（定时任务、网页全栈）失败恢复", "积分消耗可预测性"],
+      "evidence_status": {
+        "fact_card_level": "E0",
+        "performance_measured": false,
+        "note": "本环境无法登录，仅有公开事实；完成率/质量/稳定性全部待 E3/E4 证据",
+        "last_verified": "2026-12-16",
+        "pending_verification": ["钉钉内嵌入口实际可用性", "macOS 客户端功能与下载渠道", "积分与具体任务的换算关系"]
+      },
+      "sources": [
+        {"id": "S1", "title": "阿里巴巴集团：推出一站式办公 AI 智能体平台“千问办公”", "publisher": "Alibaba Group", "url": "https://www.alibabagroup.com/document-2021039099929952256", "kind": "official"},
+        {"id": "S2", "title": "千问办公帮助中心：千问办公简介", "publisher": "QwenWork", "url": "https://qwenwork.cn/docs/product-introduction", "kind": "official"},
+        {"id": "S3", "title": "千问办公：定价页", "publisher": "QwenWork", "url": "https://qwenwork.cn/pricing", "kind": "official"},
+        {"id": "S4", "title": "阿里云帮助中心：个人版权益", "publisher": "阿里云", "url": "https://help.aliyun.com/zh/qwenwork/qw-personal-benefits", "kind": "official"},
+        {"id": "S5", "title": "新华网：阿里“千问办公”开启公测", "publisher": "新华网", "url": "http://www.xinhuanet.com/tech/20260804/9735997ec1ce4738a74d8ea933b9ec0d/c.html", "kind": "media_official"}
+      ]
+    },
+    {
+      "id": "workbuddy",
+      "name": "WorkBuddy",
+      "name_en": "WorkBuddy",
+      "vendor": "腾讯",
+      "vendor_country": "CN",
+      "category": {
+        "layer": "B",
+        "layer_name": "办公 Agent 工作台",
+        "assistant_class": "核心个人助理",
+        "secondary_layers": []
+      },
+      "mvp_role": "ranked",
+      "positioning": "腾讯推出的“全场景职场 AI 智能体桌面工作台”，自然语言下达任务，自主规划并交付文档、表格、PPT 等成果。",
+      "target_users": ["职场个人", "团队与企业", "HR/行政/运营/销售岗位", "代码开发、设计创意、项目协作人群"],
+      "entry_points": [
+        {"type": "desktop", "platforms": ["Windows", "macOS"], "detail": "桌面工作台；macOS 支持情况以下载页为准", "verification": "E0", "status": "macos_pending_verification"},
+        {"type": "cloud_marketplace", "detail": "企业版通过腾讯云购买", "url": "https://cloud.tencent.cn/document/product/1831/134333", "verification": "E0"}
+      ],
+      "pricing": {
+        "currency": "CNY",
+        "billing_model": "订阅 + 积分（加量包）；企业版席位与运行时 Credits 分开结算",
+        "tiers": [
+          {"name": "个人体验版", "price": 0, "currency": "CNY", "billing_cycle": "month", "verification": "official"},
+          {"name": "个人标准版", "price": 99, "currency": "CNY", "billing_cycle": "per_month_list", "verification": "official"},
+          {"name": "个人高级版", "price": 199, "currency": "CNY", "billing_cycle": "per_month_list", "verification": "official"},
+          {"name": "个人旗舰版", "price": 999, "currency": "CNY", "billing_cycle": "per_month_list", "verification": "official"},
+          {"name": "连续包月折扣", "price": 0.7, "currency": "CNY", "billing_cycle": "discount_multiplier", "note": "连续包月 7 折、连续包年 5.6 折", "verification": "official"},
+          {"name": "积分加量包", "price": 50, "currency": "CNY", "billing_cycle": "1000_credits", "verification": "official"},
+          {"name": "企业版", "price": 2376, "currency": "CNY", "billing_cycle": "per_person_per_year", "verification": "official_tencent_cloud"}
+        ],
+        "notes": ["企业版 1 席起购", "会话运行时费用与 Credits 分开结算，存在成本失控风险", "不同版本在模型、积分、自动任务数、项目数、资料库容量上有硬上限"]
+      },
+      "capability_tags": ["writing", "spreadsheet", "slides", "cross_app", "agent", "multi_agent", "parallel_tasks", "local_files", "mcp", "skills", "connectors", "result_acceptance"],
+      "capabilities": {
+        "writing": {"mark": "strong", "evidence": "E0", "note": ""},
+        "spreadsheet": {"mark": "strong", "evidence": "E0", "note": ""},
+        "slides": {"mark": "strong", "evidence": "E0", "note": ""},
+        "meeting": {"mark": "none", "evidence": "E0", "note": "公开资料未见会议能力"},
+        "email": {"mark": "none", "evidence": "E0", "note": "公开资料未见邮件能力"},
+        "cross_app": {"mark": "strong", "evidence": "E0", "note": "授权本地文件夹、MCP Server、Skills、连接器"},
+        "agent": {"mark": "strong", "evidence": "E0", "note": "多任务并行、多智能体、结果验收"},
+        "multimodal": {"mark": "limited", "evidence": "E1", "note": "以文档/数据交付为主，多模态待实测"}
+      },
+      "public_limits": [
+        "本地文件操作需用户授权文件夹",
+        "高危指令会被拦截",
+        "不同版本在模型、积分、自动任务数、项目数、资料库容量上有硬上限",
+        "企业版计费与个人版分离，运行时费用另计"
+      ],
+      "evaluation_focus": ["桌面端本地文件“真操作”成功率与可回滚性", "多任务并行资源争抢", "MCP/连接器实际可用数量", "企业版运行时费用是否导致成本失控"],
+      "evidence_status": {
+        "fact_card_level": "E0",
+        "performance_measured": false,
+        "note": "无实测性能数据",
+        "last_verified": "2026-12-16",
+        "pending_verification": ["macOS 客户端下载与功能完整性", "企业微信入口可用性", "MCP/连接器实际数量与稳定性"]
+      },
+      "sources": [
+        {"id": "S6", "title": "WorkBuddy 帮助中心：WorkBuddy 简介", "publisher": "WorkBuddy", "url": "https://www.workbuddy.cn/docs/workbuddy/", "kind": "official"},
+        {"id": "S7", "title": "WorkBuddy：定价详情", "publisher": "WorkBuddy", "url": "https://www.workbuddy.cn/docs/workbuddy/Pricing", "kind": "official"},
+        {"id": "S8", "title": "WorkBuddy：产品介绍", "publisher": "WorkBuddy", "url": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Product-Guide", "kind": "official"},
+        {"id": "S9", "title": "腾讯云：WorkBuddy Enterprise 计费概述", "publisher": "腾讯云", "url": "https://cloud.tencent.cn/document/product/1831/134333", "kind": "official"}
+      ]
+    },
+    {
+      "id": "doubao_work",
+      "name": "豆包工作",
+      "name_en": "Doubao Work",
+      "vendor": "字节跳动",
+      "vendor_country": "CN",
+      "category": {
+        "layer": "B",
+        "layer_name": "办公 Agent 工作台",
+        "assistant_class": "核心个人助理",
+        "secondary_layers": ["A 独立通用助理（豆包 App）"]
+      },
+      "mvp_role": "ranked",
+      "positioning": "面向生产力场景的 Agent 产品，围绕目标自主拆解任务、调用工具、推进复杂流程，并与飞书深度打通；豆包为其消费级通用助理入口。",
+      "target_users": ["个人消费者（豆包）", "使用飞书的中小团队与大型企业", "内容/运营/营销/数据分析岗位"],
+      "entry_points": [
+        {"type": "web", "detail": "豆包工作网页版", "url": "https://www.doubao.com/work", "verification": "E0"},
+        {"type": "desktop", "platforms": ["Windows", "macOS"], "detail": "豆包电脑版 / 豆包工作电脑版", "verification": "E0"},
+        {"type": "mobile", "platforms": ["iOS", "Android"], "detail": "豆包 App", "verification": "E0"},
+        {"type": "suite_embed", "suite": "飞书", "detail": "飞书内使用，覆盖日历/会议/审批/云文档/知识库", "verification": "E0"}
+      ],
+      "pricing": {
+        "currency": "CNY",
+        "billing_model": "团队/席位订阅 + 点数制，可加购 AI 用量套餐",
+        "tiers": [
+          {"name": "团队标准套餐", "price": 99, "currency": "CNY", "billing_cycle": "per_seat_per_month", "verification": "official"},
+          {"name": "团队标准套餐（年付折合）", "price": 82.5, "currency": "CNY", "billing_cycle": "per_seat_per_month_annual_equiv", "verification": "official"},
+          {"name": "领航套餐", "price": 198, "currency": "CNY", "billing_cycle": "per_seat_per_month", "verification": "official"},
+          {"name": "领航套餐（年付折合）", "price": 166, "currency": "CNY", "billing_cycle": "per_seat_per_month_annual_equiv", "verification": "official"},
+          {"name": "高阶定制", "price": null, "currency": "CNY", "billing_cycle": "quote", "note": "媒体口径 100 席起、定制报价，待官方核实", "verification": "media_unverified"},
+          {"name": "豆包个人标准版", "price": 68, "currency": "CNY", "billing_cycle": "per_month", "verification": "media_unverified"},
+          {"name": "豆包个人加强版", "price": 200, "currency": "CNY", "billing_cycle": "per_month", "verification": "media_unverified"},
+          {"name": "豆包个人高级版", "price": 500, "currency": "CNY", "billing_cycle": "per_month", "verification": "media_unverified"}
+        ],
+        "notes": ["MVP 评测对象为“豆包工作”团队/生产力场景，消费级豆包订阅价仅作背景", "可搜文档数量、存储、会议人数等按套餐硬限制"]
+      },
+      "capability_tags": ["writing", "spreadsheet", "slides", "meeting", "email", "cross_app", "agent", "feishu_ecosystem", "enterprise_knowledge", "local_files", "browser_automation", "virtual_desktop", "multimodal"],
+      "capabilities": {
+        "writing": {"mark": "strong", "evidence": "E0", "note": ""},
+        "spreadsheet": {"mark": "strong", "evidence": "E0", "note": ""},
+        "slides": {"mark": "strong", "evidence": "E0", "note": ""},
+        "meeting": {"mark": "strong", "evidence": "E0", "note": "智能纪要"},
+        "email": {"mark": "limited", "evidence": "E1", "note": "邮件能力公开描述有限，待实测"},
+        "cross_app": {"mark": "strong", "evidence": "E0", "note": "飞书日历/会议/审批、本地电脑、浏览器、虚拟桌面"},
+        "agent": {"mark": "strong", "evidence": "E0", "note": "自主拆解与执行复杂流程"},
+        "multimodal": {"mark": "strong", "evidence": "E1", "note": "媒体实测多模态领先；虚拟桌面为 Windows 场景（媒体口径）"}
+      },
+      "public_limits": [
+        "企业知识检索受用户权限约束",
+        "虚拟桌面为 Windows 场景（媒体实测口径）",
+        "高阶企业订阅席位门槛与用量套餐搭配为媒体口径，待验证",
+        "“企业数据不用于模型训练”写在团队/企业套餐权益中，个人版适用范围需看隐私条款"
+      ],
+      "evaluation_focus": ["飞书深度集成是否形成生态偏差", "虚拟桌面稳定性与对用户干扰", "企业知识权限是否真的不越权", "点数消耗与视频/图片生成耦合"],
+      "evidence_status": {
+        "fact_card_level": "E0",
+        "performance_measured": false,
+        "note": "官方定价页已核；消费级档位与企业门槛为媒体口径",
+        "last_verified": "2026-12-16",
+        "pending_verification": ["高阶定制席位门槛与报价", "个人版数据训练条款", "虚拟桌面在非 Windows 环境的可用性"]
+      },
+      "sources": [
+        {"id": "S10", "title": "ByteDance Newsroom：介绍一位新伙伴——豆包工作", "publisher": "ByteDance", "url": "https://www.bytedance.com/newsroom/introducing-doubao-work", "kind": "official"},
+        {"id": "S11", "title": "豆包工作：定价页", "publisher": "字节跳动", "url": "https://www.doubao.com/work/pricing", "kind": "official"},
+        {"id": "S12", "title": "豆包工作帮助中心：使用企业知识与协作能力", "publisher": "字节跳动", "url": "https://www.doubao.com/work/docs/zh-cn/articles/379682566793-knowledge-collaboration", "kind": "official"},
+        {"id": "S13", "title": "经济参考报：豆包工作正式发布", "publisher": "经济参考报", "url": "http://jjckb.xinhuanet.com/20260827/8d7752b14e6c462f8606416d62846be9/c.html", "kind": "media_official"},
+        {"id": "S65", "title": "钛媒体：文心升级、豆包收费，AI告别“唯流量论”", "publisher": "钛媒体", "url": "https://www.tmtpost.com/8041957.html", "kind": "media"},
+        {"id": "S66", "title": "36氪：豆包工作进企业，要过几道关？", "publisher": "36氪", "url": "https://m.36kr.com/p/4062358547387524", "kind": "media"}
+      ]
+    },
+    {
+      "id": "kimi_work",
+      "name": "Kimi Work",
+      "name_en": "Kimi / Kimi Work",
+      "vendor": "月之暗面 Moonshot AI",
+      "vendor_country": "CN",
+      "category": {
+        "layer": "B",
+        "layer_name": "办公 Agent 工作台（Kimi Work 本地 Agent）",
+        "assistant_class": "核心个人助理",
+        "secondary_layers": ["A 独立通用助理（Kimi App）"]
+      },
+      "mvp_role": "ranked",
+      "positioning": "通用 AI 助理，强调 Agent 自主执行、Agent Swarm 并行与 Kimi Work 本地 Agent，面向知识工作者。",
+      "target_users": ["个人知识工作者", "研究者", "开发者", "中小企业团队"],
+      "entry_points": [
+        {"type": "web", "detail": "Kimi 网页版", "url": "https://www.kimi.com", "verification": "E0"},
+        {"type": "desktop", "platforms": ["macOS", "Windows"], "detail": "桌面客户端；Kimi Work 位于桌面客户端 Work 模式，仅桌面端", "verification": "E0"},
+        {"type": "mobile", "platforms": ["iOS", "Android"], "detail": "Kimi App", "verification": "E0"}
+      ],
+      "pricing": {
+        "currency": "CNY",
+        "billing_model": "订阅会员 + Agent 额度；企业版按席位年付",
+        "tiers": [
+          {"name": "免费版", "price": 0, "currency": "CNY", "billing_cycle": "month", "verification": "official"},
+          {"name": "Max", "price": 699, "currency": "CNY", "billing_cycle": "per_month_list", "verification": "official"},
+          {"name": "Max（年付折合）", "price": 559, "currency": "CNY", "billing_cycle": "per_month_annual_equiv", "verification": "official"},
+          {"name": "Ultra", "price": 1399, "currency": "CNY", "billing_cycle": "per_month_list", "verification": "official"},
+          {"name": "Ultra（年付折合）", "price": 1119, "currency": "CNY", "billing_cycle": "per_month_annual_equiv", "verification": "official"},
+          {"name": "Go/Plus/Pro", "price": null, "currency": "CNY", "billing_cycle": "month", "note": "其余档位价格未完整展示，待验证", "verification": "pending_verification"},
+          {"name": "Kimi Business", "price": 600, "currency": "USD", "billing_cycle": "per_seat_per_year", "note": "2 席起购，单次上限 150 席", "verification": "official"}
+        ],
+        "notes": ["Agent 有使用限制与额度，高并发/长任务消耗较快", "同时输出 Word 和 PPT 等多文件场景官方建议使用 Agent Swarm"]
+      },
+      "capability_tags": ["writing", "spreadsheet", "slides", "meeting", "email", "cross_app", "agent", "agent_swarm", "parallel_tools", "local_files", "deep_research"],
+      "capabilities": {
+        "writing": {"mark": "strong", "evidence": "E0", "note": ""},
+        "spreadsheet": {"mark": "strong", "evidence": "E0", "note": ""},
+        "slides": {"mark": "strong", "evidence": "E0", "note": "独立网页版 PPT 工具"},
+        "meeting": {"mark": "limited", "evidence": "E1", "note": "会议能力有限，待实测"},
+        "email": {"mark": "limited", "evidence": "E1", "note": "邮件能力有限，待实测"},
+        "cross_app": {"mark": "strong", "evidence": "E0", "note": "Kimi Work 本地桌面执行，文件权限以客户端为准"},
+        "agent": {"mark": "strong", "evidence": "E0", "note": "Agent Swarm 官方称 4000+ 并行工具调用、最多 300 个子 Agent"},
+        "multimodal": {"mark": "limited", "evidence": "E1", "note": "以文档/研究为主，多模态待实测"}
+      },
+      "public_limits": [
+        "Agent 有使用限制与额度",
+        "Kimi Work 仅桌面端",
+        "Kimi Business 限定 2-150 席",
+        "高并发/长任务消耗额度较快"
+      ],
+      "evaluation_focus": ["Agent Swarm 并行是否带来质量下降", "Kimi Work 本地文件操作与权限", "PPT 工具导出保真度", "企业版席位上下限对不同团队的适配"],
+      "evidence_status": {
+        "fact_card_level": "E0",
+        "performance_measured": false,
+        "note": "Max/Ultra 与 Business 价格为官方帮助中心口径",
+        "last_verified": "2026-12-16",
+        "pending_verification": ["Go/Plus/Pro 完整价格", "Kimi Work 文件授权范围与权限提示", "Agent Swarm 在真实任务中的稳定性"]
+      },
+      "sources": [
+        {"id": "S15", "title": "Kimi 帮助中心：Kimi 会员体系介绍", "publisher": "Kimi", "url": "https://www.kimi.com/help/membership/membership-overview", "kind": "official"},
+        {"id": "S16", "title": "Kimi 帮助中心：Kimi Business", "publisher": "Kimi", "url": "https://www.kimi.ai/zh-hans/help/kimi-business/kimi-business", "kind": "official"},
+        {"id": "S17", "title": "Kimi 帮助中心：Agent 功能与限制", "publisher": "Kimi", "url": "https://www.kimi.com/zh-cn/help/agent/agent-features-and-limits", "kind": "official"},
+        {"id": "S18", "title": "Kimi：What Is Kimi Work? A Local Agent for Knowledge Workers", "publisher": "Kimi", "url": "https://www.kimi.com/en/help/kimi-work/overview", "kind": "official"}
+      ]
+    },
+    {
+      "id": "tencent_yuanbao",
+      "name": "腾讯元宝",
+      "name_en": "Tencent Yuanbao",
+      "vendor": "腾讯",
+      "vendor_country": "CN",
+      "category": {
+        "layer": "A",
+        "layer_name": "独立通用助理",
+        "assistant_class": "广义个人助理（自主性有限，偏对话/生成）",
+        "secondary_layers": []
+      },
+      "mvp_role": "ranked",
+      "positioning": "腾讯 C 端“全能 AI 助手”，依托混元大模型，强调微信、腾讯文档、腾讯新闻、微信读书等生态联动。",
+      "target_users": ["个人消费者", "微信用户", "学生与职场个人"],
+      "entry_points": [
+        {"type": "web", "detail": "腾讯元宝网页版", "url": "https://yuanbao.tencent.com", "verification": "E0"},
+        {"type": "desktop", "platforms": ["Windows", "macOS"], "detail": "桌面客户端", "verification": "E0"},
+        {"type": "mobile", "platforms": ["iOS", "Android"], "detail": "App", "verification": "E0"},
+        {"type": "suite_embed", "suite": "微信", "detail": "微信内入口", "verification": "E0"},
+        {"type": "browser_extension", "detail": "浏览器插件待验证", "verification": "pending_verification"}
+      ],
+      "pricing": {
+        "currency": "CNY",
+        "billing_model": "免费（办公文件生成免费为媒体口径）",
+        "tiers": [
+          {"name": "个人版", "price": 0, "currency": "CNY", "billing_cycle": "free", "verification": "official"},
+          {"name": "PPT/Word/Excel/PDF/HTML 生成", "price": 0, "currency": "CNY", "billing_cycle": "free", "note": "媒体口径称全部免费，待官方页核实", "verification": "media_unverified"},
+          {"name": "企业版", "price": null, "currency": "CNY", "billing_cycle": "unknown", "note": "未见公开企业版产品页", "verification": "pending_verification"}
+        ],
+        "notes": ["无公开企业定价；MVP 成本维度按 0 订阅 + 人工返工成本记录"]
+      },
+      "capability_tags": ["writing", "spreadsheet", "slides", "meeting", "cross_app", "multimodal", "wechat_ecosystem", "tencent_docs"],
+      "capabilities": {
+        "writing": {"mark": "strong", "evidence": "E0", "note": ""},
+        "spreadsheet": {"mark": "strong", "evidence": "E1", "note": "可输出 Excel，深度分析能力待实测"},
+        "slides": {"mark": "strong", "evidence": "E0", "note": "直接输出 PPT/Word/Excel/PDF/HTML"},
+        "meeting": {"mark": "limited", "evidence": "E1", "note": "AI 录音笔转写与总结"},
+        "email": {"mark": "none", "evidence": "E0", "note": "未见邮件能力"},
+        "cross_app": {"mark": "limited", "evidence": "E0", "note": "以微信、腾讯文档生态为主"},
+        "agent": {"mark": "limited", "evidence": "E0", "note": "以任务生成/文件输出为主，未见桌面自动化说明"},
+        "multimodal": {"mark": "limited", "evidence": "E1", "note": "录音转写等，待实测"}
+      },
+      "public_limits": [
+        "不是桌面 Agent 工作台，跨应用以腾讯生态为主",
+        "企业级权限、审计、私有化未见公开产品页",
+        "未见公开的本地文件批量操作/桌面自动化能力",
+        "是否存在企业版待验证"
+      ],
+      "evaluation_focus": ["免费策略下的真实可用性", "微信/腾讯文档入口便利性", "从“生成文件”到“完成工作流”的差距", "个人隐私与数据使用条款"],
+      "evidence_status": {
+        "fact_card_level": "E0",
+        "performance_measured": false,
+        "note": "免费与入口有官方/商店页支撑；文件生成免费为媒体口径",
+        "last_verified": "2026-12-16",
+        "pending_verification": ["企业版是否存在", "浏览器插件", "文件生成免费政策的官方条款", "Excel 深度分析能力"]
+      },
+      "sources": [
+        {"id": "S23", "title": "腾讯元宝 App Store 页面", "publisher": "Apple App Store", "url": "https://apps.apple.com/cn/app/%E5%85%83%E5%AE%9D-%E8%85%BE%E8%AE%AF%E5%85%A8%E8%83%BDai%E5%8A%A9%E6%89%8B/id6480446430", "kind": "official_store"},
+        {"id": "S24", "title": "央广网：腾讯混元 Hy3 正式发布，Agent 能力显著提升", "publisher": "央广网", "url": "http://tech.cnr.cn/techph/20260706/t20260706_527693785.shtml", "kind": "media_official"},
+        {"id": "S25", "title": "新华网：AI应用下半场 从腾讯一季报看“生态型选手”的协同潜力", "publisher": "新华网", "url": "http://gd.news.cn/20260515/7ea90def9b72434990c92214e771a672/c.html", "kind": "media_official"}
+      ]
+    },
+    {
+      "id": "chatgpt_business",
+      "name": "ChatGPT Business",
+      "name_en": "ChatGPT Business",
+      "vendor": "OpenAI",
+      "vendor_country": "US",
+      "category": {
+        "layer": "A",
+        "layer_name": "独立通用助理",
+        "assistant_class": "核心个人助理",
+        "secondary_layers": []
+      },
+      "mvp_role": "ranked",
+      "positioning": "通用个人助理与工作入口：聊天、深度研究、数据分析、文件生成、Codex、桌面 Work、连接器与主动型助手 dot；Business 为团队套餐。",
+      "target_users": ["个人", "团队", "企业（Enterprise）", "开发者/分析师/写作者/管理者"],
+      "entry_points": [
+        {"type": "web", "detail": "chatgpt.com", "url": "https://chatgpt.com/pricing", "verification": "E0"},
+        {"type": "desktop", "platforms": ["Windows", "macOS"], "detail": "桌面端与 Work 模式", "verification": "E0"},
+        {"type": "mobile", "platforms": ["iOS", "Android"], "detail": "移动 App", "verification": "E0"},
+        {"type": "office_extension", "suite": "Microsoft Office", "detail": "Excel/Word/PowerPoint 扩展", "verification": "E0"},
+        {"type": "connector", "detail": "连接器、MCP、Slack 连接器", "verification": "E0"}
+      ],
+      "pricing": {
+        "currency": "USD",
+        "billing_model": "订阅席位 + 用量限制；Enterprise 合同定价",
+        "tiers": [
+          {"name": "Business 标准席位（月付）", "price": 25, "currency": "USD", "billing_cycle": "per_user_per_month", "verification": "official"},
+          {"name": "Business 标准席位（年付）", "price": 20, "currency": "USD", "billing_cycle": "per_user_per_month_annual", "verification": "official"},
+          {"name": "Business 高级席位（月付）", "price": 125, "currency": "USD", "billing_cycle": "per_user_per_month", "verification": "official"},
+          {"name": "Business 高级席位（年付）", "price": 100, "currency": "USD", "billing_cycle": "per_user_per_month_annual", "verification": "official"},
+          {"name": "Pro 100", "price": 100, "currency": "USD", "billing_cycle": "per_month", "verification": "official_help_center"},
+          {"name": "Plus", "price": 20, "currency": "USD", "billing_cycle": "per_month", "verification": "media_unverified"},
+          {"name": "Enterprise", "price": null, "currency": "USD", "billing_cycle": "custom_quote", "note": "公开页未列单价，待销售确认", "verification": "pending_verification"}
+        ],
+        "notes": ["各套餐有消息、上传、语音、深度研究、记忆、Codex 用量限制", "模型与功能按地区/套餐分批开放", "Business 团队工作区与 Enterprise 管理能力不同"]
+      },
+      "capability_tags": ["writing", "spreadsheet", "slides", "meeting", "email", "cross_app", "agent", "codex", "deep_research", "connectors", "mcp", "office_extension", "multimodal", "memory", "scheduled_tasks"],
+      "capabilities": {
+        "writing": {"mark": "strong", "evidence": "E0", "note": ""},
+        "spreadsheet": {"mark": "strong", "evidence": "E0", "note": "数据分析/Excel 扩展"},
+        "slides": {"mark": "strong", "evidence": "E1", "note": "扩展/Work 能力，保真度待实测"},
+        "meeting": {"mark": "limited", "evidence": "E1", "note": "会议能力有限，待实测"},
+        "email": {"mark": "limited", "evidence": "E1", "note": "通过连接器/扩展，待实测"},
+        "cross_app": {"mark": "strong", "evidence": "E0", "note": "连接器、MCP、桌面端、Office 扩展"},
+        "agent": {"mark": "strong", "evidence": "E0", "note": "Codex、Work、定时任务"},
+        "multimodal": {"mark": "strong", "evidence": "E0", "note": "语音/图像/文件多模态"},
+        "memory": {"mark": "strong", "evidence": "E0", "note": "记忆功能可设置，受套餐限制"}
+      },
+      "public_limits": [
+        "各套餐存在消息/上传/语音/深度研究/记忆/Codex 用量限制",
+        "模型与功能按地区/套餐分批开放",
+        "企业版默认不使用业务数据训练，个人版需看隐私设置",
+        "Enterprise 单价与合同条款不公开"
+      ],
+      "evaluation_focus": ["跨应用连接器真实覆盖", "桌面 Work 本地文件与浏览器操作", "Business/Enterprise 管理能力差异", "模型/套餐差异对任务完成的影响"],
+      "evidence_status": {
+        "fact_card_level": "E0",
+        "performance_measured": false,
+        "note": "Business/Pro 价格来自官方定价页与帮助中心；Plus 等为媒体口径",
+        "last_verified": "2026-12-16",
+        "pending_verification": ["Enterprise 单价", "中国区可用性与合规路径", "各用量限额的当前数值"]
+      },
+      "sources": [
+        {"id": "S33", "title": "ChatGPT：定价页", "publisher": "OpenAI", "url": "https://chatgpt.com/pricing", "kind": "official"},
+        {"id": "S34", "title": "OpenAI：企业隐私", "publisher": "OpenAI", "url": "https://openai.com/zh-Hans-CN/enterprise-privacy/", "kind": "official"},
+        {"id": "S71", "title": "OpenAI Help Center：What is ChatGPT Business", "publisher": "OpenAI", "url": "https://help.openai.com/zh-hans-cn/articles/8792828-what-is-chatgpt-business", "kind": "official"},
+        {"id": "S72", "title": "OpenAI Help Center：ChatGPT 版本说明", "publisher": "OpenAI", "url": "https://help.openai.com/zh-hans-cn/articles/6825453-chatgpt-%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E", "kind": "official"},
+        {"id": "S73", "title": "Lindy：ChatGPT Pricing 2026", "publisher": "Lindy", "url": "https://www.lindy.ai/blog/chatgpt-pricing", "kind": "media"}
+      ]
+    }
+  ],
+  "reference_products": [
+    {
+      "id": "m365_copilot",
+      "name": "Microsoft 365 Copilot",
+      "name_en": "Microsoft 365 Copilot",
+      "vendor": "Microsoft",
+      "vendor_country": "US",
+      "category": {
+        "layer": "C",
+        "layer_name": "套件内嵌 Copilot",
+        "assistant_class": "套件绑定型助理",
+        "secondary_layers": []
+      },
+      "mvp_role": "reference_only",
+      "reference_scope": "仅做事实卡 + 2-3 个任务，不进入总榜；与独立助理总分不可直接比较",
+      "positioning": "嵌入 Microsoft 365 的企业 AI 与 Agent 平台：Word/Excel/PowerPoint/Outlook/Teams/SharePoint，配合 Copilot Chat、Researcher、Analyst、Copilot Studio、Agent Store、Work IQ。",
+      "target_users": ["已购买 Microsoft 365 的企业与组织", "知识工作者", "IT 管理员"],
+      "entry_points": [
+        {"type": "office_embed", "suite": "Microsoft 365", "detail": "Word/Excel/PowerPoint/Outlook/Teams/Edge 内嵌、Copilot Chat", "verification": "E0"},
+        {"type": "desktop", "platforms": ["Windows", "macOS"], "detail": "桌面端", "verification": "E0"},
+        {"type": "web", "detail": "网页版", "verification": "E0"},
+        {"type": "mobile", "platforms": ["iOS", "Android"], "detail": "移动版", "verification": "E0"}
+      ],
+      "pricing": {
+        "currency": "USD",
+        "billing_model": "附加订阅，需合格 Microsoft 365 订阅",
+        "tiers": [
+          {"name": "Microsoft 365 Copilot（年付）", "price": 30, "currency": "USD", "billing_cycle": "per_user_per_month_annual", "verification": "official"},
+          {"name": "Microsoft 365 Copilot（月付）", "price": 31.5, "currency": "USD", "billing_cycle": "per_user_per_month_monthly", "verification": "official"},
+          {"name": "Copilot Business（年付）", "price": 21, "currency": "USD", "billing_cycle": "per_user_per_month_annual", "verification": "official"},
+          {"name": "Copilot Business（月付）", "price": 25.2, "currency": "USD", "billing_cycle": "per_user_per_month_monthly", "verification": "official"},
+          {"name": "Copilot Business 2026H2 年付促销", "price": 18, "currency": "USD", "billing_cycle": "per_user_per_month_promo", "note": "促销价，以官方活动页为准", "verification": "official_promo"}
+        ],
+        "notes": ["必须先有合格 M365 订阅", "功能按许可证、地区、租户配置分批开放"]
+      },
+      "capability_tags": ["writing", "spreadsheet", "slides", "meeting", "email", "cross_app", "agent", "graph", "sharepoint", "teams", "copilot_studio", "enterprise_governance"],
+      "capabilities": {
+        "writing": {"mark": "strong", "evidence": "E0", "note": ""},
+        "spreadsheet": {"mark": "strong", "evidence": "E0", "note": ""},
+        "slides": {"mark": "strong", "evidence": "E0", "note": ""},
+        "meeting": {"mark": "strong", "evidence": "E0", "note": "Teams 纪要/回顾"},
+        "email": {"mark": "strong", "evidence": "E0", "note": "Outlook"},
+        "cross_app": {"mark": "strong", "evidence": "E0", "note": "Graph/SharePoint/OneDrive/Teams/100+ 连接器"},
+        "agent": {"mark": "strong", "evidence": "E0", "note": "Copilot Studio、预置 Agent"}
+      },
+      "public_limits": [
+        "必须先有合格 M365 订阅",
+        "只能访问当前用户有权限的内容（Semantic Index 遵循身份权限边界）",
+        "存在“过度共享”风险，需要 Purview/DLP/敏感度标签治理",
+        "功能按许可证、地区、租户配置分批开放"
+      ],
+      "evaluation_focus": ["权限边界是否真的不越权", "Excel/PPT 可编辑产物质量", "Teams 会议闭环", "Agent 可管理性", "30 美元/席 ROI"],
+      "evidence_status": {
+        "fact_card_level": "E0",
+        "performance_measured": false,
+        "last_verified": "2026-12-16",
+        "pending_verification": ["促销价当前是否有效", "租户内实际可用功能清单"]
+      },
+      "sources": [
+        {"id": "S35", "title": "Microsoft 365 Copilot 企业页", "publisher": "Microsoft", "url": "https://www.microsoft.com/en-us/microsoft-365-copilot/enterprise", "kind": "official"},
+        {"id": "S36", "title": "Microsoft 365 Copilot 价格页", "publisher": "Microsoft", "url": "https://www.microsoft.com/en-us/microsoft-365-copilot/in-apps-for-work", "kind": "official"},
+        {"id": "S37", "title": "Microsoft Learn：Data, Privacy, and Security for Microsoft 365 Copilot", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy", "kind": "official"},
+        {"id": "S76", "title": "Microsoft：Copilot 商业版定价页", "publisher": "Microsoft", "url": "https://www.microsoft.com/en/copilot/pricing/business", "kind": "official"}
+      ]
+    },
+    {
+      "id": "gemini_workspace",
+      "name": "Gemini for Workspace",
+      "name_en": "Google Gemini for Workspace",
+      "vendor": "Google",
+      "vendor_country": "US",
+      "category": {
+        "layer": "C",
+        "layer_name": "套件内嵌 Copilot",
+        "assistant_class": "套件绑定型助理",
+        "secondary_layers": []
+      },
+      "mvp_role": "reference_only",
+      "reference_scope": "仅做事实卡 + 2-3 个任务，不进入总榜；与独立助理总分不可直接比较",
+      "positioning": "Google Workspace 套件内嵌 Gemini，并在 Gemini Enterprise 中提供企业搜索、Agent 构建与连接器。",
+      "target_users": ["Google Workspace 企业/团队", "使用 Gmail/Docs/Drive/Meet 的组织"],
+      "entry_points": [
+        {"type": "office_embed", "suite": "Google Workspace", "detail": "Gmail/Docs/Sheets/Slides/Meet/Drive 内嵌、Gemini 侧边栏", "verification": "E0"},
+        {"type": "web", "detail": "Gemini app / Web", "verification": "E0"},
+        {"type": "mobile", "platforms": ["iOS", "Android"], "detail": "移动应用", "verification": "E0"},
+        {"type": "enterprise_portal", "detail": "Gemini Enterprise 独立入口", "verification": "E1"}
+      ],
+      "pricing": {
+        "currency": "USD",
+        "billing_model": "Workspace 套餐升级；Gemini Enterprise 席位",
+        "tiers": [
+          {"name": "Workspace Business Starter", "price": 7, "currency": "USD", "billing_cycle": "per_user_per_month_annual_us_list", "verification": "official"},
+          {"name": "Workspace Business Standard", "price": 14, "currency": "USD", "billing_cycle": "per_user_per_month_annual_us_list", "verification": "official"},
+          {"name": "Workspace Business Plus", "price": 22, "currency": "USD", "billing_cycle": "per_user_per_month_annual_us_list", "verification": "official"},
+          {"name": "Gemini Enterprise Business", "price": 21, "currency": "USD", "billing_cycle": "per_seat_per_month", "verification": "media_unverified"},
+          {"name": "Gemini Enterprise Standard", "price": 30, "currency": "USD", "billing_cycle": "per_seat_per_month", "verification": "media_unverified"}
+        ],
+        "notes": ["美国区年付标价，其他地区按当地币种显示", "Gemini Enterprise 报价为渠道口径，需销售确认"]
+      },
+      "capability_tags": ["writing", "spreadsheet", "slides", "meeting", "email", "cross_app", "agent", "workspace_ecosystem", "enterprise_search", "connectors"],
+      "capabilities": {
+        "writing": {"mark": "strong", "evidence": "E0", "note": "Docs"},
+        "spreadsheet": {"mark": "strong", "evidence": "E0", "note": "Sheets"},
+        "slides": {"mark": "strong", "evidence": "E0", "note": "Slides"},
+        "meeting": {"mark": "strong", "evidence": "E0", "note": "Meet"},
+        "email": {"mark": "strong", "evidence": "E0", "note": "Gmail"},
+        "cross_app": {"mark": "strong", "evidence": "E0", "note": "Workspace 应用与连接器"},
+        "agent": {"mark": "limited", "evidence": "E1", "note": "Gemini Enterprise 提供 Agent 构建，成熟度待实测"}
+      },
+      "public_limits": [
+        "Gemini 功能按 Workspace 套餐分级，Starter 仅提供基础能力",
+        "Workspace 隐私承诺企业数据不用于训练",
+        "Gemini Enterprise 报价与部署需销售",
+        "地区/语言/管理员开关影响可用性"
+      ],
+      "evaluation_focus": ["不同 Workspace 套餐的 Gemini 能力差异", "跨 Microsoft 365 连接器", "Gemini Enterprise Agent 构建", "非英语/中文场景质量"],
+      "evidence_status": {
+        "fact_card_level": "E0",
+        "performance_measured": false,
+        "last_verified": "2026-12-16",
+        "pending_verification": ["Gemini Enterprise 官方报价", "中文场景能力", "各套餐 Gemini 功能明细"]
+      },
+      "sources": [
+        {"id": "S38", "title": "Google Workspace：定价页", "publisher": "Google", "url": "https://workspace.google.com/pricing", "kind": "official"},
+        {"id": "S39", "title": "Lexnet：Gemini in Google Workspace: Which Plans Get Which Features", "publisher": "Lexnet", "url": "https://www.lexnetcg.com/blog/google-workspace/gemini/", "kind": "channel"},
+        {"id": "S75", "title": "AI Business Weekly：Google AI Agents 2026", "publisher": "AI Business Weekly", "url": "https://aibusinessweekly.net/p/google-ai-agents", "kind": "media"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+palette: #FFF4E6 ground · #65A30D accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句话就能问价、试吃、按斤买，"I'll take ___." 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: market-supermarket.png — farmers market fruit stall, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(101,163,13,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#2c4506;margin:0 0 4px;}
+.ipa{font-size:15px;color:#6b9a2e;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 28 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#65A30D;font-weight:900;">🍎 逛市场和超市</h1>
+  </div>
+  <img data-element-id="scene" data-caption="逛市场场景" src="market-supermarket.png" alt="水果摊主请游客试吃" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#ECFCCB;">🙋</div><div>
+      <p class="en">How much are these apples? 🍎</p><p class="ipa">复数用 are · 按重量问：How much per kilo?</p><p class="zh">这些苹果多少钱？</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#F7FEE7;"><div class="who" style="background:#ECFCCB;">🙋</div><div>
+      <p class="en">Can I try one? 😋</p><p class="ipa">摊主也可能主动问：Would you like to try?</p><p class="zh">我能尝一个吗？</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#ECFCCB;">🙋</div><div>
+      <p class="en">Where can I find the milk? 🥛</p><p class="ipa">超市找东西 · 在几号货架：Which aisle /aɪl/?</p><p class="zh">牛奶在哪里？</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#65A30D;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 万能句型：I'll take ___.</div>
+    <div style="font-size:18px;line-height:1.6;">决定买了就说：<br>I'll take <b>two of these</b>. · I'll take <b>half a kilo</b>. · I'll take <b>this one</b>.<br><span style="color:#D9F99D;">要袋子：Can I have a bag? （很多地方袋子要付费）</span></div>
+  </div>
+</div>
+</body></html>

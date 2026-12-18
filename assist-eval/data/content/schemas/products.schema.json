@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eval-mvp.local/schemas/products.schema.json",
+  "title": "Eval MVP product catalog",
+  "description": "参评/参照产品事实卡。区分公开资料可验证事实与待验证项；价格与证据必须带来源。",
+  "type": "object",
+  "required": ["schema", "schema_version", "generated_at", "conventions", "products", "reference_products"],
+  "additionalProperties": true,
+  "properties": {
+    "schema": { "const": "eval-mvp-content/products" },
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "generated_at": { "type": "string" },
+    "source_report": { "type": "string" },
+    "report_section": { "type": "string" },
+    "selection": {
+      "type": "object",
+      "required": ["ranked_product_count", "reference_product_count", "rule"],
+      "properties": {
+        "ranked_product_count": { "type": "integer", "const": 6 },
+        "reference_product_count": { "type": "integer", "const": 2 },
+        "rule": { "type": "string" },
+        "coverage_note": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "conventions": {
+      "type": "object",
+      "required": ["price_as_of", "evidence_levels"],
+      "properties": {
+        "price_as_of": { "type": "string" },
+        "price_disclaimer": { "type": "string" },
+        "capability_marks": { "type": "object" },
+        "evidence_levels": {
+          "type": "object",
+          "patternProperties": { "^E[0-4]$": { "type": "string" } },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "products": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": { "$ref": "#/$defs/product" }
+    },
+    "reference_products": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "$ref": "#/$defs/product" }
+    }
+  },
+  "$defs": {
+    "evidenceLevel": { "type": "string", "enum": ["E0", "E1", "E2", "E3", "E4"] },
+    "capabilityMark": { "type": "string", "enum": ["strong", "limited", "none"] },
+    "source": {
+      "type": "object",
+      "required": ["id", "title", "url"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string" },
+        "publisher": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "kind": { "type": "string" },
+        "accessed_at": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "priceTier": {
+      "type": "object",
+      "required": ["name", "price", "currency"],
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": ["number", "null"], "minimum": 0 },
+        "price_note": { "type": "string" },
+        "currency": { "type": "string" },
+        "billing_cycle": { "type": "string" },
+        "verification": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "pricing": {
+      "type": "object",
+      "required": ["currency", "tiers"],
+      "properties": {
+        "currency": { "type": "string" },
+        "billing_model": { "type": "string" },
+        "tiers": { "type": "array", "items": { "$ref": "#/$defs/priceTier" } },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "capability": {
+      "type": "object",
+      "required": ["mark"],
+      "properties": {
+        "mark": { "$ref": "#/$defs/capabilityMark" },
+        "evidence": { "$ref": "#/$defs/evidenceLevel" },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "entryPoint": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string" },
+        "detail": { "type": "string" },
+        "url": { "type": "string" },
+        "platforms": { "type": "array", "items": { "type": "string" } },
+        "suite": { "type": "string" },
+        "verification": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "product": {
+      "type": "object",
+      "required": [
+        "id", "name", "vendor", "category", "mvp_role", "positioning",
+        "target_users", "entry_points", "pricing", "capability_tags",
+        "capabilities", "public_limits", "evaluation_focus",
+        "evidence_status", "sources"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "name_en": { "type": "string" },
+        "vendor": { "type": "string" },
+        "vendor_country": { "type": "string" },
+        "category": {
+          "type": "object",
+          "required": ["layer"],
+          "properties": {
+            "layer": { "type": "string" },
+            "layer_name": { "type": "string" },
+            "assistant_class": { "type": "string" },
+            "secondary_layers": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": true
+        },
+        "mvp_role": { "type": "string", "enum": ["ranked", "reference_only"] },
+        "reference_scope": { "type": "string" },
+        "positioning": { "type": "string" },
+        "target_users": { "type": "array", "items": { "type": "string" } },
+        "entry_points": { "type": "array", "items": { "$ref": "#/$defs/entryPoint" } },
+        "pricing": { "$ref": "#/$defs/pricing" },
+        "capability_tags": { "type": "array", "items": { "type": "string" } },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/capability" }
+        },
+        "public_limits": { "type": "array", "items": { "type": "string" } },
+        "evaluation_focus": { "type": "array", "items": { "type": "string" } },
+        "evidence_status": {
+          "type": "object",
+          "required": ["fact_card_level"],
+          "properties": {
+            "fact_card_level": { "$ref": "#/$defs/evidenceLevel" },
+            "performance_measured": { "type": "boolean" },
+            "last_verified": { "type": "string" },
+            "note": { "type": "string" },
+            "pending_verification": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": true
+        },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } }
+      },
+      "additionalProperties": true
+    }
+  }
+}

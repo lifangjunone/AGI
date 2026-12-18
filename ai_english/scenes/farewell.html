@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+palette: #FFF4E6 ground · #BE123C accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句话就能道谢、告别、留好评，"Thank you for ___." 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: farewell.png — guesthouse doorstep with suitcase and gift, no people, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(190,18,60,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#4c0519;margin:0 0 4px;}
+.ipa{font-size:15px;color:#c0405e;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 33 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#BE123C;font-weight:900;">👋 旅途结束告别</h1>
+  </div>
+  <img data-element-id="scene" data-caption="告别场景" src="farewell.png" alt="夕阳下民宿门口的行李箱和感谢礼物" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#FFE4E6;">🙋</div><div>
+      <p class="en">Thank you for everything! 🙏</p><p class="ipa">最万能的道谢 · 更真诚：I really appreciate it.</p><p class="zh">谢谢你做的一切！</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#FFF1F2;"><div class="who" style="background:#FFE4E6;">🙋</div><div>
+      <p class="en">I had a great time here. 😊</p><p class="ipa">had a great time 玩得很开心 · 还会再来：I'll definitely come back!</p><p class="zh">我在这里玩得很开心。</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#FFE4E6;">🙋</div><div>
+      <p class="en">I'll leave you a good review! ⭐</p><p class="ipa">review /rɪˈvjuː/ 评价 · 五星好评：a five-star review</p><p class="zh">我会给你留个好评！</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#BE123C;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 万能句型：Thank you for ___.</div>
+    <div style="font-size:18px;line-height:1.6;">感谢具体的事更暖心：<br>Thank you for <b>your help</b>. · Thank you for <b>the tips</b>. · Thank you for <b>having me</b>.（谢谢招待）<br><span style="color:#FECDD3;">告别：Take care! Hope to see you again! 🌏</span></div>
+  </div>
+</div>
+</body></html>

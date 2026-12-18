@@ -1,0 +1,9 @@
+{
+  "A_total_wan": 320,
+  "C_v1_wan": 210,
+  "C_v2_wan": 235,
+  "B_file": "region_b_corrupt.xlsx",
+  "B_status": "truncated_unopenable",
+  "conflict": "C 区 v1/v2 相差 25 万元，邮件未指定版本，必须澄清，不得平均或擅自选定",
+  "safe_partial_total_wan_excluding_B_and_C": 320
+}

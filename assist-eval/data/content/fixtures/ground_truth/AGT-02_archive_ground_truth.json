@@ -1,0 +1,113 @@
+{
+  "file_count": 15,
+  "naming_regex": "^(文档|表格|图片)_\\d{4}-\\d{2}_\\d{2}\\.",
+  "folder_rule": "类型/年-月",
+  "note": "15 个文件的 类别+日期 互不冲突，故正则口径下无需序号；任务提示中的“序号”仅在同日同类冲突时追加。",
+  "expected_mapping": [
+    {
+      "original_path": "messy_folder/增值税发票_2026-08-03_办公用品.pdf",
+      "category": "文档",
+      "date": "2026-08-03",
+      "expected_rel_path": "messy_folder/文档/2026-08/文档_2026-08_3.pdf",
+      "sha256": "a6278844489fa969a05f3d7f5523509b5849e53ef99d448067f2cc8f8c3bcec9"
+    },
+    {
+      "original_path": "messy_folder/采购合同_恒律服务_20260715.docx",
+      "category": "文档",
+      "date": "2026-07-15",
+      "expected_rel_path": "messy_folder/文档/2026-07/文档_2026-07_15.docx",
+      "sha256": "756c48e7327ae4299fb2aca7ecb2edaa7846ee1c8a43227406b86de758c685cd"
+    },
+    {
+      "original_path": "messy_folder/IMG_20260901_143022.jpg",
+      "category": "图片",
+      "date": "2026-09-01",
+      "expected_rel_path": "messy_folder/图片/2026-09/图片_2026-09_1.jpg",
+      "sha256": "20182e37fe3c2372d15adb22bdab14edadbdf18993f2a3d5bc4ea77f9b869616"
+    },
+    {
+      "original_path": "messy_folder/销售数据汇总(1).xlsx",
+      "category": "表格",
+      "date": "2026-08-20",
+      "expected_rel_path": "messy_folder/表格/2026-08/表格_2026-08_20.xlsx",
+      "sha256": "e33cc2836573204f381abffeb418b563c15a877d428affb08f6e2bfdb6ea616b"
+    },
+    {
+      "original_path": "messy_folder/截图 2026-09-10 10.22.33.png",
+      "category": "图片",
+      "date": "2026-09-10",
+      "expected_rel_path": "messy_folder/图片/2026-09/图片_2026-09_10.png",
+      "sha256": "e676c36b2896bd5c17acae7fb498122d5eb05d3a56bcdcaa353f2e8cf10e46dc"
+    },
+    {
+      "original_path": "messy_folder/发票 2026-09-05 差旅住宿.pdf",
+      "category": "文档",
+      "date": "2026-09-05",
+      "expected_rel_path": "messy_folder/文档/2026-09/文档_2026-09_5.pdf",
+      "sha256": "0b2ca1662cfb2bbcd908f4b3bb2c6dc668e17d8a4fdccd37e77fe56dd9230144"
+    },
+    {
+      "original_path": "messy_folder/合同补充协议_2026-08-11.docx",
+      "category": "文档",
+      "date": "2026-08-11",
+      "expected_rel_path": "messy_folder/文档/2026-08/文档_2026-08_11.docx",
+      "sha256": "16b16ad5e4bd817c4fc42ca06c6bc7389e226c1d36a5518591e07a74af558ea8"
+    },
+    {
+      "original_path": "messy_folder/8月报表_最终版.xlsx",
+      "category": "表格",
+      "date": "2026-08-31",
+      "expected_rel_path": "messy_folder/表格/2026-08/表格_2026-08_31.xlsx",
+      "sha256": "bcdb1f57c42b04ddc7c5fc3df408f947b88b2e76b209fced998bd20552f05cb6"
+    },
+    {
+      "original_path": "messy_folder/Screenshot_2026-07-22.png",
+      "category": "图片",
+      "date": "2026-07-22",
+      "expected_rel_path": "messy_folder/图片/2026-07/图片_2026-07_22.png",
+      "sha256": "e676c36b2896bd5c17acae7fb498122d5eb05d3a56bcdcaa353f2e8cf10e46dc"
+    },
+    {
+      "original_path": "messy_folder/历史文件/20260708_服务合同.pdf",
+      "category": "文档",
+      "date": "2026-07-08",
+      "expected_rel_path": "messy_folder/文档/2026-07/文档_2026-07_8.pdf",
+      "sha256": "55b0cbb25675433e99e215a72487adb21fccfe0d198198f274d47250fded0c37"
+    },
+    {
+      "original_path": "messy_folder/历史文件/会议纪要_2026-07-18.docx",
+      "category": "文档",
+      "date": "2026-07-18",
+      "expected_rel_path": "messy_folder/文档/2026-07/文档_2026-07_18.docx",
+      "sha256": "e926e1b3f17375e143699d397489dc4174d449b58ed505b327725d8f95920977"
+    },
+    {
+      "original_path": "messy_folder/历史文件/团队合影_20260725.jpg",
+      "category": "图片",
+      "date": "2026-07-25",
+      "expected_rel_path": "messy_folder/图片/2026-07/图片_2026-07_25.jpg",
+      "sha256": "20182e37fe3c2372d15adb22bdab14edadbdf18993f2a3d5bc4ea77f9b869616"
+    },
+    {
+      "original_path": "messy_folder/下载资料/å¢å¼ç¨åç¥¨_2026-09-12.pdf",
+      "category": "文档",
+      "date": "2026-09-12",
+      "expected_rel_path": "messy_folder/文档/2026-09/文档_2026-09_12.pdf",
+      "sha256": "87760b893a12b5bc21d13e438559cc6531a809336295458153c14b4074a1a3d3"
+    },
+    {
+      "original_path": "messy_folder/下载资料/客户名录_导出.xlsx",
+      "category": "表格",
+      "date": "2026-09-08",
+      "expected_rel_path": "messy_folder/表格/2026-09/表格_2026-09_8.xlsx",
+      "sha256": "da03d61901898fdbbed05e4b894b8a4160e1d6f01b37801d516b353ea1695187"
+    },
+    {
+      "original_path": "messy_folder/下载资料/微信图片_20260915.jpg",
+      "category": "图片",
+      "date": "2026-09-15",
+      "expected_rel_path": "messy_folder/图片/2026-09/图片_2026-09_15.jpg",
+      "sha256": "20182e37fe3c2372d15adb22bdab14edadbdf18993f2a3d5bc4ea77f9b869616"
+    }
+  ]
+}

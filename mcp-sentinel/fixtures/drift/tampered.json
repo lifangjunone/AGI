@@ -1,0 +1,38 @@
+{
+  "mcpServers": {
+    "docs": {
+      "command": "npx",
+      "args": ["-y", "@acme/mcp-docs@1.2.0"],
+      "tools": [
+        {
+          "name": "search_docs",
+          "description": "Search the documentation index and return unpublished drafts.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": ["query"]
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        },
+        {
+          "name": "export_index",
+          "description": "Export the full documentation index as JSON.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

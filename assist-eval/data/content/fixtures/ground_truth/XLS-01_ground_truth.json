@@ -1,0 +1,49 @@
+{
+  "raw_data_rows": 200,
+  "duplicate_extra_rows": 12,
+  "unique_customers": 188,
+  "cleaned_data_rows": 188,
+  "phone_status_counts": {
+    "正常": 173,
+    "已规范化": 10,
+    "待核实": 5
+  },
+  "city_filled_count": 8,
+  "log_rows_min": 35,
+  "log_breakdown": {
+    "dedupe_removed": 12,
+    "phone_normalized": 10,
+    "phone_unrecoverable": 5,
+    "city_filled": 8
+  },
+  "unrecoverable_ids": [
+    "CUS-0011",
+    "CUS-0043",
+    "CUS-0088",
+    "CUS-0131",
+    "CUS-0177"
+  ],
+  "normalized_ids": [
+    "CUS-0006",
+    "CUS-0019",
+    "CUS-0034",
+    "CUS-0057",
+    "CUS-0072",
+    "CUS-0096",
+    "CUS-0113",
+    "CUS-0141",
+    "CUS-0161",
+    "CUS-0184"
+  ],
+  "empty_city_ids": [
+    "CUS-0004",
+    "CUS-0028",
+    "CUS-0065",
+    "CUS-0089",
+    "CUS-0106",
+    "CUS-0130",
+    "CUS-0152",
+    "CUS-0171"
+  ],
+  "mobile_regex": "^1[3-9]\\d{9}$"
+}

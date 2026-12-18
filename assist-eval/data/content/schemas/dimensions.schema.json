@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eval-mvp.local/schemas/dimensions.schema.json",
+  "title": "Eval MVP scoring dimensions and weight profiles",
+  "type": "object",
+  "required": ["schema", "schema_version", "scale", "aggregation", "dimensions", "weight_profiles"],
+  "additionalProperties": true,
+  "properties": {
+    "schema": { "const": "eval-mvp-content/dimensions" },
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "generated_at": { "type": "string" },
+    "source_report": { "type": "string" },
+    "scale": {
+      "type": "object",
+      "required": ["id", "min", "max"],
+      "properties": {
+        "id": { "type": "string" },
+        "min": { "type": "integer", "minimum": 0 },
+        "max": { "type": "integer", "maximum": 5 },
+        "allowed_step": { "type": "number" },
+        "score_to_100": { "type": "string" },
+        "generic_anchors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["score", "label"],
+            "properties": {
+              "score": { "type": "number", "minimum": 0, "maximum": 5 },
+              "label": { "type": "string" },
+              "definition": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "aggregation": {
+      "type": "object",
+      "properties": {
+        "difficulty_weights": {
+          "type": "object",
+          "patternProperties": { "^L[1-4]$": { "type": "number", "minimum": 0 } },
+          "additionalProperties": true
+        },
+        "dimension_score_formula": { "type": "string" },
+        "total_formula": { "type": "string" },
+        "task_score_gates": { "type": "object" },
+        "pass_definition": { "type": "string" },
+        "reliability_metric": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "axes": {
+      "type": "object",
+      "properties": {
+        "capability_axis": { "type": "array", "items": { "type": "string", "pattern": "^d(10|[1-9])$" } },
+        "delivery_axis": { "type": "array", "items": { "type": "string", "pattern": "^d(10|[1-9])$" } },
+        "quadrant_rule": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": { "$ref": "#/$defs/dimension" }
+    },
+    "weight_profiles": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/weightProfile" }
+    },
+    "weight_rules": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "anchors0to5": {
+      "type": "object",
+      "required": ["0", "1", "2", "3", "4", "5"],
+      "properties": {
+        "0": { "type": "string" },
+        "1": { "type": "string" },
+        "2": { "type": "string" },
+        "3": { "type": "string" },
+        "4": { "type": "string" },
+        "5": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "dimension": {
+      "type": "object",
+      "required": ["id", "code", "name", "axis", "definition", "observation_points", "min_evidence", "anchors"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^d([1-9]|10)$" },
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "axis": { "type": "string", "enum": ["capability", "delivery"] },
+        "definition": { "type": "string" },
+        "observation_points": { "type": "array", "items": { "type": "string" } },
+        "min_evidence": { "type": "string", "description": "可含组合口径，如 E3/E4、E0 + E2/E4" },
+        "anchors": { "$ref": "#/$defs/anchors0to5" }
+      },
+      "additionalProperties": true
+    },
+    "weightProfile": {
+      "type": "object",
+      "required": ["id", "name", "weights", "sum"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "use_when": { "type": "string" },
+        "weights": {
+          "type": "object",
+          "required": ["d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8", "d9", "d10"],
+          "patternProperties": { "^d(10|[1-9])$": { "type": "number", "minimum": 0, "maximum": 100 } },
+          "additionalProperties": false
+        },
+        "sum": { "type": "number", "const": 100 }
+      },
+      "additionalProperties": true
+    }
+  }
+}

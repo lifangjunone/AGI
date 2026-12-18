@@ -1,0 +1,52 @@
+{
+  "configDigest": "sha256:0bf0e60cc49c32c03f259791bf6878ac8cd86fc16ca88341b856ceaaed80c8a2",
+  "generatedAt": "2026-12-15T12:47:38+00:00",
+  "integrity": "sha256:57f3260b1395990278ddc9a4529dc755979c8cc82386b7d016838a9ddd3c5f64",
+  "lockfileVersion": 1,
+  "serverCount": 1,
+  "servers": {
+    "docs": {
+      "args": [
+        "-y",
+        "@acme/mcp-docs@1.2.0"
+      ],
+      "argsHash": "sha256:99caad544ec5ffb1c09ea719eeae11d8f0ff73116413a49326f8b7154dc5273b",
+      "command": "npx",
+      "cwd": null,
+      "envKeys": [],
+      "envValueHashes": {},
+      "headerKeys": [],
+      "headerValueHashes": {},
+      "name": "docs",
+      "recordHash": "sha256:e23abb523eae34dca13dfaf7e343745bd43d4d7d518933acb3aba160e13111ed",
+      "serverHash": "sha256:c437c1309cc82c0b363244fec532f614bddb3dfbaf48296007b85cf02cf2fdf8",
+      "source": {
+        "ecosystem": "npm",
+        "label": "npm:@acme/mcp-docs@1.2.0",
+        "name": "@acme/mcp-docs",
+        "pinning": "exact",
+        "registry": "official",
+        "version": "1.2.0"
+      },
+      "toolCount": 1,
+      "tools": {
+        "search_docs": {
+          "descriptionHash": "sha256:8cf916e2b170cc72ca4ee1c78770a509bf6dee6a7e86db5180d2ce379c39c756",
+          "hash": "sha256:31ce011a0c77ea9b602c4312fa0434cc412140074eb6f2bd79d2b735dff183fd",
+          "schemaHash": "sha256:1dc63095e8672403bbe40fa26719d175e695c0167f6daad6b9655f6506491f01"
+        }
+      },
+      "transport": "stdio",
+      "url": null,
+      "urlHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "targets": [
+    "fixtures/drift/baseline.json"
+  ],
+  "tool": {
+    "name": "mcp-sentinel",
+    "version": "0.1.0"
+  },
+  "toolCount": 1
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>评测任务库 · EvalBench</title>
+<link rel="stylesheet" href="static/css/tokens.css">
+<link rel="stylesheet" href="static/css/app.css">
+<style>
+  .rubric-anchor-row{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:8px 0;border-bottom:1px dashed var(--ink-200)}
+  .anchor-num{width:26px;height:26px;border-radius:7px;background:var(--brand-50);color:var(--brand-700);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+  .task-card{cursor:pointer}
+  .task-card.active{border-color:var(--brand-500);box-shadow:var(--shadow-focus)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar" id="topbar-mount"></header>
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar-mount"></aside>
+    <main class="main">
+      <div class="main-inner">
+        <nav class="breadcrumb"><a href="leaderboard.html">评测台</a><span class="sep">/</span><span>评测任务库</span></nav>
+        <div class="page-head">
+          <div class="ph-main">
+            <h1 class="page-title">评测任务库</h1>
+            <p class="page-desc">24 个标准化任务覆盖 8 大领域；每个任务附带 0–4 分 Rubric 锚点、必备证据等级与自动校验，保证产品与评分员之间可比。</p>
+          </div>
+          <div class="page-actions"><a class="btn btn-primary" href="workbench.html">进入工作台</a></div>
+        </div>
+
+        <section class="card card-pad mb-5">
+          <div class="flex items-center gap-4" style="flex-wrap:wrap">
+            <span class="field-label" style="margin:0;flex:0 0 auto">领域覆盖</span>
+            <div id="domain-tags" style="display:flex;gap:8px;flex-wrap:wrap;flex:1"></div>
+          </div>
+        </section>
+
+        <div class="filter-bar">
+          <div class="search-box" style="flex:1;min-width:240px">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="task-search" class="input" placeholder="搜索任务编号 / 标题 / 关键词，如 XLS、发票、安全">
+          </div>
+          <select id="level-filter" class="select">
+            <option value="">全部难度</option><option value="L1">L1 基础</option>
+            <option value="L2">L2 进阶</option><option value="L3">L3 复杂</option><option value="L4">L4 长程</option>
+          </select>
+          <select id="status-filter" class="select">
+            <option value="published">已发布</option><option value="all">全部状态</option>
+          </select>
+          <div class="filter-chip-group" id="cat-filter"></div>
+        </div>
+
+        <div class="master-detail">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="small muted">显示 <b id="task-count" class="num" style="color:var(--ink-900)">0</b> 个任务</span>
+              <span class="micro muted">点击卡片查看 Rubric 0–4 锚点</span>
+            </div>
+            <div class="task-grid" id="task-grid"></div>
+          </div>
+          <aside class="detail-drawer" id="task-detail"></aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="static/js/common.js"></script>
+<script src="static/js/tasks.js"></script>
+</body></html>

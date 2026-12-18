@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC",sans-serif;background:#0e1420;color:#e8ecf3;line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #243049}
+.brand{color:#ffb454;font-weight:700;text-decoration:none;font-size:18px}main{max-width:760px;margin:0 auto;padding:20px}
+footer{text-align:center;color:#6b7690;font-size:13px;padding:24px}h1{font-size:26px;margin:.2em 0}h2{font-size:20px}
+.muted{color:#9aa5bd}.grid{display:grid;gap:12px}.card{background:#172033;border:1px solid #26324d;border-radius:12px;padding:16px}
+.level{cursor:pointer;display:flex;justify-content:space-between;align-items:center}.level:hover{border-color:#ffb454}
+.badge{font-size:12px;padding:2px 8px;border-radius:99px;background:#26324d}.done{background:#1f6f43}
+button{font:inherit;cursor:pointer;border:1px solid #33415f;background:#1d2840;color:#e8ecf3;border-radius:10px;padding:10px 14px;text-align:left}
+button:hover:not(:disabled){border-color:#ffb454}button.primary{background:#ffb454;color:#0e1420;border:0;font-weight:700;text-align:center}
+button.sel{border-color:#ffb454;background:#2b2a22}button:disabled{opacity:.6;cursor:default}
+.ok{border-color:#3fb950!important;background:#16301f!important}.bad{border-color:#e5484d!important;background:#341a1d!important}
+.meter{height:10px;background:#26324d;border-radius:99px;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;background:#ffb454;transition:.2s}
+.meter.over i{background:#e5484d}.row{display:flex;gap:8px;flex-wrap:wrap}.fb{margin-top:12px;padding:12px;border-radius:10px;background:#1a2438}
+.wave{display:flex;gap:6px;flex-wrap:wrap;min-height:44px;padding:8px;border:1px dashed #33415f;border-radius:10px;margin:6px 0}
+.chip{font-size:14px;padding:6px 10px}.concept{border-left:3px solid #ffb454;padding-left:12px}

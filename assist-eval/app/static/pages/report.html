@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>评测报告 · EvalBench</title>
+<link rel="stylesheet" href="static/css/tokens.css">
+<link rel="stylesheet" href="static/css/app.css">
+<style>
+  .report-toolbar { position:sticky; top:0; z-index:50; background:var(--bg,#fff); border-bottom:1px solid var(--ink-200); padding:12px 0; }
+  #report-frame { width:100%; min-height:1200px; border:1px solid var(--ink-200); border-radius:14px; background:#fff; }
+  .sum-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .kv-mini { font-size:12px; color:var(--ink-500); }
+  .pick-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  @media print { .no-print { display:none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar" id="topbar-mount"></header>
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar-mount"></aside>
+    <main class="main">
+      <div class="main-inner">
+        <nav class="breadcrumb"><a href="leaderboard.html">评测台</a><span class="sep">/</span><span>评测报告</span></nav>
+        <div class="page-head">
+          <div class="ph-main">
+            <h1 class="page-title">评测报告</h1>
+            <p class="page-desc">报告由服务端依据已定稿评分、闸门结果与证据档案自动生成，含执行摘要、维度、任务、CPST/pass^k、证据附录、方法权重与审计声明；可直接打印为 PDF。</p>
+          </div>
+          <div class="page-actions no-print">
+            <button class="btn btn-secondary" id="print-btn" disabled>打印 / 另存 PDF</button>
+            <a class="btn btn-primary" id="open-full" target="_blank" rel="noopener">打开完整报告</a>
+          </div>
+        </div>
+
+        <section class="card mb-5 no-print">
+          <div class="card-body">
+            <div class="pick-row">
+              <span class="field-label" style="margin:0">选择评测项目</span>
+              <select class="input" id="project-select" style="min-width:320px"></select>
+              <a class="btn btn-secondary btn-sm" href="workbench.html">去工作台建评测</a>
+              <span class="micro muted" id="project-meta"></span>
+            </div>
+          </div>
+        </section>
+
+        <div id="empty-state" class="card card-pad" style="text-align:center;padding:56px 24px">
+          <div style="font-size:40px;margin-bottom:12px">📄</div>
+          <h3 style="margin:0 0 6px">还没有可生成报告的项目</h3>
+          <p class="muted small" style="margin:0 0 18px">请先在评测工作台创建项目、上传证据并完成双人盲评定稿；报告只纳入 finalized 运行。</p>
+          <a class="btn btn-primary" href="workbench.html">前往评测工作台</a>
+        </div>
+
+        <div id="report-body" class="hidden">
+          <section class="sum-grid mb-5" id="sum-cards"></section>
+          <section class="card mb-5 no-print">
+            <div class="card-head"><h2 class="card-title">报告预览（与打印版一致）</h2>
+              <span class="badge badge-brand" id="report-profile-badge"></span>
+            </div>
+            <div class="card-body" style="padding:0">
+              <iframe id="report-frame" title="评测报告"></iframe>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="static/js/common.js"></script>
+<script src="static/js/report.js"></script>
+</body>
+</html>

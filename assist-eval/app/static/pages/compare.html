@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>产品对比 · EvalBench</title>
+<link rel="stylesheet" href="static/css/tokens.css">
+<link rel="stylesheet" href="static/css/app.css">
+<style>
+  .pick-chip { display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border:1px solid var(--ink-200); border-radius:999px; cursor:pointer; font-size:13px; background:#fff; transition:all .15s; user-select:none; }
+  .pick-chip:hover { border-color:var(--brand-400); }
+  .pick-chip.on { border-color:var(--brand-500); background:var(--brand-50); color:var(--brand-700); font-weight:600; }
+  .pick-chip input { accent-color:var(--brand-600); }
+  .cmp-grid { display:grid; gap:16px; }
+  .radar-card { text-align:center; }
+  .radar-card h3 { margin:0 0 4px; font-size:15px; }
+  .legend-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
+  .cmp-table th, .cmp-table td { vertical-align:middle; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar" id="topbar-mount"></header>
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar-mount"></aside>
+    <main class="main">
+      <div class="main-inner">
+        <nav class="breadcrumb"><a href="leaderboard.html">评测台</a><span class="sep">/</span><span>产品对比</span></nav>
+        <div class="page-head">
+          <div class="ph-main">
+            <h1 class="page-title">产品对比</h1>
+            <p class="page-desc">最多同时对比 <b>3 款</b>产品；未实测维度在雷达上断线、在表格中标「待测」，不按 0 分比较。可切换权重方案重算。</p>
+          </div>
+          <div class="page-actions">
+            <select class="input" id="profile-select" style="min-width:200px"></select>
+          </div>
+        </div>
+
+        <section class="card mb-5">
+          <div class="card-body">
+            <div class="field-label mb-3">选择对比产品（最多 3 款，reference_only 不参与）</div>
+            <div id="pick-chips" class="flex" style="gap:10px;flex-wrap:wrap"></div>
+          </div>
+        </section>
+
+        <div id="cmp-empty" class="card card-pad" style="text-align:center;padding:48px">
+          <p class="muted">请至少选择 1 款产品开始对比；也可从排行榜勾选后进入。</p>
+        </div>
+
+        <div id="cmp-body" class="hidden">
+          <section class="card mb-5">
+            <div class="card-head"><h2 class="card-title">十维雷达叠加</h2>
+              <div id="radar-legend" class="flex" style="gap:16px;flex-wrap:wrap"></div>
+            </div>
+            <div class="card-body">
+              <div id="overlay-radar"></div>
+              <p class="micro muted" style="text-align:center">虚线斜线方块 = 待测（NA），多边形在 NA 处断开，不连接、不补 0。</p>
+            </div>
+          </section>
+
+          <section class="card mb-5">
+            <div class="card-head"><h2 class="card-title">维度得分并排（百分制 / 原始 0–5）</h2></div>
+            <div class="table-wrap">
+              <table class="data-table cmp-table" id="dim-table"></table>
+            </div>
+          </section>
+
+          <section class="card mb-5">
+            <div class="card-head"><h2 class="card-title">可靠性与成本（pass^k / CPST 双口径）</h2></div>
+            <div class="table-wrap">
+              <table class="data-table cmp-table" id="metric-table"></table>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h2 class="card-title">定价与证据 provenance</h2></div>
+            <div class="table-wrap">
+              <table class="data-table cmp-table" id="price-table"></table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="static/js/common.js"></script>
+<script src="static/js/compare.js"></script>
+</body>
+</html>

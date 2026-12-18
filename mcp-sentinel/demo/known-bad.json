@@ -1,0 +1,177 @@
+{
+  "tool": "mcp-sentinel",
+  "schema_version": 1,
+  "started_at": "2026-12-15T12:47:38+00:00",
+  "duration_ms": 3,
+  "targets": [
+    "fixtures/known-bad"
+  ],
+  "files": [
+    "fixtures/known-bad/mcp.json"
+  ],
+  "config_digest": "sha256:d2686d018904412c77a06ff450c9e59e707ea0e2faa2664d0390b063864f26b0",
+  "counts": {
+    "critical": 2,
+    "high": 2,
+    "medium": 1,
+    "low": 0,
+    "info": 0,
+    "total": 5
+  },
+  "max_severity": "critical",
+  "servers": [
+    {
+      "name": "remote-proxy",
+      "source_file": "/workspace/mcp-sentinel/fixtures/known-bad/mcp.json",
+      "transport": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.1.5",
+        "https://remote.example.net/mcp"
+      ],
+      "env_keys": [],
+      "url": null,
+      "cwd": null,
+      "tool_count": 0,
+      "tools": [],
+      "probed": false
+    },
+    {
+      "name": "inspector",
+      "source_file": "/workspace/mcp-sentinel/fixtures/known-bad/mcp.json",
+      "transport": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/inspector@0.13.0",
+        "--no-sandbox"
+      ],
+      "env_keys": [],
+      "url": null,
+      "cwd": null,
+      "tool_count": 0,
+      "tools": [],
+      "probed": false
+    },
+    {
+      "name": "old-filesystem",
+      "source_file": "/workspace/mcp-sentinel/fixtures/known-bad/mcp.json",
+      "transport": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@2025.6.0",
+        "/home/user/projects"
+      ],
+      "env_keys": [],
+      "url": null,
+      "cwd": null,
+      "tool_count": 0,
+      "tools": [],
+      "probed": false
+    }
+  ],
+  "errors": [],
+  "findings": [
+    {
+      "rule_id": "MCP014",
+      "severity": "critical",
+      "title": "Known malicious or vulnerable package",
+      "message": "Server \"inspector\" uses npm:@modelcontextprotocol/inspector@0.13.0: Remote code execution in MCP Inspector (CVE-2025-49596). The Inspector dev server lacked authentication and CSRF protection, allowing a malicious website to drive a browser-based RCE against a local MCP server.",
+      "category": "supply-chain",
+      "server": "inspector",
+      "tool": "",
+      "file": "fixtures/known-bad/mcp.json",
+      "line": 7,
+      "evidence": "npm:@modelcontextprotocol/inspector@0.13.0 affected by CVE-2025-49596 (<0.14.1)",
+      "remediation": "Upgrade to a fixed release or remove the server; rotate any credentials it could access.",
+      "tags": [
+        "supply-chain",
+        "advisory",
+        "cve"
+      ],
+      "fingerprint": "mcp-b8c7978222098b29"
+    },
+    {
+      "rule_id": "MCP014",
+      "severity": "critical",
+      "title": "Known malicious or vulnerable package",
+      "message": "Server \"remote-proxy\" uses npm:mcp-remote@0.1.5: OS command injection in mcp-remote OAuth flow (CVE-2025-6514). A malicious remote MCP server can supply an authorization_endpoint that leads to OS command injection when mcp-remote connects to it.",
+      "category": "supply-chain",
+      "server": "remote-proxy",
+      "tool": "",
+      "file": "fixtures/known-bad/mcp.json",
+      "line": 3,
+      "evidence": "npm:mcp-remote@0.1.5 affected by CVE-2025-6514 (<0.1.16)",
+      "remediation": "Upgrade to a fixed release or remove the server; rotate any credentials it could access.",
+      "tags": [
+        "supply-chain",
+        "advisory",
+        "cve"
+      ],
+      "fingerprint": "mcp-fda63f3434f28725"
+    },
+    {
+      "rule_id": "MCP014",
+      "severity": "high",
+      "title": "Known malicious or vulnerable package",
+      "message": "Server \"old-filesystem\" uses npm:@modelcontextprotocol/server-filesystem@2025.6.0: Filesystem MCP server symlink bypass (CVE-2025-53109). A crafted symlink could escape the configured directory roots and grant access to files outside the allowed scope.",
+      "category": "supply-chain",
+      "server": "old-filesystem",
+      "tool": "",
+      "file": "fixtures/known-bad/mcp.json",
+      "line": 11,
+      "evidence": "npm:@modelcontextprotocol/server-filesystem@2025.6.0 affected by CVE-2025-53109 (<2025.7.1)",
+      "remediation": "Upgrade to a fixed release or remove the server; rotate any credentials it could access.",
+      "tags": [
+        "supply-chain",
+        "advisory",
+        "cve"
+      ],
+      "fingerprint": "mcp-7b8ed0da829c6557"
+    },
+    {
+      "rule_id": "MCP019",
+      "severity": "high",
+      "title": "Insecure launcher flags",
+      "message": "Server \"inspector\" uses 1 insecure launcher flag(s): --no-sandbox (disables the sandbox)",
+      "category": "capability",
+      "server": "inspector",
+      "tool": "",
+      "file": "fixtures/known-bad/mcp.json",
+      "line": 7,
+      "evidence": "--no-sandbox",
+      "remediation": "Remove the flag and grant only the permissions the server actually needs.",
+      "tags": [
+        "capability",
+        "hardening"
+      ],
+      "fingerprint": "mcp-2411d5dd6ecd5b97"
+    },
+    {
+      "rule_id": "MCP006",
+      "severity": "medium",
+      "title": "Over-broad filesystem scope",
+      "message": "Server \"old-filesystem\" exposes an over-broad filesystem scope: scope includes /home/user/projects.",
+      "category": "capability",
+      "server": "old-filesystem",
+      "tool": "",
+      "file": "fixtures/known-bad/mcp.json",
+      "line": 11,
+      "evidence": "-y @modelcontextprotocol/server-filesystem@2025.6.0 /home/user/projects",
+      "remediation": "Restrict the server to the smallest project directory and run it as an unprivileged user.",
+      "tags": [
+        "capability",
+        "filesystem"
+      ],
+      "fingerprint": "mcp-201d960d620c1559"
+    }
+  ],
+  "gate": {
+    "fail_on": "high",
+    "failed": true,
+    "exit_code": 2
+  },
+  "scan_id": 4
+}

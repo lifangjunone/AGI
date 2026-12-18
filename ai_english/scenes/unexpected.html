@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+palette: #FFF4E6 ground · #4338CA accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句话应对迷路、手机没电、错过末班车，"I'm ___." 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: unexpected-situations.png — lost traveler with dead phone, missed bus, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(67,56,202,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#1e1b5a;margin:0 0 4px;}
+.ipa{font-size:15px;color:#5b55b8;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 31 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#4338CA;font-weight:900;">😵 突发小状况</h1>
+  </div>
+  <img data-element-id="scene" data-caption="突发小状况场景" src="unexpected-situations.png" alt="手机没电、看着地图的游客，远处末班车开走" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#E0E7FF;">🙋</div><div>
+      <p class="en">Sorry, I'm lost. Where am I? 🗺️</p><p class="ipa">lost /lɒst/ 迷路的 · 能在地图上指给我吗：Can you show me on the map?</p><p class="zh">抱歉，我迷路了。这是哪里？</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#EEF2FF;"><div class="who" style="background:#E0E7FF;">🙋</div><div>
+      <p class="en">My phone is dead. Can I charge it here? 🔋</p><p class="ipa">dead 这里指「没电了」· 借打电话：Could I use your phone?</p><p class="zh">我手机没电了，能在这充一下吗？</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#E0E7FF;">🙋</div><div>
+      <p class="en">I missed the last bus. How can I get back? 🚌</p><p class="ipa">miss 错过 · 还能叫到车吗：Can I still get a taxi?</p><p class="zh">我错过了末班车，怎么回去？</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#4338CA;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 万能句型：I'm ___.</div>
+    <div style="font-size:18px;line-height:1.6;">先说清楚自己的状况：<br>I'm <b>lost</b>. · I'm <b>locked out</b>.（被锁在门外）· I'm <b>late for my flight</b>.<br><span style="color:#C7D2FE;">别慌，先进最近的店或酒店前台求助 🏨</span></div>
+  </div>
+</div>
+</body></html>

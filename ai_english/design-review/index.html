@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>英语学习 · 设计预览</title>
+  <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+  <a class="skip" href="#workspace">跳到学习内容</a>
+  <div class="review-bar">
+    <span>设计预览 · 不影响正式网站</span>
+    <nav aria-label="切换设计方案">
+      <a href="#guided" data-concept="guided">A 分步学习（推荐）</a>
+      <a href="#library" data-concept="library">B 课程目录</a>
+      <a href="#recall" data-concept="recall">C 回忆练习</a>
+    </nav>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="#guided"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v13a4 4 0 0 0-4-3H3Zm18 0h-6a3 3 0 0 0-3 3v13a4 4 0 0 1 4-3h5Z"/></svg>英语练习</a>
+    <span class="header-note">看懂一句，练会一句。</span>
+  </header>
+  <main id="workspace" tabindex="-1"><p>正在读取课程…</p></main>
+  <div class="status" id="status" role="status"></div>
+  <footer><span id="designNote"></span><a href="../index.html">查看原网站</a></footer>
+  <script src="../catalog-data.js"></script>
+  <script src="../lesson.js"></script>
+</body>
+</html>

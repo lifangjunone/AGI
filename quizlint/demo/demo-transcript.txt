@@ -1,0 +1,515 @@
+
+================================================================================
+== Environment
+================================================================================
+
+$ date -u
+2026年 12月 15日 星期二 16:01:31 UTC
+[exit 0]
+
+$ python3 --version
+Python 3.13.5
+[exit 0]
+
+$ python3 -m quizlint --version
+QuizLint 1.0.0
+[exit 0]
+
+================================================================================
+== 0/7 Installed console script (optional .venv)
+================================================================================
+
+$ .venv/bin/python -m pip show quizlint
+Name: quizlint
+Version: 1.0.0
+Summary: Deterministic linting for quiz banks: answer keys, options, stems, Bloom levels, accessibility.
+Home-page:
+Author: QuizLint contributors
+Author-email:
+License: MIT
+Location: /workspace/quizlint/.venv/lib/python3.13/site-packages
+Editable project location: /workspace/quizlint
+Requires:
+Required-by:
+[exit 0]
+
+$ .venv/bin/quizlint --version
+QuizLint 1.0.0
+[exit 0]
+
+$ .venv/bin/quizlint lint examples/clean_bank.json --quiet
+examples/clean_bank.json: 0 findings (0 error, 0 warning, 0 info), score 100.0/100 (A)
+[exit 0]
+
+================================================================================
+== 1/7 Test suite (stdlib unittest, offline)
+================================================================================
+
+$ python3 -m unittest discover -s tests
+............................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 188 tests in 1.652s
+
+OK
+[exit 0]
+
+================================================================================
+== 2/7 Rule catalogue
+================================================================================
+
+$ python3 -m quizlint rules
+ID     SEVERITY  CATEGORY       RULE
+-----------------------------------------------------------------------------------
+QL001  error    structure      Malformed question object
+QL101  error    answer         Missing answer key
+QL102  error    answer         Answer key does not resolve
+QL103  error    answer         Answer text does not match options
+QL104  error    answer         Several keys in a single-choice item
+QL105  warning  answer         Repeated answer key
+QL201  error    options        Duplicate options
+QL202  warning  options        Option contains another option
+       params: min_tokens
+QL203  warning  options        Implausible distractors
+       params: min_stem_content_tokens, zero_overlap_share
+QL204  warning  options        Option length cue
+       params: min_absolute_gap, min_ratio
+QL205  warning  options        Unusual option count
+       params: max_options, min_options
+QL206  info     options        Meta-option present
+QL207  error    options        Empty option
+QL301  warning  stem           Multiple negations in stem
+       params: min_cues
+QL302  info     stem           Vague quantifier
+QL303  warning  stem           Underspecified stem
+       params: max_words
+QL304  warning  stem           Dangling external reference
+QL401  warning  bloom          Bloom level mismatch
+       params: min_gap
+QL402  warning  bloom          Unknown Bloom level
+QL501  error    accessibility  Image without alternative text
+QL502  warning  accessibility  Reading level too high
+       params: max_grade_level, min_reading_ease, min_words
+QL503  warning  accessibility  Reading level above target grade
+       params: max_gap, min_words
+QL504  info     accessibility  Uninformative alt text
+       params: generic_alts, min_alt_chars
+QL601  warning  metadata       Missing explanation
+QL602  error    metadata       Explanation cites a different option
+QL603  info     metadata       Explanation too brief
+       params: min_chars
+QL604  warning  metadata       Missing question id
+QL605  error    metadata       Duplicate question id
+QL606  error    metadata       Duplicate stem
+QL607  warning  metadata       Near-duplicate stem
+       params: min_tokens, threshold
+
+30 rules. Override severity or parameters with --config, --severity, --param or --disable.
+[exit 0]
+
+================================================================================
+== 3/7 Clean bank: 100 / A, zero findings
+================================================================================
+
+$ python3 -m quizlint lint examples/clean_bank.json --color never
+QuizLint 1.0.0  |  deterministic quiz-bank QA
+
+Bank examples/clean_bank.json
+Title Grade 6-7 Science and Language Arts — clean reference bank
+Questions 8 (json)   Language en
+Score 100.0/100  ████████████████████████████  grade A
+Findings 0 error, 0 warning, 0 info  (0 total)   Questions 8/8 clean
+================================================================================================
+
+No findings. This bank is ship-ready.
+Score 100.0/100 (grade A).
+
+[exit 0]
+
+================================================================================
+== 4/7 Defective bank: findings, evidence, score and quality gate
+================================================================================
+
+$ python3 -m quizlint lint examples/defective_bank.json --color never --fail-on none
+QuizLint 1.0.0  |  deterministic quiz-bank QA
+
+Bank examples/defective_bank.json
+Title Defective demo bank — every rule should fire
+Questions 13 (json)   Language en
+Score 57.1/100  ████████████████░░░░░░░░░░░░  grade F
+Findings 11 error, 17 warning, 4 info  (32 total)   Questions 0/13 clean
+================================================================================================
+
+ERRORS (11)
+-----------------
+  ERROR  QL101  Missing answer key
+         #1 DEF-001 Which planet is known as the Red Planet?
+         The question has no answer key.
+         answer         None
+         question_type  single_choice
+         option_count   4
+         fix   Add an 'answer' field using an option letter (e.g. "B"), a 1-based index, an exact
+
+  ERROR  QL102  Answer key does not resolve
+         #2 DEF-002 Which of the following is not a reason that scientists did not accept…
+         The answer key does not match any available option: 'E' is not one of the available keys
+         answer            'E'
+         available_keys    A, B, C, D
+         option_count      4
+         resolution_error  'E' is not one of the available keys (A, B, C, D).
+         fix   Use one of the listed option keys or 1-based indexes, or add the option that the key
+
+  ERROR  QL103  Answer text does not match options
+         #3 DEF-003 Many students often think that the capital of France is which city?
+         The answer text does not match any option: No option text matches "Paris, Texas". Closest
+         answer            'Paris, Texas'
+         options           A. Paris | B. London | C. Berlin | D. Madrid
+         resolution_error  No option text matches "Paris, Texas". Closest option: "Paris" (59%
+         fix   Use the option letter, or copy the option text exactly. Matching ignores case,
+
+  ERROR  QL104  Several keys in a single-choice item
+         #4 DEF-004 According to the above, which statement is correct?
+         Single-choice question resolves to 2 correct options (A, B).
+         question_type  single_choice
+         resolved_keys  A, B
+         answer_texts   Water freezes at 0 C | Water boils at 50 C
+         fix   Keep exactly one key, or change the type to 'multiple_choice' if several options
+
+  ERROR  QL602  Explanation cites a different option
+         #4 DEF-004 According to the above, which statement is correct?
+         The explanation cites option(s) C but the key is A, B.
+         answer_key              A, B
+         referenced_in_explanation C
+         explanation             Option C is correct.
+         options                 A. Water freezes at 0 C | B. Water boils at 50 C | C. Ice sinks in
+         fix   Update the explanation to match the key, or correct the key if the explanation is
+
+  ERROR  QL201  Duplicate options
+         #6 DEF-005 Which statement about photosynthesis is correct?
+         Options A and B are duplicates ("plants use sunlight to make food").
+         options          A / B
+         normalised_text  plants use sunlight to make food
+         option_count     5
+         fix   Delete one duplicate or rewrite it as a distinct distractor.
+
+  ERROR  QL605  Duplicate question id
+         #6 DEF-005 Which statement about photosynthesis is correct?
+         Question id "DEF-005" is also used by question #5.
+         question_id           DEF-005
+         first_occurrence      #5
+         duplicate_occurrence  #6
+         occurrences           2
+         fix   Give every question a unique id; keep a prefix per bank or unit.
+
+  ERROR  QL501  Image without alternative text
+         #7 DEF-007 Which city is the capital of France?
+         Image 'assets/france-map.png' in the stem has no alternative text.
+         image_src      assets/france-map.png
+         location       stem
+         alt_text       (missing or empty)
+         question_type  single_choice
+         fix   Add concise alt text that conveys the information needed to answer. Use alt="" only
+
+  ERROR  QL207  Empty option
+         #10 Q10 Temperature units
+         Option B is empty.
+         option_key       B
+         option_position  2
+         option_count     2
+         fix   Fill in the option text or remove the option and renumber the key.
+
+  ERROR  QL606  Duplicate stem
+         #11 DEF-011 Which planet is known as the Red Planet?
+         The stem duplicates question #1 (DEF-001).
+         stem              Which planet is known as the Red Planet?
+         first_occurrence  #1 (DEF-001)
+         occurrences       2
+         fix   Remove the duplicate or rewrite the stem to assess a different objective.
+
+  ERROR  QL001  Malformed question object
+         #12 Q12
+         Question entry #12 is str, not an object.
+         question_index  12
+         question_id     Q12
+         problem         Question entry #12 is str, not an object.
+         entry           'This item was pasted as plain text instead of a question object.'
+         fix   Represent every question as an object with a non-empty 'stem' and, for choice items,
+
+WARNINGS (17)
+-------------------
+  WARN  QL601  Missing explanation
+         #1 DEF-001 Which planet is known as the Red Planet?
+         The question has no explanation.
+         question_type  single_choice
+         answer_keys    (unresolved)
+         fix   Add a rationale that explains why the key is correct and, ideally, why the strongest
+
+  WARN  QL301  Multiple negations in stem
+         #2 DEF-002 Which of the following is not a reason that scientists did not accept…
+         The stem contains 2 negation cues (not, not).
+         negation_cues  not, not
+         stem           Which of the following is not a reason that scientists did not accept the
+         fix   Rewrite the stem in positive form, or split it into two questions. If a negative stem
+
+  WARN  QL304  Dangling external reference
+         #4 DEF-004 According to the above, which statement is correct?
+         The stem refers to external context ("According to the above") without including it.
+         reference  According to the above
+         stem       According to the above, which statement is correct?
+         fix   Inline the passage, figure or previous result inside the stem, or use a shared
+
+  WARN  QL105  Repeated answer key
+         #5 DEF-005 Which colour absorbs the most light?
+         The answer list repeats a key: A (positions 1 and 2).
+         raw_answer     ['A', 'A']
+         resolved_keys  A
+         duplicates     A (positions 1 and 2)
+         fix   Remove the repeated entry so each correct option appears once.
+
+  WARN  QL402  Unknown Bloom level
+         #5 DEF-005 Which colour absorbs the most light?
+         Unrecognised Bloom level "mastery".
+         declared_value    mastery
+         accepted_levels   remember, understand, apply, analyze, evaluate, create
+         accepted_aliases  knowledge, comprehension, application, analysis, synthesis, evaluation
+         fix   Use one of: remember, understand, apply, analyze, evaluate, create. Common aliases
+
+  WARN  QL202  Option contains another option
+         #7 DEF-007 Which city is the capital of France?
+         Option A ("Paris") is contained in option B ("Paris, France").
+         contained_option   A. Paris
+         containing_option  B. Paris, France
+         all_options        A. Paris | B. Paris, France | C. Lyon | D. Nice
+         fix   Rewrite the nested option so it tests a separate misconception; avoid repeating the
+
+  WARN  QL203  Implausible distractors
+         #8 DEF-008 Notwithstanding the considerable heterogeneity characterizing contemp…
+         3 of 3 distractors share no vocabulary with the stem or the correct answer.
+         off_topic_options  B. A copper trumpet, C. The month of March, D. A sour lemon
+         stem_keywords      absorbing, amplification, anthropogenic, atmospheric, characterizing,
+         key_overlap        ozone
+         fix   Replace off-topic options with plausible misconceptions that reuse key terms from the
+
+  WARN  QL204  Option length cue
+         #8 DEF-008 Notwithstanding the considerable heterogeneity characterizing contemp…
+         The keyed option is 2.0x longer than the average distractor.
+         key_option              A. Stratospheric ozone absorption
+         option_lengths          A=30, B=16, C=18, D=12
+         mean_distractor_length  15.3
+         ratio                   1.96
+         fix   Shorten the correct option or add comparable detail to distractors so length is not a
+
+  WARN  QL502  Reading level too high
+         #8 DEF-008 Notwithstanding the considerable heterogeneity characterizing contemp…
+         Reading difficulty is above the configured limit (grade 32.5 > 12.0; reading ease 0.0 <
+         grade_level   32.5
+         reading_ease  0.0
+         words         36
+         sentences     1
+         thresholds    grade <= 12.0, ease >= 30.0
+         fix   Split long sentences, replace rare technical vocabulary with a glossary link, or move
+
+  WARN  QL503  Reading level above target grade
+         #8 DEF-008 Notwithstanding the considerable heterogeneity characterizing contemp…
+         Item reads at grade 32.5 but is tagged for grade 6 (gap 26.5).
+         target_grade    6
+         observed_grade  32.5
+         gap             26.5
+         words           36
+         fix   Simplify vocabulary and sentence length, or retag the item for the grade level it
+
+  WARN  QL401  Bloom level mismatch
+         #9 DEF-009 Evaluate which instrument is most useful for measuring the temperatur…
+         Declared Bloom level 'remember' conflicts with the stem, which reads as 'evaluate' (gap 4).
+         declared_level  remember (rank 1)
+         observed_level  evaluate (rank 5)
+         signal          task verb(s): evaluate
+         confidence      high
+         stem            Evaluate which instrument is most useful for measuring the temperature of a
+         fix   Either retag the item as 'evaluate', or rewrite the stem so it demands the declared
+
+  WARN  QL503  Reading level above target grade
+         #9 DEF-009 Evaluate which instrument is most useful for measuring the temperatur…
+         Item reads at grade 12.6 but is tagged for grade 2 (gap 10.6).
+         target_grade    2
+         observed_grade  12.6
+         gap             10.6
+         words           17
+         fix   Simplify vocabulary and sentence length, or retag the item for the grade level it
+
+  WARN  QL205  Unusual option count
+         #10 Q10 Temperature units
+         single choice question has 2 options; expected 3-5.
+         question_type   single_choice
+         option_count    2
+         expected_range  3-5
+         fix   Use 3-5 options and ensure each one is a distinct, plausible choice.
+
+  WARN  QL303  Underspecified stem
+         #10 Q10 Temperature units
+         The stem is only 2 words long and contains no question mark, blank or task verb.
+         stem        Temperature units
+         word_count  2
+         max_words   11
+         fix   Write a complete question, for example 'Which unit is used to measure temperature?'
+
+  WARN  QL604  Missing question id
+         #10 Q10 Temperature units
+         The question has no id; the positional id 'Q10' was generated.
+         question_index  10
+         generated_id    Q10
+         fix   Add a stable, unique "id" such as "SCI-042".
+
+  WARN  QL301  Multiple negations in stem
+         #13 DEF-012 Which of the following is not a reason that researchers did not accep…
+         The stem contains 2 negation cues (not, not).
+         negation_cues  not, not
+         stem           Which of the following is not a reason that researchers did not accept the
+         fix   Rewrite the stem in positive form, or split it into two questions. If a negative stem
+
+  WARN  QL607  Near-duplicate stem
+         #13 DEF-012 Which of the following is not a reason that researchers did not accep…
+         The stem is 87% identical to question #2 (DEF-002).
+         similarity    0.87
+         stem          Which of the following is not a reason that researchers did not accept the
+         similar_stem  #2: Which of the following is not a reason that scientists did not accept the
+         threshold     0.85
+         fix   Rewrite one of the stems so each item tests a distinct objective.
+
+INFO (4)
+--------------
+  INFO  QL302  Vague quantifier
+         #3 DEF-003 Many students often think that the capital of France is which city?
+         The stem uses vague quantification: often, Many students.
+         quantifiers  often, Many students
+         stem         Many students often think that the capital of France is which city?
+         fix   Replace vague quantifiers with a measurable range, count or explicit condition (e.g.
+
+  INFO  QL504  Uninformative alt text
+         #3 DEF-003 Many students often think that the capital of France is which city?
+         Alt text "picture" is generic.
+         image_src  assets/europe-map.png
+         location   stem
+         alt_text   picture
+         reason     generic
+         fix   Describe the information the image conveys, not the fact that it is an image (e.g.
+
+  INFO  QL603  Explanation too brief
+         #5 DEF-005 Which colour absorbs the most light?
+         Explanation is only 8 characters long (minimum 20).
+         explanation  Because.
+         length       8
+         minimum      20
+         fix   Explain the reasoning in a full sentence, not just 'Because' or the answer letter.
+
+  INFO  QL206  Meta-option present
+         #6 DEF-005 Which statement about photosynthesis is correct?
+         Option E is a meta-option ("All of the above").
+         option   E. All of the above
+         options  A. Plants use sunlight to make food | B. plants use sunlight to make food | C.
+         fix   Replace the meta-option with a content-based distractor, or confirm that the local
+
+RULES TRIGGERED (30)
+------------------------------
+  QL001  Malformed question object             structure        1
+  QL101  Missing answer key                    answer           1
+  QL102  Answer key does not resolve           answer           1
+  QL103  Answer text does not match options    answer           1
+  QL104  Several keys in a single-choice item  answer           1
+  QL105  Repeated answer key                   answer           1
+  QL201  Duplicate options                     options          1
+  QL202  Option contains another option        options          1
+  QL203  Implausible distractors               options          1
+  QL204  Option length cue                     options          1
+  QL205  Unusual option count                  options          1
+  QL206  Meta-option present                   options          1
+  QL207  Empty option                          options          1
+  QL301  Multiple negations in stem            stem             2
+  QL302  Vague quantifier                      stem             1
+  QL303  Underspecified stem                   stem             1
+  QL304  Dangling external reference           stem             1
+  QL401  Bloom level mismatch                  bloom            1
+  QL402  Unknown Bloom level                   bloom            1
+  QL501  Image without alternative text        accessibility    1
+  QL502  Reading level too high                accessibility    1
+  QL503  Reading level above target grade      accessibility    2
+  QL504  Uninformative alt text                accessibility    1
+  QL601  Missing explanation                   metadata         1
+  QL602  Explanation cites a different option  metadata         1
+  QL603  Explanation too brief                 metadata         1
+  QL604  Missing question id                   metadata         1
+  QL605  Duplicate question id                 metadata         1
+  QL606  Duplicate stem                        metadata         1
+  QL607  Near-duplicate stem                   metadata         1
+
+Quality gate: FAIL  score 57.1/100 (grade F)  |  11 errors, 17 warnings, 4 info
+Generated 2026-12-15T16:01:34+00:00 in 4.9 ms
+[exit 0]
+
+================================================================================
+== 5/7 Reports: JSON and static HTML (offline, single file)
+================================================================================
+
+$ python3 -m quizlint lint examples/defective_bank.json --format json -o demo/defective-report.json --fail-on none
+JSON report written to demo/defective-report.json
+[exit 0]
+
+$ python3 -m quizlint lint examples/defective_bank.json --format html -o demo/defective-report.html --fail-on none
+HTML report written to demo/defective-report.html
+[exit 0]
+
+$ python3 -m quizlint lint examples/defective_bank.fixed.json --format html -o demo/fixed-report.html --fail-on none
+HTML report written to demo/fixed-report.html
+[exit 0]
+
+$ python3 -m quizlint lint examples/clean_bank.json --format html -o demo/clean-report.html --fail-on none
+HTML report written to demo/clean-report.html
+[exit 0]
+
+================================================================================
+== 6/7 Fixed bank: 100 / A, zero findings
+================================================================================
+
+$ python3 -m quizlint lint examples/defective_bank.fixed.json --color never
+QuizLint 1.0.0  |  deterministic quiz-bank QA
+
+Bank examples/defective_bank.fixed.json
+Title Grade 6 Science — corrected edition of the defective demo bank
+Questions 10 (json)   Language en
+Score 100.0/100  ████████████████████████████  grade A
+Findings 0 error, 0 warning, 0 info  (0 total)   Questions 10/10 clean
+================================================================================================
+
+No findings. This bank is ship-ready.
+Score 100.0/100 (grade A).
+
+[exit 0]
+
+================================================================================
+== 7/7 YAML input and CI gate
+================================================================================
+
+$ python3 -m quizlint lint examples/illustrative_bank.yaml --color never
+QuizLint 1.0.0  |  deterministic quiz-bank QA
+
+Bank examples/illustrative_bank.yaml
+Title YAML demo bank — science
+Questions 4 (yaml)   Language en
+Score 100.0/100  ████████████████████████████  grade A
+Findings 0 error, 0 warning, 0 info  (0 total)   Questions 4/4 clean
+================================================================================================
+
+No findings. This bank is ship-ready.
+Score 100.0/100 (grade A).
+
+[exit 0]
+
+$ python3 -m quizlint lint examples/defective_bank.json  (quality gate, no --fail-on none)
+[exit 1]  # expected: 1 because errors are present
+
+Demo artifacts:
+  demo/demo-transcript.txt
+  demo/defective-report.json
+  demo/defective-report.html
+  demo/fixed-report.html
+  demo/clean-report.html
+Transcript complete: demo/demo-transcript.txt

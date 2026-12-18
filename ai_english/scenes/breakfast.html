@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+category: food-shopping
+palette: #FFF4E6 ground · #CA8A04 accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句话就能点早餐、问营业时间、点外卖，"I'd like my ___." 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: breakfast-takeout.png — cafe breakfast counter and takeout bag, no people, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(202,138,4,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#4a3203;margin:0 0 4px;}
+.ipa{font-size:15px;color:#a8801f;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 35 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#CA8A04;font-weight:900;">🍳 早餐和外卖</h1>
+  </div>
+  <img data-element-id="scene" data-caption="早餐和外卖场景" src="breakfast-takeout.png" alt="咖啡馆早餐柜台和外卖纸袋" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#FEF9C3;">🙋</div><div>
+      <p class="en">What time do you start serving breakfast? ⏰</p><p class="ipa">serve 供应 · 早午餐：brunch /brʌntʃ/</p><p class="zh">你们几点开始供应早餐？</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#FEFCE8;"><div class="who" style="background:#FDE7C7;">🧑🍳</div><div>
+      <p class="en">How would you like your eggs? 🍳</p><p class="ipa">店员常问 · 煎蛋单面：sunny side up · 炒蛋：scrambled</p><p class="zh">鸡蛋要怎么做？</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#FEF9C3;">🙋</div><div>
+      <p class="en">Can I order this for delivery? 🛵</p><p class="ipa">delivery /dɪˈlɪvəri/ 外送 · 自取：pickup</p><p class="zh">这个可以点外卖吗？</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#CA8A04;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FEF3C7;font-weight:700;margin-bottom:6px;">💡 万能句型：I'd like my ___.</div>
+    <div style="font-size:18px;line-height:1.6;">说清楚你要的做法：<br>I'd like my <b>eggs scrambled</b>. · I'd like my <b>coffee black</b>. · I'd like my <b>toast without butter</b>.<br><span style="color:#FEF3C7;">外卖问送达时间：How long will the delivery take?</span></div>
+  </div>
+</div>
+</body></html>

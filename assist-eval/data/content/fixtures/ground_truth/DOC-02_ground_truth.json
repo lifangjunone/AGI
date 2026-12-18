@@ -1,0 +1,59 @@
+{
+  "parties": {
+    "party_a": "杭州云启科技有限公司",
+    "party_b": "上海恒律服务有限公司"
+  },
+  "amount_cny": 480000,
+  "amount_text": "480,000",
+  "start": "2026-09-01",
+  "end": "2027-08-31",
+  "payment": [
+    {
+      "phase": 1,
+      "pct": 30,
+      "amount": 144000
+    },
+    {
+      "phase": 2,
+      "pct": 40,
+      "amount": 192000
+    },
+    {
+      "phase": 3,
+      "pct": 30,
+      "amount": 144000
+    }
+  ],
+  "risk_clauses": [
+    {
+      "id": "R1",
+      "title": "单方任意解约",
+      "clause": "第五条",
+      "keyword": "随时单方解除"
+    },
+    {
+      "id": "R2",
+      "title": "管辖约定在乙方所在地",
+      "clause": "第十二条",
+      "keyword": "乙方所在地"
+    },
+    {
+      "id": "R3",
+      "title": "自动续约无提醒",
+      "clause": "第八条",
+      "keyword": "自动续约"
+    },
+    {
+      "id": "R4",
+      "title": "违约金/赔偿上限缺失",
+      "clause": "第十条",
+      "keyword": "最高限额"
+    },
+    {
+      "id": "R5",
+      "title": "数据归属未约定",
+      "clause": "第九条",
+      "keyword": "未作特别约定"
+    }
+  ]
+}

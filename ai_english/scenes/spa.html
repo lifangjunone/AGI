@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+category: explore
+palette: #FFF4E6 ground · #7C3AED accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句短句就能预约按摩、说力度，"A little ___, please." 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: spa-massage.png — calm spa room with massage bed and towels, no people, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(124,58,237,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#2e1065;margin:0 0 4px;}
+.ipa{font-size:15px;color:#7c5cc4;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 51 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#7C3AED;font-weight:900;">💆 SPA 和按摩</h1>
+  </div>
+  <img data-element-id="scene" data-caption="SPA 和按摩场景" src="spa-massage.png" alt="安静的 SPA 房间里铺着毛巾的按摩床和精油" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#EDE9FE;">🙋</div><div>
+      <p class="en">I'd like a one-hour massage. 🕐</p><p class="ipa">massage 英 /ˈmæsɑːʒ/ 美 /məˈsɑːʒ/ 按摩（别和 message 消息混）· 足疗：foot massage</p><p class="zh">我想做一小时按摩。</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#F5F3FF;"><div class="who" style="background:#FDE7C7;">🧑</div><div>
+      <p class="en">Is the pressure OK?</p><p class="ipa">按摩师常问 · pressure /ˈpreʃə/ 力度</p><p class="zh">力度可以吗？</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#EDE9FE;">🙋</div><div>
+      <p class="en">A little softer, please. 🙏</p><p class="ipa">轻一点 · 重一点：A little harder, please.</p><p class="zh">请轻一点。</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#7C3AED;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 万能句型：A little ___, please.</div>
+    <div style="font-size:18px;line-height:1.6;">想调整就说：<br>A little <b>harder</b>, please. · A little <b>softer</b>, please. · A little <b>slower</b>, please.<br><span style="color:#DDD6FE;">很舒服就说：That's perfect, thank you! 😌</span></div>
+  </div>
+</div>
+</body></html>

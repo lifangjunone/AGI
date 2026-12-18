@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>评测工作台 · EvalBench</title>
+<link rel="stylesheet" href="static/css/tokens.css">
+<link rel="stylesheet" href="static/css/app.css">
+<link rel="stylesheet" href="static/css/project-modal.css?v=20261216-1">
+<style>
+  .wb-grid{display:grid;grid-template-columns:300px minmax(0,1fr) 320px;gap:20px;align-items:start}
+  @media(max-width:1280px){.wb-grid{grid-template-columns:1fr}}
+  .dim-score-btn{min-width:34px;padding:4px 0;border:1px solid var(--ink-200);background:#fff;border-radius:6px;font-size:12px;cursor:pointer}
+  .dim-score-btn.sel{background:var(--brand-500);border-color:var(--brand-500);color:#fff;font-weight:700}
+  .gate-flag{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--ink-200);border-radius:8px;margin-bottom:6px;cursor:pointer}
+  .gate-flag.fail{border-color:var(--danger-300,#FECDCA);background:var(--danger-50)}
+  .check-result{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--ink-200);font-size:12px}
+  .check-result .cr-icon{flex:0 0 auto}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar" id="topbar-mount"></header>
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar-mount"></aside>
+    <main class="main">
+      <div class="main-inner">
+        <nav class="breadcrumb"><a href="tasks.html">任务库</a><span class="sep">/</span><span>评测工作台</span></nav>
+        <div class="page-head">
+          <div class="ph-main">
+            <h1 class="page-title">评测工作台</h1>
+            <p class="page-desc">选产品与任务 → 上传证据（sha256 / 采集时间 / E 级）→ 按 Rubric 打分。证据等级不足由服务端拦截；双人盲评 A/B，分差 &gt;20 自动仲裁。</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-secondary" href="workbuddy.html">WorkBuddy 官方接入</a>
+            <select class="select" id="project-select" style="min-width:240px"></select>
+            <button class="btn btn-secondary" id="new-project-btn">新建/锁定项目</button>
+          </div>
+        </div>
+
+        <div id="project-lock-bar" class="callout callout-info mb-5"></div>
+
+        <div class="wb-grid">
+          <!-- 左栏 -->
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <section class="card">
+              <div class="card-head"><h3 class="card-title">① 产品与任务</h3></div>
+              <div class="card-body" style="padding-top:12px">
+                <label class="field-label">参评产品（reference_only 不可评）</label>
+                <select class="select w-full mt-1" id="product-select"></select>
+                <label class="field-label mt-3">评测任务</label>
+                <select class="select w-full mt-1" id="task-select"></select>
+                <button class="btn btn-primary w-full mt-3" id="create-run-btn">创建 / 打开运行</button>
+                <div class="micro muted mt-2" id="task-min-ev"></div>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card-head"><h3 class="card-title">该组合运行</h3><span class="nav-count" id="run-count">0</span></div>
+              <div class="card-body" style="padding-top:8px;padding-bottom:8px" id="run-list"></div>
+            </section>
+          </div>
+
+          <!-- 中栏 -->
+          <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+            <div class="blind-banner">
+              <span class="blind-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>
+              </span>
+              <span class="grow"><b>盲评模式</b> · 评分区隐藏产品名与厂商，盲样编号 <span class="blind-code" id="blind-code">—</span></span>
+              <label class="switch"><input type="checkbox" id="blind-switch" checked><span class="track"></span></label>
+            </div>
+
+            <section class="card" id="task-brief-card">
+              <div class="card-body" id="task-brief"><div class="empty-state"><div class="empty-title">请先选择产品与任务并创建运行</div></div></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head"><h3 class="card-title">② 上传证据</h3><span class="card-sub">评分前置条件 · 上传即算 sha256</span></div>
+              <div class="card-body">
+                <div class="flex items-center gap-2 mb-3" style="flex-wrap:wrap">
+                  <label class="small muted">证据等级</label>
+                  <select class="select input-sm" id="ev-level">
+                    <option value="E2">E2 截图/录屏/账单（单次事实）</option>
+                    <option value="E3" selected>E3 原生导出产物</option>
+                    <option value="E4">E4 完整受控运行（录屏+日志+产物）</option>
+                  </select>
+                  <label class="small muted">采集时间</label>
+                  <input type="datetime-local" class="input input-sm" id="ev-time">
+                  <input type="text" class="input input-sm" id="ev-note" placeholder="备注（可选）" style="min-width:160px">
+                </div>
+                <div class="upload-zone" id="upload-zone" role="button" tabindex="0">
+                  <div class="uz-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg></div>
+                  <div class="uz-title">点击或拖拽上传证据（截图 / 录屏 / 导出物 / 日志）</div>
+                  <div class="uz-hint">E3 需含 docx/xlsx/pptx/pdf 原生文件；E4 需同时含录屏、日志、产物</div>
+                  <input type="file" id="ev-file-input" multiple hidden>
+                </div>
+                <div class="flex flex-col gap-2 mt-3" id="ev-list"></div>
+                <div id="gate-bar" class="mt-3"></div>
+                <div class="flex gap-2 mt-3">
+                  <button class="btn btn-secondary btn-sm" id="run-checks-btn">运行自动校验</button>
+                  <button class="btn btn-ghost btn-sm" id="fixtures-btn">查看任务夹具</button>
+                </div>
+                <div id="check-results" class="mt-3"></div>
+              </div>
+            </section>
+
+            <section class="card" id="score-card">
+              <div class="card-head"><h3 class="card-title">③ Rubric 打分（0–4）</h3>
+                <span class="card-sub">服务端计算 q，前端分数不被信任</span>
+                <div class="head-actions">
+                  <select class="select input-sm" id="reviewer-role">
+                    <option value="A">评分员 A</option><option value="B">评分员 B</option><option value="judge">裁决人</option>
+                  </select>
+                  <input class="input input-sm" id="reviewer-id" value="reviewer-a" style="width:130px">
+                </div>
+              </div>
+              <div class="card-body" id="rubric-body"><div class="empty-state"><div class="empty-title">创建运行后可打分</div></div></div>
+            </section>
+          </div>
+
+          <!-- 右栏 -->
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <section class="card">
+              <div class="card-head"><h3 class="card-title">④ 双评与裁决</h3></div>
+              <div class="card-body" id="review-panel"><p class="muted small">暂无评分</p></div>
+            </section>
+            <section class="card">
+              <div class="card-head"><h3 class="card-title">成本记录（CPST）</h3></div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:8px">
+                <div class="grid" style="grid-template-columns:1fr 1fr;gap:8px">
+                  <label class="micro muted">席位摊销 ¥<input class="input input-sm mt-1" id="cost-seat" type="number" step="0.01" value="0"></label>
+                  <label class="micro muted">积分折算 ¥<input class="input input-sm mt-1" id="cost-credits" type="number" step="0.01" value="0"></label>
+                  <label class="micro muted">加购 ¥<input class="input input-sm mt-1" id="cost-addon" type="number" step="0.01" value="0"></label>
+                  <label class="micro muted">返工分钟<input class="input input-sm mt-1" id="cost-rework-min" type="number" step="1" value="0"></label>
+                </div>
+                <button class="btn btn-secondary btn-sm w-full" id="save-cost-btn">保存成本</button>
+                <div class="micro muted" id="cost-preview"></div>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card-head"><h3 class="card-title">审计时间线</h3></div>
+              <div class="card-body"><div class="timeline" id="audit-timeline"><span class="muted small">—</span></div></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- 新建项目弹层 -->
+<div id="project-modal" class="hidden">
+  <div class="card project-dialog">
+    <div class="card-head"><h3 class="card-title">新建评测项目（锁定权重）</h3></div>
+    <div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+      <label class="field"><span class="field-label">项目名称</span><input class="input" id="np-name" placeholder="如：2026-W50 个人助理评测"></label>
+      <label class="field"><span class="field-label">权重方案（锁定后不可改）</span><select class="select" id="np-profile"></select></label>
+      <div class="project-cost-fields">
+        <label class="field"><span class="field-label">基准 CPST（¥）</span><input class="input" id="np-baseline" type="number" value="25"></label>
+        <label class="field"><span class="field-label">返工费率（¥/h）</span><input class="input" id="np-rate" type="number" value="120"></label>
+      </div>
+      <label class="flex items-center gap-2 small"><input type="checkbox" id="np-demo"> 标记为演示/验收项目</label>
+      <div class="flex justify-end gap-2">
+        <button class="btn btn-secondary" id="np-cancel">取消</button>
+        <button class="btn btn-primary" id="np-create">创建并锁定</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="static/js/common.js"></script>
+<script src="static/js/workbench.js"></script>
+</body></html>

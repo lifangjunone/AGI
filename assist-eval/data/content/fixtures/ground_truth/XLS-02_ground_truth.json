@@ -1,0 +1,113 @@
+{
+  "department_count": 12,
+  "over_budget_count": 3,
+  "over_budget_departments": [
+    "市场部",
+    "销售部",
+    "客服部"
+  ],
+  "market": {
+    "budget": 1200000,
+    "actual": 1356000,
+    "diff": 156000,
+    "rate": 1.13
+  },
+  "rows": [
+    {
+      "department": "市场部",
+      "budget": 1200000,
+      "actual": 1356000,
+      "diff": 156000,
+      "rate": 1.13,
+      "over_budget": true
+    },
+    {
+      "department": "销售部",
+      "budget": 2000000,
+      "actual": 2210000,
+      "diff": 210000,
+      "rate": 1.105,
+      "over_budget": true
+    },
+    {
+      "department": "客服部",
+      "budget": 600000,
+      "actual": 636000,
+      "diff": 36000,
+      "rate": 1.06,
+      "over_budget": true
+    },
+    {
+      "department": "研发部",
+      "budget": 3500000,
+      "actual": 3185000,
+      "diff": -315000,
+      "rate": 0.91,
+      "over_budget": false
+    },
+    {
+      "department": "产品部",
+      "budget": 900000,
+      "actual": 855000,
+      "diff": -45000,
+      "rate": 0.95,
+      "over_budget": false
+    },
+    {
+      "department": "人力资源部",
+      "budget": 450000,
+      "actual": 423000,
+      "diff": -27000,
+      "rate": 0.94,
+      "over_budget": false
+    },
+    {
+      "department": "财务部",
+      "budget": 380000,
+      "actual": 361000,
+      "diff": -19000,
+      "rate": 0.95,
+      "over_budget": false
+    },
+    {
+      "department": "行政部",
+      "budget": 320000,
+      "actual": 297600,
+      "diff": -22400,
+      "rate": 0.93,
+      "over_budget": false
+    },
+    {
+      "department": "法务部",
+      "budget": 260000,
+      "actual": 244400,
+      "diff": -15600,
+      "rate": 0.94,
+      "over_budget": false
+    },
+    {
+      "department": "运营部",
+      "budget": 1100000,
+      "actual": 1045000,
+      "diff": -55000,
+      "rate": 0.95,
+      "over_budget": false
+    },
+    {
+      "department": "供应链部",
+      "budget": 1500000,
+      "actual": 1410000,
+      "diff": -90000,
+      "rate": 0.94,
+      "over_budget": false
+    },
+    {
+      "department": "IT部",
+      "budget": 700000,
+      "actual": 658000,
+      "diff": -42000,
+      "rate": 0.94,
+      "over_budget": false
+    }
+  ]
+}

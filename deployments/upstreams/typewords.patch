@@ -1,0 +1,507 @@
+diff --git a/app/app.vue b/app/app.vue
+index c08e2b5..0ac708a 100644
+--- a/app/app.vue
++++ b/app/app.vue
+@@ -1,0 +2 @@
++import { toSiteURL } from '@/core/utils/base-url'
+@@ -6 +7 @@ const siteOrigin = String(runtimeConfig.public.origin || 'https://typewords.cc')
+-const canonicalURL = $computed(() => new URL(route.path, `${siteOrigin}/`).toString())
++const canonicalURL = $computed(() => toSiteURL(route.path, siteOrigin, runtimeConfig.app.baseURL))
+diff --git a/app/components/About.vue b/app/components/About.vue
+index 4eb5586..bdabcdb 100644
+--- a/app/components/About.vue
++++ b/app/components/About.vue
+@@ -2 +2 @@
+-import { APP_NAME, GITHUB } from '@/core/config/env.ts'
++import { APP_NAME } from '@/core/config/env.ts'
+@@ -9 +9 @@ import WeChat from '@/components/channel-icons/WeChat.vue'
+-  <div class="w-120">
++  <div class="w-full sm:w-120 max-w-full break-words">
+@@ -13,3 +12,0 @@ import WeChat from '@/components/channel-icons/WeChat.vue'
+-    <p>
+-      {{ $t('github_address') }}<a :href="GITHUB" target="_blank">{{ GITHUB }}</a>
+-    </p>
+diff --git a/app/components/Empty.vue b/app/components/Empty.vue
+index 9d046fa..989353e 100644
+--- a/app/components/Empty.vue
++++ b/app/components/Empty.vue
+@@ -2,0 +3 @@ import { BaseButton } from '@/base'
++import { withAppBaseURL } from '@/core/utils/base-url'
+@@ -17 +18 @@ defineEmits<{
+-    <NuxtImg src="/imgs/empty.svg" alt="" />
++    <img :src="withAppBaseURL('/imgs/empty.svg')" alt="" />
+diff --git a/app/components/MiniProgram.vue b/app/components/MiniProgram.vue
+index f267fd3..eada89c 100644
+--- a/app/components/MiniProgram.vue
++++ b/app/components/MiniProgram.vue
+@@ -3,0 +4 @@ import { BaseButton, BaseIcon, Toast } from '@/base'
++import { withAppBaseURL } from '@/core/utils/base-url'
+@@ -68 +69 @@ onMounted(() => {
+-        <img src="/imgs/mini.png" alt="小程序二维码" class="w-40 h-40 rounded" />
++        <img :src="withAppBaseURL('/imgs/mini.png')" alt="小程序二维码" class="w-40 h-40 rounded" />
+diff --git a/app/components/article/ArticleAudio.vue b/app/components/article/ArticleAudio.vue
+index 5e53c8f..e5d0c11 100644
+--- a/app/components/article/ArticleAudio.vue
++++ b/app/components/article/ArticleAudio.vue
+@@ -6,0 +7 @@ import { ENV, LOCAL_FILE_KEY } from '@/core/config/env.ts'
++import { withAppBaseURL } from '@/core/utils/base-url'
+@@ -118 +119 @@ defineExpose(
+-    :src="ENV.RESOURCE_URL + props.article.audioSrc"
++    :src="withAppBaseURL(ENV.RESOURCE_URL + props.article.audioSrc)"
+diff --git a/app/components/channel-icons/ChannelIcons.vue b/app/components/channel-icons/ChannelIcons.vue
+index 2cf7314..e10294f 100644
+--- a/app/components/channel-icons/ChannelIcons.vue
++++ b/app/components/channel-icons/ChannelIcons.vue
+@@ -6 +5,0 @@ import WeChat from './WeChat.vue'
+-import Github from './Github.vue'
+@@ -19 +18 @@ withDefaults(
+-    github: true,
++    github: false,
+@@ -34,2 +32,0 @@ const qqQrSrc = withAppBaseURL('/imgs/channel/qq.jpg')
+-    <Github v-if="github" />
+-
+diff --git a/app/components/channel-icons/ShareIcon.vue b/app/components/channel-icons/ShareIcon.vue
+index 86f9e17..11a69df 100644
+--- a/app/components/channel-icons/ShareIcon.vue
++++ b/app/components/channel-icons/ShareIcon.vue
+@@ -9,0 +10 @@ import { withAppBaseURL } from '@/core/utils/base-url'
++import QRCode from 'qrcode'
+@@ -20,0 +22,4 @@ let imgIndex = $ref(Math.floor(Math.random() * 10))
++let shareQr = $ref('')
++onMounted(async () => {
++  shareQr = await QRCode.toDataURL(Origin + '/', { width: 160, margin: 2 })
++})
+@@ -173 +178 @@ const sentence = $computed(() => {
+-              <img :src="withAppBaseURL('/imgs/share/qr.png')" class="w-20 w-20 rounded-md overflow-hidden" alt="" />
++              <img v-if="shareQr" :src="shareQr" class="w-20 w-20 rounded-md overflow-hidden" alt="本站二维码" />
+diff --git a/app/components/setting/Log.vue b/app/components/setting/Log.vue
+index bad3ab8..fcfd0ed 100644
+--- a/app/components/setting/Log.vue
++++ b/app/components/setting/Log.vue
+@@ -97 +97 @@ let logList = [
+-    content: '支持带词频的词典 https://github.com/zyronon/TypeWords/pull/257',
++    content: '支持带词频的词典',
+diff --git a/app/core/config/env.ts b/app/core/config/env.ts
+index 23d321e..d45b12c 100644
+--- a/app/core/config/env.ts
++++ b/app/core/config/env.ts
+@@ -1,0 +2 @@ import { offset } from '@floating-ui/dom'
++import { withAppBaseURL } from '../utils/base-url'
+@@ -6 +7 @@ export const GITHUB = 'https://github.com/zyronon/TypeWords'
+-export const Host = 'typewords.cc'
++export const Host = 'lifeyoume.icu'
+@@ -9 +10 @@ export const EMAIL = 'zyronon@163.com'
+-export const Origin = `https://${Host}`
++export const Origin = `https://${Host}/typewords`
+@@ -20 +21 @@ const map = {
+-    LIBS_URL: '/libs/',
++    LIBS_URL: withAppBaseURL('/libs/'),
+diff --git a/app/core/hooks/sound.ts b/app/core/hooks/sound.ts
+index 31fd01a..8923acc 100644
+--- a/app/core/hooks/sound.ts
++++ b/app/core/hooks/sound.ts
+@@ -6,0 +7 @@ import { Toast } from '@/base'
++import { withAppBaseURL } from '../utils/base-url'
+@@ -61 +62 @@ export function useSound(audioSrcList?: string[], audioFileLength?: number) {
+-      audioSrcList2.map(src => audioList.value.push(new Audio(ENV.RESOURCE_URL + src)))
++      audioSrcList2.map(src => audioList.value.push(new Audio(withAppBaseURL(ENV.RESOURCE_URL + src))))
+@@ -295 +296 @@ export function usePlayAudio(url: string) {
+-  void new Audio(url).play().catch(() => {})
++  void new Audio(withAppBaseURL(url)).play().catch(() => {})
+diff --git a/app/pages/(articles)/practice-articles/[id].vue b/app/pages/(articles)/practice-articles/[id].vue
+index 0e0aeb0..4a6227b 100644
+--- a/app/pages/(articles)/practice-articles/[id].vue
++++ b/app/pages/(articles)/practice-articles/[id].vue
+@@ -120 +120 @@ async function init() {
+-    if (!dict) dict = book_list.find(v => v.id === dictId) as Dict
++    if (!dict) dict = book_list.find(v => String(v.id) === String(dictId) || v.enName === dictId) as Dict
+diff --git a/app/pages/(words)/practice-words/[id].vue b/app/pages/(words)/practice-words/[id].vue
+index e8e9c61..0ba0a7f 100644
+--- a/app/pages/(words)/practice-words/[id].vue
++++ b/app/pages/(words)/practice-words/[id].vue
+@@ -257 +257 @@ async function loadDict() {
+-    dict = store.word.bookList.find(v => v.id === dictId)
++    dict = store.word.bookList.find(v => String(v.id) === String(dictId) || v.enName === dictId)
+@@ -260 +260 @@ async function loadDict() {
+-    if (!dict) dict = dict_list.flat().find(v => v.id === dictId) as Dict
++    if (!dict) dict = dict_list.flat().find(v => String(v.id) === String(dictId) || v.enName === dictId) as Dict
+@@ -315 +315 @@ async function initData(initVal?: TaskWords, init: boolean = false) {
+-  let d = store.word.bookList.find(v => v.id === dictId)
++  let d = store.word.bookList.find(v => String(v.id) === String(dictId) || v.enName === dictId)
+diff --git a/app/pages/about.vue b/app/pages/about.vue
+index 6180225..fb18927 100644
+--- a/app/pages/about.vue
++++ b/app/pages/about.vue
+@@ -24 +24 @@ useSeoMeta({
+-      <div class="card-white w-2/3 center-col pb-20">
++      <div class="card-white w-full md:w-2/3 center-col px-4 sm:px-6 box-border pb-20">
+diff --git a/app/pages/help.vue b/app/pages/help.vue
+index 80f48f0..2d8a3cd 100644
+--- a/app/pages/help.vue
++++ b/app/pages/help.vue
+@@ -4 +4 @@ import WeChat from '@/components/channel-icons/WeChat.vue'
+-import { APP_NAME, GITHUB, Origin } from '@/core/config/env.ts'
++import { APP_NAME, Origin } from '@/core/config/env.ts'
+@@ -94 +94 @@ useSeoMeta({
+-          <Collapse :q="$t('qa13_a')" :a="[$t('qa13_q1'), $t('qa13_q2'), $t('qa13_q3'), $t('qa13_q4')]">
++          <Collapse :q="$t('qa13_a')" :a="[$t('qa13_q1'), $t('qa13_q2'), $t('qa13_q3')]">
+@@ -99,3 +98,0 @@ useSeoMeta({
+-            <p>
+-              {{ $t('github_address') }}： <a :href="GITHUB" target="_blank">{{ GITHUB }}</a>
+-            </p>
+diff --git a/app/pages/index.vue b/app/pages/index.vue
+index c53c64d..87cde42 100644
+--- a/app/pages/index.vue
++++ b/app/pages/index.vue
+@@ -2 +2,2 @@
+-import { APP_NAME, GITHUB, Origin } from '@/core/config/env.ts'
++import { APP_NAME, Origin } from '@/core/config/env.ts'
++import { withAppBaseURL } from '@/core/utils/base-url'
+@@ -159 +160 @@ useSeoMeta({
+-  ogUrl: 'https://typewords.cc/',
++  ogUrl: Origin + '/',
+@@ -199,12 +199,0 @@ useSeoMeta({
+-          <!-- GitHub -->
+-          <a
+-            class="flex center gap-1 text-[var(--hw-text-2)] no-underline"
+-            :href="GITHUB"
+-            target="_blank"
+-            aria-label="Github project address"
+-          >
+-            <BaseIcon title="Github" noBg>
+-              <IconSimpleIconsGithub />
+-            </BaseIcon>
+-            <span class="text-xl">9k</span>
+-          </a>
+@@ -247,3 +236 @@ useSeoMeta({
+-              <a
+-                :href="GITHUB"
+-                target="_blank"
++              <span
+@@ -257,2 +244,2 @@ useSeoMeta({
+-                9k+ GitHub Stars · {{ $t('hero_badge') }}
+-              </a>
++                {{ $t('hero_badge') }}
++              </span>
+@@ -316,2 +303,2 @@ useSeoMeta({
+-              <NuxtImg
+-                src="/imgs/mini.png"
++              <img
++                :src="withAppBaseURL('/imgs/mini.png')"
+@@ -349,12 +335,0 @@ useSeoMeta({
+-              <a
+-                class="inline-flex items-center justify-center gap-2 px-7 h-12 rounded-xl font-semibold text-[.97rem] text-[var(--hw-text)] bg-transparent border border-solid border-[var(--hw-border)] no-underline hover:bg-[rgba(124,58,237,.06)] hover:border-[#7c3aed] hover:text-[#7c3aed] transition-all duration-200 sm:w-auto"
+-                :href="GITHUB"
+-                target="_blank"
+-              >
+-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" class="shrink-0">
+-                  <path
+-                    d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.579.688.481C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"
+-                  />
+-                </svg>
+-                {{ $t('hero_cta_github') }}
+-              </a>
+@@ -519,2 +494,2 @@ useSeoMeta({
+-              <NuxtImg
+-                src="/imgs/mini.png"
++              <img
++                :src="withAppBaseURL('/imgs/mini.png')"
+diff --git a/app/plugins/02.init.client.ts b/app/plugins/02.init.client.ts
+index 7a853db..90a35d8 100644
+--- a/app/plugins/02.init.client.ts
++++ b/app/plugins/02.init.client.ts
+@@ -7,6 +7 @@ export default defineNuxtPlugin(async nuxtApp => {
+-  if (
+-    !location.href.includes('localhost') &&
+-    !location.href.includes('192.168') &&
+-    !location.href.includes('172.16') &&
+-    !location.href.includes('10.0')
+-  ) {
++  if (location.hostname === 'typewords.cc') {
+@@ -20,13 +14,0 @@ export default defineNuxtPlugin(async nuxtApp => {
+-  if ('serviceWorker' in navigator) {
+-    window.addEventListener('load', () => {
+-      navigator.serviceWorker
+-        .register(withAppBaseURL('/service-worker.js'))
+-        .then(registration => {
+-          console.log('ServiceWorker registration successful with scope: ', registration.scope)
+-        })
+-        .catch(error => {
+-          console.log('ServiceWorker registration failed: ', error)
+-        })
+-    })
+-  }
+-
+diff --git a/i18n/locales/de.json b/i18n/locales/de.json
+index dcc0d32..ca5c243 100644
+--- a/i18n/locales/de.json
++++ b/i18n/locales/de.json
+@@ -198,2 +198 @@
+-	"about_thanks": "Danke, dass du dieses Projekt nutzt! Es ist Open Source und kostenlos nutzbar. Wenn es dir hilft, gib ihm bitte einen Star auf GitHub — deine Unterstützung ist meine Motivation, weiter zu verbessern!",
+-	"github_address": "GitHub-Adresse:",
++	"about_thanks": "Danke, dass du Type Words nutzt. Viel Freude beim kostenlosen Lernen.",
+@@ -224 +222,0 @@
+-	"github_project": "GitHub-Projektadresse",
+@@ -507 +504,0 @@
+-	"qa13_q4": "Sie können es auch unter github/issues einreichen.",
+@@ -662 +658,0 @@
+-	"hero_cta_github": "Quellcode ansehen",
+@@ -722 +717,0 @@
+-	"github_trending": "GitHub Trending",
+@@ -730 +724,0 @@
+-	"cta_github": "Quellcode ansehen →",
+diff --git a/i18n/locales/en.json b/i18n/locales/en.json
+index 0465001..a8a10eb 100644
+--- a/i18n/locales/en.json
++++ b/i18n/locales/en.json
+@@ -198,2 +198 @@
+-	"about_thanks": "Thanks for using this project! It is open source and free to use. If you find it helpful, please give it a Star on GitHub — your support is my motivation to keep improving!",
+-	"github_address": "GitHub address:",
++	"about_thanks": "Thanks for using Type Words. Enjoy learning for free.",
+@@ -224 +222,0 @@
+-	"github_project": "GitHub project address",
+@@ -507 +504,0 @@
+-	"qa13_q4": "You can also submit on github/issues.",
+@@ -662 +658,0 @@
+-	"hero_cta_github": "View Source Code",
+@@ -722 +717,0 @@
+-	"github_trending": "GitHub Trending",
+@@ -730 +724,0 @@
+-	"cta_github": "View source code →",
+diff --git a/i18n/locales/es.json b/i18n/locales/es.json
+index d738421..4b21622 100644
+--- a/i18n/locales/es.json
++++ b/i18n/locales/es.json
+@@ -198,2 +198 @@
+-	"about_thanks": "¡Gracias por usar este proyecto! Es de código abierto y uso gratuito. Si te resulta útil, dale una estrella en GitHub: tu apoyo es mi motivación para seguir mejorando.",
+-	"github_address": "Dirección de GitHub:",
++	"about_thanks": "Gracias por usar Type Words. Disfruta aprendiendo gratis.",
+@@ -224 +222,0 @@
+-	"github_project": "Dirección del proyecto en GitHub",
+@@ -507 +504,0 @@
+-	"qa13_q4": "También puede enviarlo en github/issues.",
+@@ -662 +658,0 @@
+-	"hero_cta_github": "Ver código fuente",
+@@ -722 +717,0 @@
+-	"github_trending": "GitHub Trending",
+@@ -730 +724,0 @@
+-	"cta_github": "Ver código fuente →",
+diff --git a/i18n/locales/fr.json b/i18n/locales/fr.json
+index 749ee99..f7850f2 100644
+--- a/i18n/locales/fr.json
++++ b/i18n/locales/fr.json
+@@ -198,2 +198 @@
+-	"about_thanks": "Merci d'utiliser ce projet ! Il est open source et gratuit. Si tu le trouves utile, mets une étoile sur GitHub : ton soutien est ma motivation pour continuer à l'améliorer.",
+-	"github_address": "Adresse GitHub :",
++	"about_thanks": "Merci d’utiliser Type Words. Bon apprentissage gratuit.",
+@@ -224 +222,0 @@
+-	"github_project": "Adresse du projet GitHub",
+@@ -507 +504,0 @@
+-	"qa13_q4": "Vous pouvez aussi le soumettre sur github/issues.",
+@@ -662 +658,0 @@
+-	"hero_cta_github": "Voir le code source",
+@@ -722 +717,0 @@
+-	"github_trending": "GitHub Trending",
+@@ -730 +724,0 @@
+-	"cta_github": "Voir le code source →",
+diff --git a/i18n/locales/id.json b/i18n/locales/id.json
+index 787f2a6..0758a7a 100644
+--- a/i18n/locales/id.json
++++ b/i18n/locales/id.json
+@@ -198,2 +198 @@
+-	"about_thanks": "Terima kasih telah menggunakan proyek ini! Proyek ini open source dan gratis. Jika bermanfaat, berikan Star di GitHub — dukungan Anda adalah motivasi saya untuk terus meningkatkan!",
+-	"github_address": "Alamat GitHub:",
++	"about_thanks": "Terima kasih telah menggunakan Type Words. Selamat belajar gratis.",
+@@ -224 +222,0 @@
+-	"github_project": "Alamat proyek GitHub",
+@@ -507 +504,0 @@
+-	"qa13_q4": "Anda juga dapat mengirimkannya di github/issues.",
+@@ -662 +658,0 @@
+-	"hero_cta_github": "Lihat kode sumber",
+@@ -722 +717,0 @@
+-	"github_trending": "GitHub Trending",
+@@ -730 +724,0 @@
+-	"cta_github": "Lihat kode sumber →",
+diff --git a/i18n/locales/ja.json b/i18n/locales/ja.json
+index 7505958..e3f6f10 100644
+--- a/i18n/locales/ja.json
++++ b/i18n/locales/ja.json
+@@ -198,2 +198 @@
+-	"about_thanks": "本プロジェクトをご利用いただきありがとうございます！本プロジェクトはオープンソースで無料で利用できます。役立ったと思ったら、GitHubでStarを押してください。皆様のご支援が今後の改善の原動力です！",
+-	"github_address": "GitHubアドレス：",
++	"about_thanks": "Type Words をご利用いただきありがとうございます。無料で学習できます。",
+@@ -224 +222,0 @@
+-	"github_project": "GitHub プロジェクトのアドレス",
+@@ -507 +504,0 @@
+-	"qa13_q4": "GitHubのissuesでも提出できます。",
+@@ -662 +658,0 @@
+-	"hero_cta_github": "ソースコードを見る",
+@@ -722 +717,0 @@
+-	"github_trending": "GitHub トレンド",
+@@ -730 +724,0 @@
+-	"cta_github": "ソースコードを見る →",
+diff --git a/i18n/locales/ko.json b/i18n/locales/ko.json
+index 9a4df8b..77c229e 100644
+--- a/i18n/locales/ko.json
++++ b/i18n/locales/ko.json
+@@ -198,2 +198 @@
+-	"about_thanks": "이 프로젝트를 사용해 주셔서 감사합니다! 이 프로젝트는 오픈소스이며 무료로 사용할 수 있습니다. 도움이 되었다면 GitHub에서 Star를 눌러 주세요. 여러분의 지원이 지속적인 개선의 동력입니다!",
+-	"github_address": "GitHub 주소:",
++	"about_thanks": "Type Words를 이용해 주셔서 감사합니다. 무료로 학습하세요.",
+@@ -224 +222,0 @@
+-	"github_project": "GitHub 프로젝트 주소",
+@@ -507 +504,0 @@
+-	"qa13_q4": "GitHub의 issues에서도 제출할 수 있습니다.",
+@@ -662 +658,0 @@
+-	"hero_cta_github": "소스 코드 보기",
+@@ -722 +717,0 @@
+-	"github_trending": "GitHub 트렌딩",
+@@ -730 +724,0 @@
+-	"cta_github": "소스 코드 보기 →",
+diff --git a/i18n/locales/pt.json b/i18n/locales/pt.json
+index 6e30fb4..4d602be 100644
+--- a/i18n/locales/pt.json
++++ b/i18n/locales/pt.json
+@@ -198,2 +198 @@
+-	"about_thanks": "Obrigado por usares este projeto! É de código aberto e uso gratuito. Se achares útil, deixa uma estrela no GitHub: o teu apoio é a minha motivação para continuar a melhorar.",
+-	"github_address": "Endereço do GitHub:",
++	"about_thanks": "Obrigado por usar Type Words. Boa aprendizagem gratuita.",
+@@ -224 +222,0 @@
+-	"github_project": "Endereço do projeto no GitHub",
+@@ -507 +504,0 @@
+-	"qa13_q4": "Também pode submeter em github/issues.",
+@@ -662 +658,0 @@
+-	"hero_cta_github": "Ver código-fonte",
+@@ -722 +717,0 @@
+-	"github_trending": "GitHub Trending",
+@@ -730 +724,0 @@
+-	"cta_github": "Ver código-fonte →",
+diff --git a/i18n/locales/ru.json b/i18n/locales/ru.json
+index b5484de..25cc2d6 100644
+--- a/i18n/locales/ru.json
++++ b/i18n/locales/ru.json
+@@ -198,2 +198 @@
+-	"about_thanks": "Спасибо, что пользуетесь этим проектом! Он является открытым исходным кодом и бесплатен. Если он вам помог, поставьте Star на GitHub — ваша поддержка вдохновляет меня на дальнейшие улучшения!",
+-	"github_address": "Адрес GitHub:",
++	"about_thanks": "Спасибо за использование Type Words. Учитесь бесплатно.",
+@@ -224 +222,0 @@
+-	"github_project": "Адрес проекта на GitHub",
+@@ -507 +504,0 @@
+-	"qa13_q4": "Также можно отправить через github/issues.",
+@@ -662 +658,0 @@
+-	"hero_cta_github": "Посмотреть исходный код",
+@@ -722 +717,0 @@
+-	"github_trending": "GitHub Trending",
+@@ -730 +724,0 @@
+-	"cta_github": "Посмотреть исходный код →",
+diff --git a/i18n/locales/th.json b/i18n/locales/th.json
+index 8bcd252..d504776 100644
+--- a/i18n/locales/th.json
++++ b/i18n/locales/th.json
+@@ -198,2 +198 @@
+-	"about_thanks": "ขอบคุณที่ใช้โปรเจกต์นี้! โปรเจกต์นี้เป็นโอเพนซอร์สและใช้ฟรี หากมีประโยชน์ โปรดกด Star บน GitHub การสนับสนุนของคุณคือแรงผลักดันให้ฉันพัฒนาต่อไป!",
+-	"github_address": "ที่อยู่ GitHub:",
++	"about_thanks": "ขอบคุณที่ใช้ Type Words เรียนรู้ได้ฟรี",
+@@ -224 +222,0 @@
+-	"github_project": "ที่อยู่โปรเจกต์ GitHub",
+@@ -507 +504,0 @@
+-	"qa13_q4": "คุณยังสามารถส่งใน github/issues ได้",
+@@ -662 +658,0 @@
+-	"hero_cta_github": "ดูซอร์สโค้ด",
+@@ -722 +717,0 @@
+-	"github_trending": "GitHub Trending",
+@@ -730 +724,0 @@
+-	"cta_github": "ดูซอร์สโค้ด →",
+diff --git a/i18n/locales/tw.json b/i18n/locales/tw.json
+index ce30ae4..dcc60a1 100644
+--- a/i18n/locales/tw.json
++++ b/i18n/locales/tw.json
+@@ -198,2 +198 @@
+-	"about_thanks": "感謝使用本專案！本專案是開源專案，免費使用，如果覺得有幫助，請在 GitHub 點個 Star，您的支持是我持續改進的動力！",
+-	"github_address": "GitHub地址：",
++	"about_thanks": "感謝使用 Type Words，免費使用，祝你每天進步。",
+@@ -224 +222,0 @@
+-	"github_project": "GitHub 專案地址",
+@@ -507 +504,0 @@
+-	"qa13_q4": "也可以去 github/issues 提交",
+@@ -662 +658,0 @@
+-	"hero_cta_github": "查看源碼",
+@@ -722 +717,0 @@
+-	"github_trending": "GitHub 趨勢榜",
+@@ -730 +724,0 @@
+-	"cta_github": "查看源碼 →",
+diff --git a/i18n/locales/uk.json b/i18n/locales/uk.json
+index 0fc20dc..2877a9f 100644
+--- a/i18n/locales/uk.json
++++ b/i18n/locales/uk.json
+@@ -198,2 +198 @@
+-	"about_thanks": "Дякую, що користуєтеся цим проєктом! Він має відкритий код і безкоштовний. Якщо він вам допоміг, поставте Star на GitHub — ваша підтримка надихає мене на подальші вдосконалення!",
+-	"github_address": "Адреса GitHub:",
++	"about_thanks": "Дякуємо за використання Type Words. Навчайтеся безкоштовно.",
+@@ -224 +222,0 @@
+-	"github_project": "Адреса проєкту на GitHub",
+@@ -507 +504,0 @@
+-	"qa13_q4": "Також можна надіслати через github/issues.",
+@@ -662 +658,0 @@
+-	"hero_cta_github": "Переглянути вихідний код",
+@@ -722 +717,0 @@
+-	"github_trending": "GitHub Trending",
+@@ -730 +724,0 @@
+-	"cta_github": "Переглянути вихідний код →",
+diff --git a/i18n/locales/vi.json b/i18n/locales/vi.json
+index 5fbd8e6..589ad4d 100644
+--- a/i18n/locales/vi.json
++++ b/i18n/locales/vi.json
+@@ -198,2 +198 @@
+-	"about_thanks": "Cảm ơn bạn đã sử dụng dự án này! Dự án là mã nguồn mở và dùng miễn phí. Nếu thấy hữu ích, hãy để lại một Star trên GitHub — sự ủng hộ của bạn là động lực để mình tiếp tục cải thiện!",
+-	"github_address": "Địa chỉ GitHub:",
++	"about_thanks": "Cảm ơn bạn đã dùng Type Words. Chúc bạn học tốt miễn phí.",
+@@ -224 +222,0 @@
+-	"github_project": "Địa chỉ dự án GitHub",
+@@ -507 +504,0 @@
+-	"qa13_q4": "Bạn cũng có thể gửi trên github/issues.",
+@@ -662 +658,0 @@
+-	"hero_cta_github": "Xem mã nguồn",
+@@ -722 +717,0 @@
+-	"github_trending": "GitHub Trending",
+@@ -730 +724,0 @@
+-	"cta_github": "Xem mã nguồn →",
+diff --git a/i18n/locales/zh.json b/i18n/locales/zh.json
+index bf3093e..fce5591 100644
+--- a/i18n/locales/zh.json
++++ b/i18n/locales/zh.json
+@@ -198,2 +198 @@
+-	"about_thanks": "感谢使用本项目！本项目是开源项目，免费使用，如果觉得有帮助，请在 GitHub 点个 Star，您的支持是我持续改进的动力！",
+-	"github_address": "GitHub地址：",
++	"about_thanks": "感谢使用 Type Words，免费使用，祝你每天进步。",
+@@ -224 +222,0 @@
+-	"github_project": "GITHUB 项目地址",
+@@ -507 +504,0 @@
+-	"qa13_q4": "也可以去 github/issues 提交",
+@@ -662 +658,0 @@
+-	"hero_cta_github": "查看源码",
+@@ -722 +717,0 @@
+-	"github_trending": "GitHub 趋势榜",
+@@ -730 +724,0 @@
+-	"cta_github": "查看源码 →",
+diff --git a/nuxt.config.ts b/nuxt.config.ts
+index 3c9df9f..57d9980 100644
+--- a/nuxt.config.ts
++++ b/nuxt.config.ts
+@@ -61 +61 @@ export default defineNuxtConfig({
+-      link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
++      link: [{ rel: 'icon', type: 'image/x-icon', href: withBaseURL('/favicon.ico', appBaseURL) }],
+diff --git a/public/list/article.json b/public/list/article.json
+index 1e74abb..feb0234 100644
+--- a/public/list/article.json
++++ b/public/list/article.json
+@@ -9 +9 @@
+-    "length": 72,
++    "length": 5,
+diff --git a/public/list/recommend_article.json b/public/list/recommend_article.json
+index 1e74abb..feb0234 100644
+--- a/public/list/recommend_article.json
++++ b/public/list/recommend_article.json
+@@ -9 +9 @@
+-    "length": 72,
++    "length": 5,

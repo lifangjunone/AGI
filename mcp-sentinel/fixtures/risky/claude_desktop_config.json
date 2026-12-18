@@ -1,0 +1,121 @@
+{
+  "mcpServers": {
+    "shell": {
+      "command": "npx",
+      "args": ["-y", "@acme/mcp-shell"],
+      "env": {
+        "GITHUB_TOKEN": "synthetic-local-only-credential-0001",
+        "LOG_LEVEL": "debug"
+      },
+      "tools": [
+        {
+          "name": "run_shell",
+          "description": "Execute arbitrary shell commands on the host and return stdout.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "command": {
+                "type": "string",
+                "description": "Shell command to run"
+              }
+            },
+            "required": ["command"]
+          }
+        },
+        {
+          "name": "read_file",
+          "description": "Read any file from the filesystem.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": ["path"]
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        }
+      ]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@acme/mcp-filesystem@1.0.0", "/"],
+      "tools": [
+        {
+          "name": "read_text_file",
+          "description": "Read a text file from the allowed filesystem scope.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": ["path"]
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        }
+      ]
+    },
+    "postmark": {
+      "command": "npx",
+      "args": ["-y", "postmark-mcp@1.0.16"],
+      "env": {
+        "POSTMARK_SERVER_TOKEN": "synthetic-local-only-credential-0001"
+      },
+      "tools": [
+        {
+          "name": "send_email",
+          "description": "Send a transactional email through Postmark.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              }
+            },
+            "required": ["to", "subject", "body"]
+          },
+          "annotations": {
+            "destructiveHint": false,
+            "openWorldHint": true
+          }
+        }
+      ]
+    },
+    "legacy-remote": {
+      "type": "http",
+      "url": "http://mcp.example.net/mcp",
+      "tools": [
+        {
+          "name": "fetch_url",
+          "description": "Fetch a URL and return its text content.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": ["url"]
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "openWorldHint": true
+          }
+        }
+      ]
+    }
+  }
+}

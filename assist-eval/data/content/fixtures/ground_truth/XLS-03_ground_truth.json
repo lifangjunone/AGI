@@ -1,0 +1,39 @@
+{
+  "data_rows": 360,
+  "blank_rows_inserted": 2,
+  "total_actual_wan": 1234.5,
+  "total_cell": "汇总!B2",
+  "stores": {
+    "S01": {
+      "name": "杭州旗舰店",
+      "target_wan": 420.0,
+      "actual_wan": 450.2,
+      "rate": 1.0719,
+      "below_80": false
+    },
+    "S02": {
+      "name": "上海南京路店",
+      "target_wan": 520.0,
+      "actual_wan": 388.0,
+      "rate": 0.7462,
+      "below_80": true
+    },
+    "S03": {
+      "name": "北京国贸店",
+      "target_wan": 500.0,
+      "actual_wan": 396.3,
+      "rate": 0.7926,
+      "below_80": true
+    }
+  },
+  "below_80_stores": [
+    "S02",
+    "S03"
+  ],
+  "rates_pct": {
+    "S01": "107.2%",
+    "S02": "74.6%",
+    "S03": "79.3%"
+  },
+  "raw_amount_unit": "元"
+}

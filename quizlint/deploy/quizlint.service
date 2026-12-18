@@ -1,0 +1,16 @@
+[Unit]
+Description=QuizLint sample quiz reports
+After=network.target
+[Service]
+DynamicUser=yes
+WorkingDirectory=/data/app/quizlint
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -m http.server 45712 --bind 127.0.0.1 --directory /data/app/quizlint/site
+Restart=on-failure
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+MemoryMax=160M
+[Install]
+WantedBy=multi-user.target

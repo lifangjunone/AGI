@@ -1,0 +1,32 @@
+# Standalone compose file, does not recreate the existing MaaS/Chinese containers.
+services:
+  tts-english:
+    image: lifeyoume-maas-tts-runtime
+    container_name: lifeyoume-maas-tts-english
+    restart: unless-stopped
+    env_file:
+      - /etc/lifeyoume-maas/maas.env
+    environment:
+      TTS_MODEL_DIR: /models
+    command: ["python", "/app/english-server.py"]
+    networks:
+      maas:
+        aliases: [tts-english]
+    volumes:
+      - /data/app/lifeyoume-tts/models/vits-ljs:/models:ro
+      - /data/app/lifeyoume-tts/english-server.py:/app/english-server.py:ro
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 64
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:size=16m"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:43282/health/ready',timeout=2)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+networks:
+  maas:
+    external: true
+    name: lifeyoume-maas_default

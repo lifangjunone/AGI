@@ -1,0 +1,390 @@
+{
+  "release": "20261217T150455Z-2365041420a5",
+  "files": [
+    {
+      "path": "200.html",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "LICENSE",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "SOURCE.txt",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/BgZJ8mc92.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/C94eTkq8.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/CElUlsCf.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/CWugN8lr.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/C_InTj8j.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/Ccb-RYei.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/CflTRT8Y.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/Ckg5g3BM.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/CsuB8_-h.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/D4tO6Cku.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/DIzKa0uT.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/DKj7obxE.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/DU0JhUmP.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/Dialog.B8yz8I8v.css",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/DiqAdyyg.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/DudatTXJ.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/DxAos3i1.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/HbrQjiXk.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/PYnEuoR9.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/base.DEMTkenS.css",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/default.BJwfYMqu.css",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/entry.Do_-ulOV.css",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/pages.QJaefn6O.css",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/q2uYyv_p2.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "_nuxt/z6w6-tah.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "dicts/en/article/NCE_1.json",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "dicts/en/word/CET4_T.json",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "favicon.ico",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "imgs/mini.png",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "libs/51.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "libs/Shepherd.14.5.1.mjs",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "libs/Shepherd.14.5.1.mjs.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "libs/axios.min.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "libs/idb-keyval.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "libs/jszip.min.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "libs/lafiveone.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "libs/s.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "libs/snapdom.min.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "libs/t.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "libs/vue-router.global.prod.min.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "libs/vue.global.prod.min.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "libs/xlsx.full.min.js",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "list/article.json",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "list/recommend_article.json",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "list/recommend_word.json",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "list/word.json",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "sound/article/nce1/001&002－Excuse_Me.mp3",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "sound/article/nce1/003&004-Sorry,Sir.mp3",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "sound/article/nce1/005&006-Nice-to-Meet-You.mp3",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "sound/article/nce1/007-008-Are You a Teacher.mp3",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "sound/article/nce1/009&010－How Are You Today.mp3",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "sound/beep.wav",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "sound/correct.wav",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "sound/key-sounds/jixie/机械0.mp3",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "sound/key-sounds/jixie/机械1.mp3",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "sound/key-sounds/jixie/机械2.mp3",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "sound/key-sounds/jixie/机械3.mp3",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "sound/key-sounds/机械键盘1.mp3",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "sound/key-sounds/机械键盘2.mp3",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "sound/key-sounds/笔记本键盘.mp3",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "sound/key-sounds/老式机械键盘.mp3",
+      "status": 200,
+      "sha256_match": true
+    },
+    {
+      "path": "typewords-source.tar.gz",
+      "status": 200,
+      "sha256_match": true
+    }
+  ],
+  "existing_urls": [
+    {
+      "url": "https://lifeyoume.icu/ai-team/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/flowframe/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/image/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/resume/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/vault/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/trends/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/assist-eval/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/play-learn/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/word-atlas/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/english/",
+      "status": 200
+    },
+    {
+      "url": "https://meyou.lifeyoume.icu/",
+      "status": 200
+    },
+    {
+      "url": "https://audit.lifeyoume.icu/",
+      "status": 200
+    }
+  ],
+  "audio_range": 206,
+  "missing_asset": 404,
+  "unrelated_config_unchanged": true,
+  "container_unchanged": true,
+  "inode": 1358688
+}

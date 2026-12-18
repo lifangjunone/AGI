@@ -1,5 +1,101 @@
 # 生产服务部署清单
 
+三个英语产品已清理页面 GitHub 图标、按钮、Stars、页脚、关于/帮助及多语言引导；
+TypeWords 原站地址和分享二维码改为本站，手机关于页排版修正。
+作者署名、许可证及必要来源记录保留。桌面/手机 27 个页面状态无仓库展示，
+搜索下载、学习与打字验证通过，13 个入口均 200；共享 Nginx 配置及容器不变。
+详见三个服务文档和 `records/repository-links/`。
+
+2026-12-17：英语词库上线 `/english/`，上游 `lilinji/English` 提交 `6996d60339f2`，19 分类、1,481 份可检索下载资料，全部 1,502 个原文件保留。阿里云共享 Nginx 静态卷，独立版本及原子软链；仅追加八条 location，134 条既有路由及无关字节保留，inode/共享容器不变。电脑/手机筛选分页与 XLSX/PDF 实际下载通过，11 个既有入口均 200。仅供个人非商业学习。见 [服务记录](services/english-vault.md)。
+
+2026-12-17：词光 Word Atlas 上线 `/word-atlas/`，上游提交 `a921543afba6`，完整 7,298 词、插画和英美音频；阿里云共享 Nginx 静态卷、独立版本与原子软链，进度仅在浏览器本地。共享配置仅追加本产品八条 location，126 条既有路由完整保留，配置 inode 与共享容器保持不变。公网电脑/手机六条核心流程及实际播放、收藏持久化、离线词卡通过，10 个既有产品入口均 200。见 [服务记录](services/word-atlas.md)。
+
+2026-12-17：AI 调度员上线 `/play-learn/`，沿用 AI English / AI 文采的阿里云静态版本目录与原子软链发布方式，5 个关卡。共享 Nginx 仅追加本产品两条 location，124 条既有路由及无关配置字节完整保留，10 个既有产品入口回归 200。见 [服务记录](services/ai-play-learn.md)。
+
+2026-12-17：Assist Eval新增WorkBuddy官方OAuth/任务/产物接入入口，保持管理员认证、45713端口及现有数据；仅本产品Nginx区块关闭OAuth访问日志，124项路由保留。本地及生产隔离测试97项通过，真实账户尚未配置授权、真实任务0次。见 [服务记录](services/assist-eval.md)。
+
+2026-12-17：Assist Eval新建项目弹窗排版修复已发布；桌面/手机/横屏四种视口浏览器验证通过，两个静态文件已核对线上摘要，服务/端口/数据库/共享Nginx不变。见 [服务记录](services/assist-eval.md)。
+
+2026-12-16：Assist Eval / EvalBench 1.0 上线 `/assist-eval/`，腾讯云 Python/FastAPI + SQLite，环回端口45713和专用反向隧道，已有平台管理员账号访问。独立主库与合成样例库持久化至 `/var/lib/assist-eval`。见 [服务记录](services/assist-eval.md)。
+
+2026-12-16：[QuizLint](services/quizlint.md) 1.0.0 已上线 `/quizlint/`。腾讯云运行 CLI 并提供只读示例报告；阿里云通过专用隧道代理 45712。
+
+2026-12-16 14:54：AI English新增「5 个元音的短音」，现55场景、174句英文；
+release `20261216T065439530-384715f8fcc5`，生成10份音频、复用330份，
+公网版本与新增场景核验通过；未修改共享Nginx或重启共享容器。
+
+2026-12-15：[MCP Sentinel](services/mcp-sentinel.md) 0.1.0 上线 `/mcp-sentinel/`，腾讯云 systemd + 45711 专用隧道。公开数据仅为合成样例。
+
+2026-12-15 V2：`/cv-small-models/highlight-web/` 更新精细检测与位置/外观跟踪，
+增加丢失纠正继续、目标框回放和连续候选评分；只更新腾讯云静态文件，
+无Nginx/端口变更。模型仍为YOLO11n，真实比赛精度尚待授权视频验收。
+
+2026-12-15 20:34：AI English增量发布至54场景、169句英文，
+338个音频引用（330份去重文件）；阿里云SSH恢复，公网版本及索引核验通过。
+release `20261215T123443693-b76a927f91d7`；未修改共享Nginx或重启共享容器。
+
+2026-12-15：CV Small Model Radar 新增公网在线剪辑 Demo
+`/cv-small-models/highlight-web/`，首页自动剪辑栏目提供入口。
+模型及运行时由腾讯云静态服务提供，视频分析/候选生成/WebM导出运行在访问者浏览器，无视频上传接口。未变更共享Nginx或生产端口。
+
+2026-12-15 20:02：CV Small Model Radar 原域名 `/cv-small-models/` 已接通，
+腾讯云45710只读服务通过专用反向SSH隧道由阿里云代理。自动剪辑报告在线，
+共享Nginx仅更新本项目块，既有路由保持、nginx -t通过及代表性入口200。
+未改DNS/TLS；电脑本地模型Demo仍留本机，不上传比赛视频。
+
+2026-12-15：CV Small Model Radar 静态调研站已部署腾讯云，
+`cv-small-model-radar.service` / `127.0.0.1:45710`，
+目录 `/data/app/cv-small-model-radar/site/cv-small-models`。
+原域名 `https://lifeyoume.icu/cv-small-models/` 的阿里云入口不可达，尚未恢复；
+本机转发 `http://localhost:18771/cv-small-models/` 可查看。无云端视频上传或推理，
+未改 DNS/TLS/共享 Nginx。详见 services/cv-small-model-radar.md。
+
+2026-11-30 22:08：AI English增量发布至38场景、114句、228份正常/慢速音频；
+新增网上订酒店（住宿），公网版本及新场景索引核验通过，未修改共享Nginx。
+
+2026-11-26 22:20：AI English增量发布至37场景、111句、222份正常/慢速音频；
+新增天气和穿衣（游玩交流），公网版本及新场景索引核验通过，未修改共享Nginx。
+
+2026-11-26 18:20：AI English增量发布至36场景、108句、216份正常/慢速音频；
+新增购物进阶、早餐和外卖、入境进阶；公网版本及访问统计脚本核验通过，
+统计库quick_check=ok，未修改共享Nginx。
+
+2026-11-26 17:19：AI English增量发布至33场景、99句、198份正常/慢速音频；
+新增旅途结束告别，公网版本核验通过，未修改共享Nginx。
+
+2026-11-26 12:10：AI English增量发布至32场景、96句、192份正常/慢速音频；
+新增拍照和打卡，公网版本核验通过，未修改共享Nginx。
+
+2026-11-26 11:58：出口成章升级为“古人接话局”产品级 UI，首页改为
+真实情景先接一句、古人踢馆、反馈拆招与话术牌收集；6 位古人高手、
+27 张话术牌、11 道练习。桌面/手机核心流程和代表性既有入口回归通过，
+未修改共享 Nginx。见 services/ai-wencai.md。
+
+2026-11-26 11:08：AI English增量发布至31场景、93句、186份正常/慢速音频；
+新增突发小状况，公网版本核验通过，未修改共享Nginx。
+
+2026-11-25 21:54：AI English增量发布至30场景、90句、180份正常/慢速音频；
+新增看演出和球赛，公网版本核验通过，未修改共享Nginx。
+
+2026-11-25 20:38：出口成章 AI 文采静态学习站上线，入口
+`/ai-wencai/`，3 则古人趣事、16 句场景名句、6 道接话练习；
+共享 Nginx 仅追加 scoped location，目标页和代表性既有入口回归 200。
+见 services/ai-wencai.md。
+
+2026-11-25 17:50：AI English增量发布至29场景、87句、174份正常/慢速音频；
+新增逛市场和超市、退房和离开，公网版本核验通过，未修改共享Nginx。
+
+2026-11-25 16:52：AI English增量发布至27场景、81句、162份正常/慢速音频；
+新增礼貌用语、飞机上，公网版本核验通过，未修改共享Nginx。
+
+2026-11-25 15:49：AI English增量发布至25场景、75句、150份正常/慢速音频；
+新增跟团和一日游、小费和换钱、上网和手机卡、海滩和度假村，公网版本核验通过。
+
+2026-11-25 更新：AI English 当前21场景、63句、126份音频；新增底座
+`/admin/#heat` 匿名访客/访问/学习开始与完成统计，Portal/Ops已部署，
+独立统计库english-usage.db，未修改共享Nginx。见services/ai-english.md、
+services/lifeyoume-platform.md。
+
 最后核验：2026-11-16（Asia/Shanghai）
 
 状态说明：
@@ -18,6 +114,8 @@
 
 | 服务 | 公网地址 | 入口端口 | 腾讯云运行方式 | 权威数据 | 状态 |
 | --- | --- | ---: | --- | --- | --- |
+| CV Small Model Radar | `/cv-small-models/`、`/cv-small-models/highlight-web/` | 45710 | systemd只读静态服务 + 反向隧道 | 静态报告、浏览器ONNX模型 | 腾讯云；在线选人/候选剪辑Demo，不上传视频，90分钟真实比赛与手机性能未验收（2026-12-15） |
+| LifeYouMe English TTS | MaaS `/v1/audio/speech` model=`lym-tts-english` | 43282（仅 Docker 内网） | 独立 Docker | VITS LJSpeech ONNX / 受限应用 Key | 109MB 英语小模型，1 CPU、512MiB 上限；实测约213–326MiB；已为 AI English 生成正常/慢速60份WAV，不改原中文模型或共享Nginx（2026-11-24）；见 `services/maas.md` |
 | StaffDeck | `/ai-team/` | 45173 | systemd | SQLite | 腾讯云；0.6.1 外部任务恢复版、工作台、问答页、执行记录/代码高亮、广场卡片、引导/账号弹窗、管理资源、广场轻量会话运行时、英文词典按语言加载、完整英文体验、全局 CSS 清理、手机管理端响应式及可滚动 44px 触控侧栏、独立登录/注册页 44px 触控、字段级中英文校验与错误无障碍、身份服务连接失败自助重连、注册密码常驻提示与说明文字对比度修复、公共首页语义/键盘焦点/44px 开源链接及认证链路中英文切换、认证回调状态播报和失败恢复、登录/注册唯一主标题与动态浏览器标题、问答首轮断线草稿恢复、手机工作台真实折叠导航、320px 广场双行头部及全链路 44px 触控、账户菜单统一账号与安全入口已上线（2026-10-30） |
 | StaffDeck SSO | `/ai-team/auth/*` | 45174 | systemd | StaffDeck SQLite | 腾讯云 |
 | MeYou API | `meyou.lifeyoume.icu` | 43180 | Docker Compose | PostgreSQL、LifeYouMe MaaS | 腾讯云；已切 MaaS `lym-chat-quality`，独立 Key、浅色 Admin、真实 JSON/thinking 影子验证通过（2026-10-30） |
@@ -37,6 +135,12 @@
 
 | 服务 | 入口或路径 | 本地端口 | 运行方式 | 建议 |
 | --- | --- | ---: | --- | --- |
+| TypeWords 打字记单词 | `/typewords/` | 静态 | Nginx + 版本化静态文件 | 阿里云；CET-4 2,607 词、5 篇新概念文章及音频，推荐电脑；release `20261217T160459534172Z-links-clean`，页面仓库入口清理及手机关于页修正，刷新可能重开当前组；见 `services/typewords.md` |
+| 英语词库 English Vocabulary Vault | `/english/` | 静态 | Nginx + 版本化静态文件 | 阿里云；19 分类、1,481 份资料，原始文件搜索筛选与下载；release `20261217T155955188352Z-links-clean`，页面仓库入口清理，个人非商业学习；见 `services/english-vault.md` |
+| 词光 Word Atlas | `/word-atlas/` | 静态 | Nginx + 版本化静态文件 | 阿里云；7,298 词、完整插画与英美音频，学习进度仅在浏览器；release `20261217T160149833422Z-links-clean`，页面仓库入口清理，六条浏览器核心流程通过；见 `services/word-atlas.md` |
+| AI 调度员 · 玩中学 AI 和 agent | `/play-learn/` | 静态 | Nginx + 版本化静态文件 | 阿里云；5 个关卡，进度仅保存在浏览器 localStorage；release `20261217T070927949-656dda807082`，公网文件摘要与代表性既有入口回归通过（2026-12-17）；见 `services/ai-play-learn.md` |
+| 古人接话局 / 出口成章 | `/ai-wencai/` | 静态 | Nginx + 版本化静态文件 | 阿里云；真实情景先接一句、古人踢馆、反馈拆招与话术牌收集，6 位古人高手、27 张话术牌、11 道练习；学习进度仅保存在浏览器 localStorage；release `20261126T035817-df05e1db979d`，桌面/手机核心流程与代表性既有入口回归 200，未修改共享 Nginx（2026-11-26）；见 `services/ai-wencai.md` |
+| AI English | `/ai-english/` | 静态 | Nginx + 版本化静态文件 | 阿里云；分步学习，38场景、114句、228份MaaS音频；分类筛选/分组/全站搜索；底座 `/admin/#heat` 匿名访问和学习统计在线；release `20261130T140849206-a558948e0595` 公网核验通过；未改共享Nginx（2026-11-30）；见 `services/ai-english.md` |
 | LifeYouMe Portal | `/`、`/products`、`/products/<id>` | 8800 | systemd | 保留入口机；2026-11-10 已补齐缺失 showroom 模块与样式，目录及 23 个可访问详情页恢复 200；生产访问策略关闭的详情保持 404 |
 | LifeYouMe Ops | `/admin/`、`ops.*` | 8801 | systemd | 保留入口机；支持管理员登录后在 `/admin/#security` 自助改密，旧管理员会话随凭据版本更新而失效；底座后台已接入星命矩阵统计入口（2026-11-11） |
 | LifeYouMe Auth | `auth.*` | 8802 | systemd | 保留入口机；`/account` 支持普通用户验证当前密码后自助改密，成功后撤销全部 Web 会话、设备 Token 与待兑换设备码 |

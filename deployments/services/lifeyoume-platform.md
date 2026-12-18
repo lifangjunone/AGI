@@ -1,5 +1,26 @@
 # LifeYouMe 平台基座
 
+## 2026-11-25 AI English 使用统计
+
+- 底座 `/admin/#heat` 新增“英语学习 · 访问统计”，管理员登录后可查看。
+- 最近24小时、7天、累计：匿名独立访客、页面访问、学习访客、开始与完成次数；
+  累计场景明细按 scene ID 展示。浏览器标识不是跨设备真实人数。
+- Portal 新增 `POST /events/ai-english`，现有根路由直达 Portal，无 Nginx 改动。
+- 数据独立 SQLite：`/var/lib/lifeyoume-platform/english-usage.db`；
+  浏览器随机标识经 HMAC 后保存，不保存 IP、UA、录音、搜索词。
+- event ID 重试去重，每浏览器每日200事件上限；仅允许三类事件，
+  body 最大2KB，检查 Origin；公开埋点无法保证防伪和绝对真实人数。
+- JS尊重 Do Not Track，无存储时不上报；失败不影响学习。
+- 更新 app.py、english_stats.py，仅重启 Portal/Ops；Auth/Billing及共享代理不动。
+- 备份 `/data/app/backups/english-stats-20261125/app.py`、SQLite在线备份auth.db，
+  integrity_check=ok；未替换原 auth_store.py。
+- 验证真实网页 page/start/complete 请求和存储、匿名后台保护、
+  后台统计HTML渲染；仅删除明确标识的本次QA记录，未删除真实访客记录。
+- 测试：新增统计用例通过；平台36项中35项通过，原产品数量断言
+  25 vs 实际36失败，与本次功能无关，未改无关断言。
+- 共享Nginx hash保持
+  `36f8b2aeae9e0f75cb95c006ca87d7ac92a12c5db9fa53e90042475049f0b811`。
+
 最后核验：2026-11-11（Asia/Shanghai）
 
 ## 入口与运行位置

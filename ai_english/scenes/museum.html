@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+category: explore
+palette: #FFF4E6 ground · #0F766E accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句话就能逛展、租讲解器、买纪念品，"Where is the ___?" 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: museum-exhibition.png — museum gallery with audio guide and gift shop, no people, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(15,118,110,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#0a3d38;margin:0 0 4px;}
+.ipa{font-size:15px;color:#3a8a82;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 42 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#0F766E;font-weight:900;">🖼️ 博物馆和展览</h1>
+  </div>
+  <img data-element-id="scene" data-caption="博物馆和展览场景" src="museum-exhibition.png" alt="博物馆展厅里的画作、恐龙骨架、讲解器和纪念品店" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#CCFBF1;">🙋</div><div>
+      <p class="en">Can I rent an audio guide? 🎧</p><p class="ipa">audio guide 语音讲解器 · 有中文吗：Is it available in Chinese?</p><p class="zh">我能租一个语音讲解器吗？</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#F0FDFA;"><div class="who" style="background:#CCFBF1;">🙋</div><div>
+      <p class="en">Where is the special exhibition? 🦕</p><p class="ipa">exhibition /ˌeksɪˈbɪʃn/ 展览 · 特展常需另买票</p><p class="zh">特展在哪里？</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#CCFBF1;">🙋</div><div>
+      <p class="en">Is there a gift shop here? 🛍️</p><p class="ipa">gift shop 纪念品店 · 纪念品：souvenir /ˌsuːvəˈnɪə/</p><p class="zh">这里有纪念品店吗？</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#0F766E;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 万能句型：Where is the ___?</div>
+    <div style="font-size:18px;line-height:1.6;">在馆里找地方：<br>Where is the <b>entrance</b>? · Where is the <b>cloakroom</b>?（寄存处）· Where is the <b>exit</b>?<br><span style="color:#99F6E4;">看到 No flash / Do not touch：别用闪光灯、别触摸展品</span></div>
+  </div>
+</div>
+</body></html>

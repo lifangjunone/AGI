@@ -5,6 +5,20 @@
 ### feat
 
 - Added CV Small Model Radar research, camera tracking, browser-local highlight candidates and the associated deployment assets; model weights and oversized WASM remain external with recorded checksums.
+- Added scenario English with dual-speed audio, poetry conversation practice and the five-level AI dispatcher learning game.
+- Added Assist Eval with WorkBuddy OAuth/task/artifact integration, MCP Sentinel configuration auditing, and QuizLint quiz-bank checks and reports.
+- Connected anonymous English usage statistics to the platform and added an isolated English CPU TTS runtime to MaaS.
+- Recorded Word Atlas, TypeWords and English resource vault deployments, preserving upstream revisions and local source adaptations as reproducible patches.
+
+### docs
+
+- Updated root and product navigation, service inventory and deployment records; retained social promotion deliverables and source-package verification metadata.
+
+### test
+
+- Passed 109 MCP Sentinel, 188 QuizLint, 97 Assist Eval, 57 MaaS and 3 CV tracking tests, plus browser tracking checks and three learning catalog builds.
+- Platform tests passed 36 of 37: the remaining test assumes 25 registered products, while the previous commit already contained 36 and this snapshot contains 37. Full-suite success is not claimed.
+- Checked syntax of 115 Python and 36 JavaScript files and confirmed 13 public entry points returned HTTP 200. Detailed scope and exclusions are in `deployments/records/commit-2026-12-18.md`.
 
 ### chore
 

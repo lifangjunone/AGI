@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "live-demo": {
+      "command": "python3",
+      "args": ["-u", "fixtures/live/stdio_server.py"],
+      "tools": []
+    }
+  }
+}

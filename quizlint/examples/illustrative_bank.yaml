@@ -1,0 +1,58 @@
+# QuizLint illustrative YAML bank
+# Demonstrates the built-in YAML subset: nested mappings, block sequences,
+# folded/literal scalars, flow sequences, quoted strings and implicit typing.
+title: "YAML demo bank — science"
+language: en
+grade: 7
+metadata:
+  author: QuizLint fixture team
+  notes: |
+    This file is parsed without PyYAML.
+    It is used by tests and by the CLI demo.
+questions:
+  - id: YML-001
+    type: single_choice
+    stem: >-
+      Which gas do plants absorb from the atmosphere
+      during photosynthesis?
+    options:
+      - Carbon dioxide
+      - Oxygen
+      - Nitrogen
+      - Hydrogen
+    answer: A
+    explanation: >-
+      A is correct because plants take in carbon dioxide
+      and release oxygen during photosynthesis.
+    bloom: remember
+    grade: 6
+    image:
+      src: assets/leaf-cross-section.png
+      alt: "Leaf cross-section showing stomata and chloroplasts"
+  - id: YML-002
+    type: true_false
+    stem: "Water boils at 100 degrees Celsius at sea level."
+    answer: true
+    explanation: "True is correct at standard atmospheric pressure at sea level."
+    bloom: remember
+    grade: 6
+  - id: YML-003
+    type: single_choice
+    stem: "Which of the following is not a noble gas?"
+    options: [Helium, Neon, Oxygen, Argon]
+    answer: C
+    explanation: "C is correct because oxygen is not a noble gas."
+    bloom: understand
+    grade: 7
+  - id: YML-004
+    type: single_choice
+    stem: "Choose the unit used to measure electric current."
+    options:
+      - Ampere
+      - Volt
+      - Watt
+      - Ohm
+    answer: A
+    explanation: "A is correct because current is measured in amperes."
+    bloom: apply
+    grade: 8

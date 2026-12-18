@@ -1,5 +1,31 @@
 # LifeYouMe MaaS 部署
 
+## 2026-11-24 英文 CPU TTS 新增
+
+- 新增独立逻辑模型 `lym-tts-english`，中文 `lym-tts-realtime` 和 Chat 不变。
+- 官方模型包 `https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-ljs.tar.bz2`；
+  VITS LJSpeech 单音色英文，ONNX 109MB，22.05kHz，音色 `voice-0`。
+- VITS 源项目 MIT；LJ Speech 数据源声明 Public Domain；保留模型原 README。
+- Tencent 容器 `lifeyoume-maas-tts-english`，复用现有 sherpa Runtime 镜像，
+  bridge 网络 `lifeyoume-maas_default`，alias `tts-english`，内部端口 43282，
+  无公网/宿主端口。重启策略 unless-stopped。
+- 1 CPU / 512MiB 上限 / 1 ONNX 线程；单并发、2 个等待位，队列满 429。
+- 模型目录 `/data/app/lifeyoume-tts/models/vits-ljs`；
+  运行文件 `/data/app/lifeyoume-tts/english-server.py`；
+  复现配置 `/data/app/lifeyoume-tts/compose.english.yml`，不要用它重建其他服务。
+- MaaS 内部 provider `provider-tts-english`，路由 `http://tts-english:43282/v1`。
+- 独立应用 `ai-english` 只授权英文模型，Key 在服务器受限目录
+  `/etc/lifeyoume-maas/ai-english-credentials/ai-english.key`，不公开、不进入源码。
+- 注册前短暂停止 MaaS 网关，使用其原环境和数据卷追加配置并恢复网关。
+  state.before-english-* 备份在原数据卷中。未重建中文 TTS；共享 Nginx 未修改。
+- 实测加载 0.914 秒，加载后约 213MiB，60 次课程合成后约 326MiB；
+  单句约 1.39 秒生成，输出时长约 1.9 秒（一次采样，非压力测试）。
+- 正式 MaaS 应用 Key 生成 60 份课程音频成功；中文 Runtime 回归有效 WAV，
+  MaaS ready、MeYou、Image、FlowFrame 200。
+- 模型词典加载有少数非课程词条的 unknown token 警告；
+  全部30句正常/慢速音频有效且浏览器可播放，不代表主观音质或逐词准确性验收。
+- 首次凭据写入失败留下的未交付 Key 已通过正式管理接口撤销。
+
 最后核验：2026-10-30（Asia/Shanghai）
 
 ## 公网入口

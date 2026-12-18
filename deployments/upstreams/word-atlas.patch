@@ -1,0 +1,64 @@
+diff --git a/index.html b/index.html
+index f62f7cda..a76c54e7 100644
+--- a/index.html
++++ b/index.html
+@@ -8 +8 @@
+-    <meta name="twitter:image" content="https://0xlei.tech/words/brand/og-card.jpg" />
++    <meta name="twitter:image" content="https://lifeyoume.icu/word-atlas/brand/og-card.jpg" />
+@@ -14 +14,3 @@
+-    <meta property="og:image" content="https://0xlei.tech/words/brand/og-card.jpg" />
++    <meta property="og:image" content="https://lifeyoume.icu/word-atlas/brand/og-card.jpg" />
++    <meta property="og:url" content="https://lifeyoume.icu/word-atlas/" />
++    <link rel="canonical" href="https://lifeyoume.icu/word-atlas/" />
+diff --git a/src/App.tsx b/src/App.tsx
+index b0780a50..8c287975 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1 +1 @@
+-import { BookOpen, ChevronLeft, ChevronRight, Compass, Github, Keyboard, Moon, Search, Sun, User } from "lucide-react";
++import { BookOpen, ChevronLeft, ChevronRight, Compass, Keyboard, Moon, Search, Sun, User } from "lucide-react";
+@@ -6 +5,0 @@ import type { Atlas } from "./atlas/types";
+-import { REPO_URL } from "./config";
+@@ -150,3 +148,0 @@ function Shell({ privateAvailable }: { privateAvailable: boolean }) {
+-            <a className="icon-btn hide-sm" href="#/about" aria-label="关于与开源" title="关于与开源">
+-              <Github size={19} />
+-            </a>
+@@ -178,5 +174 @@ function Shell({ privateAvailable }: { privateAvailable: boolean }) {
+-            一词一画，点亮雅思 · 免费开源 ·{" "}
+-            <a href={REPO_URL} target="_blank" rel="noreferrer">
+-              GitHub
+-            </a>{" "}
+-            · <a href="#/about">关于</a>
++            一词一画，点亮雅思 · 免费 · <a href="#/about">关于</a>
+diff --git a/src/config.ts b/src/config.ts
+index d483b6ec..ca2cd5eb 100644
+--- a/src/config.ts
++++ b/src/config.ts
+@@ -1,2 +1 @@
+-/** Public repository; change this in a fork. */
+-export const REPO_URL = "https://github.com/designfuchen/word-atlas";
++/** Deployment-specific public configuration. */
+diff --git a/src/pages/About.tsx b/src/pages/About.tsx
+index 544f7885..dada4e8b 100644
+--- a/src/pages/About.tsx
++++ b/src/pages/About.tsx
+@@ -1 +1 @@
+-import { ArrowUpRight, Database, Github, Heart } from "lucide-react";
++import { Database, Heart } from "lucide-react";
+@@ -3 +2,0 @@ import { useAtlas } from "../atlas/context";
+-import { REPO_URL } from "../config";
+@@ -21,5 +20,2 @@ export function About() {
+-            <a className="btn btn-primary" href={REPO_URL} target="_blank" rel="noreferrer">
+-              <Github size={18} /> 在 GitHub 上查看
+-            </a>
+-            <a className="btn btn-ghost" href={`${REPO_URL}/tree/main/data`} target="_blank" rel="noreferrer">
+-              <Database size={18} /> 下载词库 JSON / CSV
++            <a className="btn btn-ghost" href={`${BASE}atlas/index.json`} download>
++              <Database size={18} /> 下载词库目录
+@@ -93 +89 @@ export function About() {
+-            释义、例句、搭配和提示由大语言模型按统一的词典规范重新撰写；插画由图像模型按统一画风逐词绘制；发音和朗读由 ElevenLabs 合成（已有音频使用英音 Alice / 美音 Sarah，2026 年起新增与更新音频使用替代声线英音 Alicia / 美音 Talia）。所有内容都经过结构和一致性的自动校验，但没有逐条人工审校。看到错的地方，欢迎在 GitHub 提 Issue，或者直接改数据提 PR。
++            释义、例句、搭配和提示由大语言模型按统一的词典规范重新撰写；插画由图像模型按统一画风逐词绘制；发音和朗读由 ElevenLabs 合成（已有音频使用英音 Alice / 美音 Sarah，2026 年起新增与更新音频使用替代声线英音 Alicia / 美音 Talia）。所有内容都经过结构和一致性的自动校验，但没有逐条人工审校。
+@@ -103,3 +98,0 @@ export function About() {
+-          <a className="link" href={`${REPO_URL}#readme`} target="_blank" rel="noreferrer">
+-            阅读文档 <ArrowUpRight size={14} />
+-          </a>

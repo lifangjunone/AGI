@@ -244,6 +244,36 @@
       "cta": "进入片场"
     },
     {
+      "id": "ai-english",
+      "name": "AI English · 场景英语练习",
+      "tagline": "从真实场景开始的分步英语练习",
+      "summary": "纯静态场景英语学习站，覆盖旅行、餐厅、交通、住宿、购物、求助与健康等高频场景；每课按看懂对话、逐句跟读、中文回忆英文和完成自测推进。",
+      "public_url": "https://lifeyoume.icu/ai-english/",
+      "health_url": "",
+      "lifecycle": "live",
+      "availability": "online",
+      "category": "学习成长",
+      "owner": "AI English",
+      "audience": "想用真实生活场景练习英语听说和出行表达的中文用户",
+      "platforms": ["Web", "移动端"],
+      "capabilities": ["场景课程", "正常/慢速音频", "分类筛选", "复习队列"],
+      "featured": true,
+      "visibility": "public",
+      "visual": "",
+      "accent": "cobalt",
+      "cta": "开始练习",
+      "scenario": "出行前按场景练几句，到了餐厅、机场、酒店和药店时能开口。",
+      "highlights": [
+        {"title": "真实场景", "description": "按吃喝购物、交通出行、住宿、游玩交流、求助与健康等分类组织课程。"},
+        {"title": "双速音频", "description": "每句提供正常和慢速两份 MaaS 英语 TTS 音频，方便先听懂再跟读。"},
+        {"title": "轻量复习", "description": "学习进度保存在当前浏览器，可翻答案、自评并把句子加入再练队列。"}
+      ],
+      "steps": ["选择一个场景课程。", "看懂对话，逐句播放正常或慢速音频并跟读。", "根据中文回忆英文，完成自测后进入复习。"],
+      "limitations": ["当前不提供自动口语评分，完成与自评只保存在当前浏览器。", "访问统计是匿名浏览器级 UV，不代表跨设备真实人数。"],
+      "collection": "求职成长产品线",
+      "related_ids": ["english-speaking-coach", "english-immersion-studio", "english-foundation", "resume-forge"]
+    },
+    {
       "id": "english-immersion-studio",
       "name": "English Immersion Studio",
       "tagline": "与数字角色完成真实英语情境训练",

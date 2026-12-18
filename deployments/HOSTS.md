@@ -13,6 +13,10 @@
 
 - Nginx 80/443
 - TLS 证书与续期
+- TypeWords `/typewords/` 打字记单词（2026-12-17 上线，无新增端口；见 `services/typewords.md`）
+- 英语词库 `/english/` 完整静态资料与检索目录（2026-12-17 上线，无新增端口；见 `services/english-vault.md`）
+- 词光 Word Atlas `/word-atlas/` 完整静态资源（2026-12-17 上线，无新增端口；见 `services/word-atlas.md`）
+- AI 调度员 `/play-learn/` 静态资源（2026-12-17 上线，无新增端口；见 `services/ai-play-learn.md`）
 - `lifeyoume.icu` 及子域名路由
 - Portal `127.0.0.1:8800`
 - Ops `127.0.0.1:8801`
@@ -56,6 +60,12 @@
 仍代理本机环回地址，无需开放腾讯云产品端口或大范围修改共享 Nginx。
 
 当前隧道端口：
+
+Assist Eval：Aliyun 环回 45713 → Tencent 环回 45713；见[服务记录](services/assist-eval.md)。
+
+QuizLint：Aliyun 环回 45712 → Tencent 环回 45712；见[服务记录](services/quizlint.md)。
+
+MCP Sentinel：Aliyun 环回 45711 → Tencent 环回 45711；见 [服务记录](services/mcp-sentinel.md)。
 
 状态照：Aliyun `127.0.0.1:45620` → Tencent `127.0.0.1:45620`，
 服务 `status-capsule-photo-aliyun-tunnel.service`（2026-11-18）。

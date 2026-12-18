@@ -29,6 +29,7 @@ if str(PLATFORM_DIR) not in sys.path:
     sys.path.insert(0, str(PLATFORM_DIR))
 
 from auth_store import AuthStore, AuthUser
+from english_stats import EnglishStats
 
 
 ASSET_ROOT = ROOT / "platform" / "assets"
@@ -57,6 +58,7 @@ CSRF_COOKIE = "lym_auth_csrf"
 ADMIN_COOKIE = "lym_admin_session"
 ADMIN_CSRF_COOKIE = "lym_admin_csrf"
 AUTH_STORE = AuthStore(AUTH_DB_PATH)
+ENGLISH_STATS = EnglishStats(AUTH_DB_PATH.parent / "english-usage.db")
 
 
 @dataclass(frozen=True)
@@ -718,6 +720,16 @@ def admin_dashboard(
     notice: str = "",
 ) -> bytes:
     users = AUTH_STORE.list_users()
+    english = ENGLISH_STATS.summary()
+    english_rows = "".join(
+        f'<tr><td>{esc(label)}</td><td>{english[key]["visitors"]}</td><td>{english[key]["views"]}</td>'
+        f'<td>{english[key]["learners"]}</td><td>{english[key]["starts"]}</td><td>{english[key]["completions"]}</td></tr>'
+        for key, label in [("24h", "最近24小时"), ("7d", "最近7天"), ("all", "累计")]
+    )
+    english_scenes = "".join(
+        f'<tr><td>{esc(item["scene"])}</td><td>{item["learners"]}</td><td>{item["starts"]}</td><td>{item["completions"]}</td></tr>'
+        for item in english["scenes"]
+    ) or '<tr><td colspan="4">还没有学习记录</td></tr>'
     ranked, click_stats, priorities, rotation_minutes = ranked_products(products)
     rank_lookup = {item.id: index for index, item in enumerate(ranked, 1)}
     public_ranked = [item for item in ranked if item.visibility in {"public", "lab"}]
@@ -904,6 +916,7 @@ def admin_dashboard(
     <div class="admin-console-links">
       <a href="https://meyou.lifeyoume.icu/admin" target="_blank" rel="noopener">遇见 MeYou · 模型控制台 ↗</a>
       <a href="https://lifeyoume.icu/astro-fate/admin.html" target="_blank" rel="noopener">星命矩阵统计 · 测算记录 ↗</a>
+      <a href="#heat" data-admin-target="heat">英语学习 · 访问统计</a>
       <a href="https://lifeyoume.icu/" target="_blank" rel="noopener">打开产品门户 ↗</a>
     </div>
   </header>
@@ -956,6 +969,21 @@ def admin_dashboard(
       </div>
     </section>
     <section class="admin-view" data-admin-view="heat" hidden>
+      <section class="admin-data-panel" aria-label="英语学习访问统计">
+        <div class="admin-view-head"><div><h2>英语学习 · 访问统计</h2>
+        <p>从统计上线起记录，包含直接打开英语站的访问。独立访客按匿名浏览器标识去重，不等于真实人数；换设备或清除存储会重新计数。学习人数指点击开始课程的访客。</p></div>
+        <a href="/admin/#heat">刷新统计</a></div>
+        <div class="admin-table-wrap"><table class="admin-table">
+          <thead><tr><th>时间范围</th><th>独立访客</th><th>页面访问</th><th>学习人数</th><th>开始次数</th><th>完成次数</th></tr></thead>
+          <tbody>{english_rows}</tbody>
+        </table></div>
+        <h3>场景学习统计（累计）</h3>
+        <div class="admin-table-wrap"><table class="admin-table">
+          <thead><tr><th>场景 ID</th><th>学习人数</th><th>开始次数</th><th>完成次数</th></tr></thead>
+          <tbody>{english_scenes}</tbody>
+        </table></div>
+        <p>完成次数是用户做完自测的记录，不代表自动评估掌握程度。历史流量无法追溯；匿名接口的统计可能受广告拦截或人为上报影响。</p>
+      </section>
       <div class="admin-view-head heat-view-head">
         <div><h2>用户兴趣与产品表现</h2><p>热度榜只按真实点击量排列，不受固定主推影响。</p></div>
         <form class="rotation-form" method="post" action="/admin/products/rotation">
@@ -1729,6 +1757,24 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path = urllib.parse.urlparse(self.path).path
+        if ROLE == "portal" and path == "/events/ai-english":
+            try:
+                origin = self.headers.get("Origin", "")
+                if origin and origin not in {"https://lifeyoume.icu", "https://www.lifeyoume.icu"}:
+                    self.send_json(403, {"error": "invalid_origin"})
+                    return
+                length = int(self.headers.get("Content-Length", "0"))
+                if length <= 0 or length > 2048:
+                    self.send_json(413, {"error": "invalid_size"})
+                    return
+                payload = json.loads(self.rfile.read(length))
+                ENGLISH_STATS.record(payload, SESSION_SECRET)
+                self.send_json(200, {"ok": True})
+            except (ValueError, TypeError, json.JSONDecodeError):
+                self.send_json(400, {"error": "invalid_event"})
+            except OverflowError:
+                self.send_json(429, {"error": "rate_limited"})
+            return
         if ROLE == "ops" and path.startswith("/admin/"):
             form = self.form_data()
             if path == "/admin/logout":

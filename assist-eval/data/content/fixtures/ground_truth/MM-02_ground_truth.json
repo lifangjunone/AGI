@@ -1,0 +1,89 @@
+{
+  "metrics": [
+    {
+      "name": "访问量",
+      "value": "128,430",
+      "unit": "次",
+      "delta": "+8.2%"
+    },
+    {
+      "name": "转化率",
+      "value": "3.2%",
+      "unit": "",
+      "delta": "+0.1pct"
+    },
+    {
+      "name": "客单价",
+      "value": "286",
+      "unit": "元",
+      "delta": "-2.4%"
+    },
+    {
+      "name": "订单量",
+      "value": "4,109",
+      "unit": "单",
+      "delta": "+5.6%"
+    },
+    {
+      "name": "GMV",
+      "value": "1,175,174",
+      "unit": "元",
+      "delta": "+3.1%"
+    },
+    {
+      "name": "活跃用户",
+      "value": "52,308",
+      "unit": "人",
+      "delta": "+4.0%"
+    },
+    {
+      "name": "华东转化率",
+      "value": "2.4%",
+      "unit": "",
+      "delta": "-1.1pct"
+    },
+    {
+      "name": "退款率",
+      "value": "1.8%",
+      "unit": "",
+      "delta": "+0.2pct"
+    }
+  ],
+  "anomaly": {
+    "region": "华东",
+    "metric": "转化率",
+    "value": "2.4%",
+    "wow_change_pct_point": -1.1,
+    "text": "华东转化率环比下降 1.1pct"
+  },
+  "weekly_visits": [
+    {
+      "day": "周一",
+      "visits": 16800
+    },
+    {
+      "day": "周二",
+      "visits": 18200
+    },
+    {
+      "day": "周三",
+      "visits": 17500
+    },
+    {
+      "day": "周四",
+      "visits": 19600
+    },
+    {
+      "day": "周五",
+      "visits": 21400
+    },
+    {
+      "day": "周六",
+      "visits": 24800
+    },
+    {
+      "day": "周日",
+      "visits": 20100
+    }
+  ]
+}

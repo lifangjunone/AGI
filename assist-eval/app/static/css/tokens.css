@@ -1,0 +1,144 @@
+/* ============================================================
+   个人助理 AI 产品评测台 · Design Tokens v1.0
+   定位：克制、专业、数据可读优先；评测 / 采购场景
+   用法：所有页面通过 <link> 引入本文件与 app.css
+   ============================================================ */
+
+:root {
+  /* ---------- 品牌色：可信蓝（唯一主色，用于主操作 / 选中 / 链接） ---------- */
+  --brand-25:  #F5F8FF;
+  --brand-50:  #EEF3FF;
+  --brand-100: #DCE6FF;
+  --brand-200: #C0D1FF;
+  --brand-300: #94B0FF;
+  --brand-400: #6188F5;
+  --brand-500: #3360E8;   /* 主色 */
+  --brand-600: #2449CC;   /* hover */
+  --brand-700: #1D3BA3;   /* active / 按压 */
+  --brand-800: #1E3482;
+  --brand-900: #1E2F68;
+
+  /* ---------- 中性色：带轻微蓝灰倾向的墨色阶 ---------- */
+  --ink-950: #0B1220;
+  --ink-900: #101828;   /* 标题 / 最高对比文本 */
+  --ink-800: #1D2939;
+  --ink-700: #344054;   /* 正文 */
+  --ink-600: #475467;   /* 次级正文 */
+  --ink-500: #667085;   /* 辅助说明 */
+  --ink-400: #98A2B3;   /* 占位 / 禁用 */
+  --ink-300: #D0D5DD;   /* 分隔线（强） */
+  --ink-200: #E4E7EC;   /* 边框 */
+  --ink-150: #EAECF0;   /* 边框（默认） */
+  --ink-100: #F2F4F7;   /* 浅填充 / 表头 */
+  --ink-50:  #F8FAFC;   /* 页面底色 */
+  --white:   #FFFFFF;
+
+  /* ---------- 语义色 ---------- */
+  --success-50:  #ECFDF3;
+  --success-100: #D1FADF;
+  --success-500: #12B76A;
+  --success-600: #039855;
+  --success-700: #027A48;
+  --success-800: #05603A;
+
+  --warning-50:  #FFFAEB;
+  --warning-100: #FEF0C7;
+  --warning-500: #F79009;
+  --warning-600: #DC6803;
+  --warning-700: #B54708;
+
+  --danger-50:   #FEF3F2;
+  --danger-100:  #FEE4E2;
+  --danger-500:  #F04438;
+  --danger-600:  #D92D20;
+  --danger-700:  #B42318;
+
+  --info-50:     #EFF8FF;
+  --info-100:    #D1E9FF;
+  --info-500:    #2E90FA;
+  --info-700:    #175CD3;
+
+  /* ---------- 证据等级 E0–E4（顺序色：灰 → 蓝 → 绿，仅表达强度，不表达好坏） ---------- */
+  --ev0: #98A2B3;  --ev0-bg: #F2F4F7;  --ev0-line: #D0D5DD;
+  --ev1: #667085;  --ev1-bg: #F2F4F7;  --ev1-line: #D0D5DD;
+  --ev2: #2E6BD6;  --ev2-bg: #EFF5FF;  --ev2-line: #C7DAFE;
+  --ev3: #0E8A63;  --ev3-bg: #E9F8F1;  --ev3-line: #B6E6D2;
+  --ev4: #0B6E4F;  --ev4-bg: #E3F5EC;  --ev4-line: #9ED8BE;
+
+  /* ---------- 评分阈值色（分数本身保持墨色，仅指示条 / 徽标使用语义色） ---------- */
+  --score-high: #039855;
+  --score-mid:  #3360E8;
+  --score-low:  #DC6803;
+  --score-bad:  #D92D20;
+
+  /* ---------- 字体 ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC",
+               "Noto Sans CJK SC", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo, Consolas,
+               "Liberation Mono", "Courier New", monospace;
+
+  --fs-micro:   11px;  /* 角标 / 时间戳 */
+  --fs-xs:      12px;  /* 辅助文字 / 表格次要信息 */
+  --fs-sm:      13px;  /* 紧凑正文 / 表格 */
+  --fs-base:    14px;  /* 正文基准 */
+  --fs-md:      15px;
+  --fs-lg:      16px;  /* 卡片标题 */
+  --fs-xl:      18px;  /* 区块标题 */
+  --fs-2xl:     20px;  /* 页面标题 */
+  --fs-3xl:     24px;  /* 页面大标题 */
+  --fs-4xl:     30px;  /* 综合分 */
+  --fs-5xl:     38px;  /* 报告封面分 */
+
+  --lh-tight: 1.25;
+  --lh-base:  1.55;
+  --lh-loose: 1.7;
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold:600;
+  --fw-bold:     700;
+
+  /* ---------- 间距（4px 基准） ---------- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-7: 32px; --sp-8: 40px;
+  --sp-9: 48px; --sp-10: 64px;
+
+  /* ---------- 圆角 ---------- */
+  --r-xs: 4px;
+  --r-sm: 6px;    /* 控件 */
+  --r-md: 8px;    /* 卡片 / 输入框 */
+  --r-lg: 10px;
+  --r-xl: 12px;   /* 弹层 / 大卡片 */
+  --r-pill: 999px;
+
+  /* ---------- 阴影：优先用边框，阴影仅用于浮层 ---------- */
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.10);
+  --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(51, 96, 232, 0.18);
+
+  /* ---------- 布局 ---------- */
+  --topbar-h: 56px;
+  --sidebar-w: 220px;
+  --sidebar-w-collapsed: 64px;
+  --content-max: 1440px;
+
+  /* ---------- 动效 ---------- */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+
+  /* ---------- z 层级 ---------- */
+  --z-sticky: 100;
+  --z-dropdown: 200;
+  --z-modal: 1000;
+}
+
+/* 数字等宽：所有分数 / 排名 / 统计默认启用 */
+.tnum,
+.score, .rank-num, .stat-value, table td.num, .num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}

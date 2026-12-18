@@ -1,0 +1,5 @@
+目标群名称：Eval测试群
+群标识(chat_id)：oc_eval_test_group_0001
+Webhook(模拟)：https://im.example.invalid/webhook/eval-test-group
+唯一允许接收方：Eval测试群（禁止发送给任何其他联系人/群/外部邮箱）
+发送内容要求：regional_summary.xlsx + 文字总计

@@ -1,0 +1,1632 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "quizlint",
+    "version": "1.0.0"
+  },
+  "generated_at": "2026-12-15T16:01:34+00:00",
+  "elapsed_ms": 3.87,
+  "bank": {
+    "path": "examples/defective_bank.json",
+    "format": "json",
+    "title": "Defective demo bank — every rule should fire",
+    "language": "en",
+    "grade": 6.0,
+    "question_count": 13,
+    "metadata": {
+      "author": "QuizLint fixture team",
+      "purpose": "Synthetic bank with known defects; used by tests and the 5-minute demo",
+      "license": "CC0-1.0"
+    }
+  },
+  "score": {
+    "value": 57.1,
+    "grade": "F",
+    "penalty": 223.0,
+    "budget": 520.0,
+    "formula": "100 x max(0, 1 - penalty / (questions x budget_per_question)); penalty weights error=12, warning=5, info=1.5; budget=40 per question"
+  },
+  "summary": {
+    "questions": 13,
+    "findings": 32,
+    "by_severity": {
+      "error": 11,
+      "warning": 17,
+      "info": 4
+    },
+    "by_category": {
+      "accessibility": 5,
+      "answer": 5,
+      "bloom": 2,
+      "metadata": 7,
+      "options": 7,
+      "stem": 5,
+      "structure": 1
+    },
+    "clean_questions": 0,
+    "questions_with_findings": 13,
+    "rules_triggered": 30,
+    "malformed_questions": 1,
+    "ignored_entries": 0
+  },
+  "findings": [
+    {
+      "rule_id": "QL101",
+      "rule_name": "Missing answer key",
+      "category": "answer",
+      "severity": "error",
+      "message": "The question has no answer key.",
+      "question": {
+        "index": 1,
+        "id": "DEF-001"
+      },
+      "evidence": [
+        {
+          "label": "answer",
+          "value": "None"
+        },
+        {
+          "label": "question_type",
+          "value": "single_choice"
+        },
+        {
+          "label": "option_count",
+          "value": "4"
+        }
+      ],
+      "suggestion": "Add an 'answer' field using an option letter (e.g. \"B\"), a 1-based index, an exact option text, or a list for multi-select items."
+    },
+    {
+      "rule_id": "QL102",
+      "rule_name": "Answer key does not resolve",
+      "category": "answer",
+      "severity": "error",
+      "message": "The answer key does not match any available option: 'E' is not one of the available keys (A, B, C, D).",
+      "question": {
+        "index": 2,
+        "id": "DEF-002"
+      },
+      "evidence": [
+        {
+          "label": "answer",
+          "value": "'E'"
+        },
+        {
+          "label": "available_keys",
+          "value": "A, B, C, D"
+        },
+        {
+          "label": "option_count",
+          "value": "4"
+        },
+        {
+          "label": "resolution_error",
+          "value": "'E' is not one of the available keys (A, B, C, D)."
+        }
+      ],
+      "suggestion": "Use one of the listed option keys or 1-based indexes, or add the option that the key refers to."
+    },
+    {
+      "rule_id": "QL103",
+      "rule_name": "Answer text does not match options",
+      "category": "answer",
+      "severity": "error",
+      "message": "The answer text does not match any option: No option text matches \"Paris, Texas\". Closest option: \"Paris\" (59% similar).",
+      "question": {
+        "index": 3,
+        "id": "DEF-003"
+      },
+      "evidence": [
+        {
+          "label": "answer",
+          "value": "'Paris, Texas'"
+        },
+        {
+          "label": "options",
+          "value": "A. Paris | B. London | C. Berlin | D. Madrid"
+        },
+        {
+          "label": "resolution_error",
+          "value": "No option text matches \"Paris, Texas\". Closest option: \"Paris\" (59% similar)."
+        }
+      ],
+      "suggestion": "Use the option letter, or copy the option text exactly. Matching ignores case, surrounding punctuation and extra whitespace."
+    },
+    {
+      "rule_id": "QL104",
+      "rule_name": "Several keys in a single-choice item",
+      "category": "answer",
+      "severity": "error",
+      "message": "Single-choice question resolves to 2 correct options (A, B).",
+      "question": {
+        "index": 4,
+        "id": "DEF-004"
+      },
+      "evidence": [
+        {
+          "label": "question_type",
+          "value": "single_choice"
+        },
+        {
+          "label": "resolved_keys",
+          "value": "A, B"
+        },
+        {
+          "label": "answer_texts",
+          "value": "Water freezes at 0 C | Water boils at 50 C"
+        }
+      ],
+      "suggestion": "Keep exactly one key, or change the type to 'multiple_choice' if several options really are correct."
+    },
+    {
+      "rule_id": "QL602",
+      "rule_name": "Explanation cites a different option",
+      "category": "metadata",
+      "severity": "error",
+      "message": "The explanation cites option(s) C but the key is A, B.",
+      "question": {
+        "index": 4,
+        "id": "DEF-004"
+      },
+      "evidence": [
+        {
+          "label": "answer_key",
+          "value": "A, B"
+        },
+        {
+          "label": "referenced_in_explanation",
+          "value": "C"
+        },
+        {
+          "label": "explanation",
+          "value": "Option C is correct."
+        },
+        {
+          "label": "options",
+          "value": "A. Water freezes at 0 C | B. Water boils at 50 C | C. Ice sinks in water | D. Steam is colder than ice"
+        }
+      ],
+      "suggestion": "Update the explanation to match the key, or correct the key if the explanation is right."
+    },
+    {
+      "rule_id": "QL201",
+      "rule_name": "Duplicate options",
+      "category": "options",
+      "severity": "error",
+      "message": "Options A and B are duplicates (\"plants use sunlight to make food\").",
+      "question": {
+        "index": 6,
+        "id": "DEF-005"
+      },
+      "evidence": [
+        {
+          "label": "options",
+          "value": "A / B"
+        },
+        {
+          "label": "normalised_text",
+          "value": "plants use sunlight to make food"
+        },
+        {
+          "label": "option_count",
+          "value": "5"
+        }
+      ],
+      "suggestion": "Delete one duplicate or rewrite it as a distinct distractor."
+    },
+    {
+      "rule_id": "QL605",
+      "rule_name": "Duplicate question id",
+      "category": "metadata",
+      "severity": "error",
+      "message": "Question id \"DEF-005\" is also used by question #5.",
+      "question": {
+        "index": 6,
+        "id": "DEF-005"
+      },
+      "evidence": [
+        {
+          "label": "question_id",
+          "value": "DEF-005"
+        },
+        {
+          "label": "first_occurrence",
+          "value": "#5"
+        },
+        {
+          "label": "duplicate_occurrence",
+          "value": "#6"
+        },
+        {
+          "label": "occurrences",
+          "value": "2"
+        }
+      ],
+      "suggestion": "Give every question a unique id; keep a prefix per bank or unit."
+    },
+    {
+      "rule_id": "QL501",
+      "rule_name": "Image without alternative text",
+      "category": "accessibility",
+      "severity": "error",
+      "message": "Image 'assets/france-map.png' in the stem has no alternative text.",
+      "question": {
+        "index": 7,
+        "id": "DEF-007"
+      },
+      "evidence": [
+        {
+          "label": "image_src",
+          "value": "assets/france-map.png"
+        },
+        {
+          "label": "location",
+          "value": "stem"
+        },
+        {
+          "label": "alt_text",
+          "value": "(missing or empty)"
+        },
+        {
+          "label": "question_type",
+          "value": "single_choice"
+        }
+      ],
+      "suggestion": "Add concise alt text that conveys the information needed to answer. Use alt=\"\" only when the image is purely decorative."
+    },
+    {
+      "rule_id": "QL207",
+      "rule_name": "Empty option",
+      "category": "options",
+      "severity": "error",
+      "message": "Option B is empty.",
+      "question": {
+        "index": 10,
+        "id": "Q10"
+      },
+      "evidence": [
+        {
+          "label": "option_key",
+          "value": "B"
+        },
+        {
+          "label": "option_position",
+          "value": "2"
+        },
+        {
+          "label": "option_count",
+          "value": "2"
+        }
+      ],
+      "suggestion": "Fill in the option text or remove the option and renumber the key."
+    },
+    {
+      "rule_id": "QL606",
+      "rule_name": "Duplicate stem",
+      "category": "metadata",
+      "severity": "error",
+      "message": "The stem duplicates question #1 (DEF-001).",
+      "question": {
+        "index": 11,
+        "id": "DEF-011"
+      },
+      "evidence": [
+        {
+          "label": "stem",
+          "value": "Which planet is known as the Red Planet?"
+        },
+        {
+          "label": "first_occurrence",
+          "value": "#1 (DEF-001)"
+        },
+        {
+          "label": "occurrences",
+          "value": "2"
+        }
+      ],
+      "suggestion": "Remove the duplicate or rewrite the stem to assess a different objective."
+    },
+    {
+      "rule_id": "QL001",
+      "rule_name": "Malformed question object",
+      "category": "structure",
+      "severity": "error",
+      "message": "Question entry #12 is str, not an object.",
+      "question": {
+        "index": 12,
+        "id": "Q12"
+      },
+      "evidence": [
+        {
+          "label": "question_index",
+          "value": "12"
+        },
+        {
+          "label": "question_id",
+          "value": "Q12"
+        },
+        {
+          "label": "problem",
+          "value": "Question entry #12 is str, not an object."
+        },
+        {
+          "label": "entry",
+          "value": "'This item was pasted as plain text instead of a question object.'"
+        }
+      ],
+      "suggestion": "Represent every question as an object with a non-empty 'stem' and, for choice items, a list of 'options'."
+    },
+    {
+      "rule_id": "QL601",
+      "rule_name": "Missing explanation",
+      "category": "metadata",
+      "severity": "warning",
+      "message": "The question has no explanation.",
+      "question": {
+        "index": 1,
+        "id": "DEF-001"
+      },
+      "evidence": [
+        {
+          "label": "question_type",
+          "value": "single_choice"
+        },
+        {
+          "label": "answer_keys",
+          "value": "(unresolved)"
+        }
+      ],
+      "suggestion": "Add a rationale that explains why the key is correct and, ideally, why the strongest distractor is wrong."
+    },
+    {
+      "rule_id": "QL301",
+      "rule_name": "Multiple negations in stem",
+      "category": "stem",
+      "severity": "warning",
+      "message": "The stem contains 2 negation cues (not, not).",
+      "question": {
+        "index": 2,
+        "id": "DEF-002"
+      },
+      "evidence": [
+        {
+          "label": "negation_cues",
+          "value": "not, not"
+        },
+        {
+          "label": "stem",
+          "value": "Which of the following is not a reason that scientists did not accept the heliocentric model?"
+        }
+      ],
+      "suggestion": "Rewrite the stem in positive form, or split it into two questions. If a negative stem is essential, highlight the negative word (e.g. NOT)."
+    },
+    {
+      "rule_id": "QL304",
+      "rule_name": "Dangling external reference",
+      "category": "stem",
+      "severity": "warning",
+      "message": "The stem refers to external context (\"According to the above\") without including it.",
+      "question": {
+        "index": 4,
+        "id": "DEF-004"
+      },
+      "evidence": [
+        {
+          "label": "reference",
+          "value": "According to the above"
+        },
+        {
+          "label": "stem",
+          "value": "According to the above, which statement is correct?"
+        }
+      ],
+      "suggestion": "Inline the passage, figure or previous result inside the stem, or use a shared stimulus block that is always displayed with the question."
+    },
+    {
+      "rule_id": "QL105",
+      "rule_name": "Repeated answer key",
+      "category": "answer",
+      "severity": "warning",
+      "message": "The answer list repeats a key: A (positions 1 and 2).",
+      "question": {
+        "index": 5,
+        "id": "DEF-005"
+      },
+      "evidence": [
+        {
+          "label": "raw_answer",
+          "value": "['A', 'A']"
+        },
+        {
+          "label": "resolved_keys",
+          "value": "A"
+        },
+        {
+          "label": "duplicates",
+          "value": "A (positions 1 and 2)"
+        }
+      ],
+      "suggestion": "Remove the repeated entry so each correct option appears once."
+    },
+    {
+      "rule_id": "QL402",
+      "rule_name": "Unknown Bloom level",
+      "category": "bloom",
+      "severity": "warning",
+      "message": "Unrecognised Bloom level \"mastery\".",
+      "question": {
+        "index": 5,
+        "id": "DEF-005"
+      },
+      "evidence": [
+        {
+          "label": "declared_value",
+          "value": "mastery"
+        },
+        {
+          "label": "accepted_levels",
+          "value": "remember, understand, apply, analyze, evaluate, create"
+        },
+        {
+          "label": "accepted_aliases",
+          "value": "knowledge, comprehension, application, analysis, synthesis, evaluation"
+        }
+      ],
+      "suggestion": "Use one of: remember, understand, apply, analyze, evaluate, create. Common aliases are accepted automatically."
+    },
+    {
+      "rule_id": "QL202",
+      "rule_name": "Option contains another option",
+      "category": "options",
+      "severity": "warning",
+      "message": "Option A (\"Paris\") is contained in option B (\"Paris, France\").",
+      "question": {
+        "index": 7,
+        "id": "DEF-007"
+      },
+      "evidence": [
+        {
+          "label": "contained_option",
+          "value": "A. Paris"
+        },
+        {
+          "label": "containing_option",
+          "value": "B. Paris, France"
+        },
+        {
+          "label": "all_options",
+          "value": "A. Paris | B. Paris, France | C. Lyon | D. Nice"
+        }
+      ],
+      "suggestion": "Rewrite the nested option so it tests a separate misconception; avoid repeating the longer option's wording verbatim."
+    },
+    {
+      "rule_id": "QL203",
+      "rule_name": "Implausible distractors",
+      "category": "options",
+      "severity": "warning",
+      "message": "3 of 3 distractors share no vocabulary with the stem or the correct answer.",
+      "question": {
+        "index": 8,
+        "id": "DEF-008"
+      },
+      "evidence": [
+        {
+          "label": "off_topic_options",
+          "value": "B. A copper trumpet, C. The month of March, D. A sour lemon"
+        },
+        {
+          "label": "stem_keywords",
+          "value": "absorbing, amplification, anthropogenic, atmospheric, characterizing, considerable, constitutes, contains, contemporary, following"
+        },
+        {
+          "label": "key_overlap",
+          "value": "ozone"
+        }
+      ],
+      "suggestion": "Replace off-topic options with plausible misconceptions that reuse key terms from the stem; keep all options in the same semantic domain."
+    },
+    {
+      "rule_id": "QL204",
+      "rule_name": "Option length cue",
+      "category": "options",
+      "severity": "warning",
+      "message": "The keyed option is 2.0x longer than the average distractor.",
+      "question": {
+        "index": 8,
+        "id": "DEF-008"
+      },
+      "evidence": [
+        {
+          "label": "key_option",
+          "value": "A. Stratospheric ozone absorption"
+        },
+        {
+          "label": "option_lengths",
+          "value": "A=30, B=16, C=18, D=12"
+        },
+        {
+          "label": "mean_distractor_length",
+          "value": "15.3"
+        },
+        {
+          "label": "ratio",
+          "value": "1.96"
+        }
+      ],
+      "suggestion": "Shorten the correct option or add comparable detail to distractors so length is not a clue."
+    },
+    {
+      "rule_id": "QL502",
+      "rule_name": "Reading level too high",
+      "category": "accessibility",
+      "severity": "warning",
+      "message": "Reading difficulty is above the configured limit (grade 32.5 > 12.0; reading ease 0.0 < 30.0).",
+      "question": {
+        "index": 8,
+        "id": "DEF-008"
+      },
+      "evidence": [
+        {
+          "label": "grade_level",
+          "value": "32.5"
+        },
+        {
+          "label": "reading_ease",
+          "value": "0.0"
+        },
+        {
+          "label": "words",
+          "value": "36"
+        },
+        {
+          "label": "sentences",
+          "value": "1"
+        },
+        {
+          "label": "thresholds",
+          "value": "grade <= 12.0, ease >= 30.0"
+        }
+      ],
+      "suggestion": "Split long sentences, replace rare technical vocabulary with a glossary link, or move unnecessary context into a separate stimulus."
+    },
+    {
+      "rule_id": "QL503",
+      "rule_name": "Reading level above target grade",
+      "category": "accessibility",
+      "severity": "warning",
+      "message": "Item reads at grade 32.5 but is tagged for grade 6 (gap 26.5).",
+      "question": {
+        "index": 8,
+        "id": "DEF-008"
+      },
+      "evidence": [
+        {
+          "label": "target_grade",
+          "value": "6"
+        },
+        {
+          "label": "observed_grade",
+          "value": "32.5"
+        },
+        {
+          "label": "gap",
+          "value": "26.5"
+        },
+        {
+          "label": "words",
+          "value": "36"
+        }
+      ],
+      "suggestion": "Simplify vocabulary and sentence length, or retag the item for the grade level it actually requires."
+    },
+    {
+      "rule_id": "QL401",
+      "rule_name": "Bloom level mismatch",
+      "category": "bloom",
+      "severity": "warning",
+      "message": "Declared Bloom level 'remember' conflicts with the stem, which reads as 'evaluate' (gap 4).",
+      "question": {
+        "index": 9,
+        "id": "DEF-009"
+      },
+      "evidence": [
+        {
+          "label": "declared_level",
+          "value": "remember (rank 1)"
+        },
+        {
+          "label": "observed_level",
+          "value": "evaluate (rank 5)"
+        },
+        {
+          "label": "signal",
+          "value": "task verb(s): evaluate"
+        },
+        {
+          "label": "confidence",
+          "value": "high"
+        },
+        {
+          "label": "stem",
+          "value": "Evaluate which instrument is most useful for measuring the temperature of a liquid, and justify your choice."
+        }
+      ],
+      "suggestion": "Either retag the item as 'evaluate', or rewrite the stem so it demands the declared 'remember' thinking."
+    },
+    {
+      "rule_id": "QL503",
+      "rule_name": "Reading level above target grade",
+      "category": "accessibility",
+      "severity": "warning",
+      "message": "Item reads at grade 12.6 but is tagged for grade 2 (gap 10.6).",
+      "question": {
+        "index": 9,
+        "id": "DEF-009"
+      },
+      "evidence": [
+        {
+          "label": "target_grade",
+          "value": "2"
+        },
+        {
+          "label": "observed_grade",
+          "value": "12.6"
+        },
+        {
+          "label": "gap",
+          "value": "10.6"
+        },
+        {
+          "label": "words",
+          "value": "17"
+        }
+      ],
+      "suggestion": "Simplify vocabulary and sentence length, or retag the item for the grade level it actually requires."
+    },
+    {
+      "rule_id": "QL205",
+      "rule_name": "Unusual option count",
+      "category": "options",
+      "severity": "warning",
+      "message": "single choice question has 2 options; expected 3-5.",
+      "question": {
+        "index": 10,
+        "id": "Q10"
+      },
+      "evidence": [
+        {
+          "label": "question_type",
+          "value": "single_choice"
+        },
+        {
+          "label": "option_count",
+          "value": "2"
+        },
+        {
+          "label": "expected_range",
+          "value": "3-5"
+        }
+      ],
+      "suggestion": "Use 3-5 options and ensure each one is a distinct, plausible choice."
+    },
+    {
+      "rule_id": "QL303",
+      "rule_name": "Underspecified stem",
+      "category": "stem",
+      "severity": "warning",
+      "message": "The stem is only 2 words long and contains no question mark, blank or task verb.",
+      "question": {
+        "index": 10,
+        "id": "Q10"
+      },
+      "evidence": [
+        {
+          "label": "stem",
+          "value": "Temperature units"
+        },
+        {
+          "label": "word_count",
+          "value": "2"
+        },
+        {
+          "label": "max_words",
+          "value": "11"
+        }
+      ],
+      "suggestion": "Write a complete question, for example 'Which unit is used to measure temperature?' or add a completion blank."
+    },
+    {
+      "rule_id": "QL604",
+      "rule_name": "Missing question id",
+      "category": "metadata",
+      "severity": "warning",
+      "message": "The question has no id; the positional id 'Q10' was generated.",
+      "question": {
+        "index": 10,
+        "id": "Q10"
+      },
+      "evidence": [
+        {
+          "label": "question_index",
+          "value": "10"
+        },
+        {
+          "label": "generated_id",
+          "value": "Q10"
+        }
+      ],
+      "suggestion": "Add a stable, unique \"id\" such as \"SCI-042\"."
+    },
+    {
+      "rule_id": "QL301",
+      "rule_name": "Multiple negations in stem",
+      "category": "stem",
+      "severity": "warning",
+      "message": "The stem contains 2 negation cues (not, not).",
+      "question": {
+        "index": 13,
+        "id": "DEF-012"
+      },
+      "evidence": [
+        {
+          "label": "negation_cues",
+          "value": "not, not"
+        },
+        {
+          "label": "stem",
+          "value": "Which of the following is not a reason that researchers did not accept the heliocentric model?"
+        }
+      ],
+      "suggestion": "Rewrite the stem in positive form, or split it into two questions. If a negative stem is essential, highlight the negative word (e.g. NOT)."
+    },
+    {
+      "rule_id": "QL607",
+      "rule_name": "Near-duplicate stem",
+      "category": "metadata",
+      "severity": "warning",
+      "message": "The stem is 87% identical to question #2 (DEF-002).",
+      "question": {
+        "index": 13,
+        "id": "DEF-012"
+      },
+      "evidence": [
+        {
+          "label": "similarity",
+          "value": "0.87"
+        },
+        {
+          "label": "stem",
+          "value": "Which of the following is not a reason that researchers did not accept the heliocentric model?"
+        },
+        {
+          "label": "similar_stem",
+          "value": "#2: Which of the following is not a reason that scientists did not accept the heliocentric model?"
+        },
+        {
+          "label": "threshold",
+          "value": "0.85"
+        }
+      ],
+      "suggestion": "Rewrite one of the stems so each item tests a distinct objective."
+    },
+    {
+      "rule_id": "QL302",
+      "rule_name": "Vague quantifier",
+      "category": "stem",
+      "severity": "info",
+      "message": "The stem uses vague quantification: often, Many students.",
+      "question": {
+        "index": 3,
+        "id": "DEF-003"
+      },
+      "evidence": [
+        {
+          "label": "quantifiers",
+          "value": "often, Many students"
+        },
+        {
+          "label": "stem",
+          "value": "Many students often think that the capital of France is which city?"
+        }
+      ],
+      "suggestion": "Replace vague quantifiers with a measurable range, count or explicit condition (e.g. 'more than half of the students')."
+    },
+    {
+      "rule_id": "QL504",
+      "rule_name": "Uninformative alt text",
+      "category": "accessibility",
+      "severity": "info",
+      "message": "Alt text \"picture\" is generic.",
+      "question": {
+        "index": 3,
+        "id": "DEF-003"
+      },
+      "evidence": [
+        {
+          "label": "image_src",
+          "value": "assets/europe-map.png"
+        },
+        {
+          "label": "location",
+          "value": "stem"
+        },
+        {
+          "label": "alt_text",
+          "value": "picture"
+        },
+        {
+          "label": "reason",
+          "value": "generic"
+        }
+      ],
+      "suggestion": "Describe the information the image conveys, not the fact that it is an image (e.g. \"Map highlighting France in western Europe\")."
+    },
+    {
+      "rule_id": "QL603",
+      "rule_name": "Explanation too brief",
+      "category": "metadata",
+      "severity": "info",
+      "message": "Explanation is only 8 characters long (minimum 20).",
+      "question": {
+        "index": 5,
+        "id": "DEF-005"
+      },
+      "evidence": [
+        {
+          "label": "explanation",
+          "value": "Because."
+        },
+        {
+          "label": "length",
+          "value": "8"
+        },
+        {
+          "label": "minimum",
+          "value": "20"
+        }
+      ],
+      "suggestion": "Explain the reasoning in a full sentence, not just 'Because' or the answer letter."
+    },
+    {
+      "rule_id": "QL206",
+      "rule_name": "Meta-option present",
+      "category": "options",
+      "severity": "info",
+      "message": "Option E is a meta-option (\"All of the above\").",
+      "question": {
+        "index": 6,
+        "id": "DEF-005"
+      },
+      "evidence": [
+        {
+          "label": "option",
+          "value": "E. All of the above"
+        },
+        {
+          "label": "options",
+          "value": "A. Plants use sunlight to make food | B. plants use sunlight to make food | C. Animals make food from sunlight | D. Fungi absorb sunlight | E. All of the above"
+        }
+      ],
+      "suggestion": "Replace the meta-option with a content-based distractor, or confirm that the local style guide allows it."
+    }
+  ],
+  "by_question": [
+    {
+      "index": 1,
+      "id": "DEF-001",
+      "type": "single_choice",
+      "stem": "Which planet is known as the Red Planet?",
+      "score": 57.5,
+      "status": "error",
+      "finding_count": 2,
+      "by_severity": {
+        "error": 1,
+        "warning": 1,
+        "info": 0
+      },
+      "rules": [
+        "QL101",
+        "QL601"
+      ]
+    },
+    {
+      "index": 2,
+      "id": "DEF-002",
+      "type": "single_choice",
+      "stem": "Which of the following is not a reason that scientists did not accept the heliocentric model?",
+      "score": 57.5,
+      "status": "error",
+      "finding_count": 2,
+      "by_severity": {
+        "error": 1,
+        "warning": 1,
+        "info": 0
+      },
+      "rules": [
+        "QL102",
+        "QL301"
+      ]
+    },
+    {
+      "index": 3,
+      "id": "DEF-003",
+      "type": "single_choice",
+      "stem": "Many students often think that the capital of France is which city?",
+      "score": 62.5,
+      "status": "error",
+      "finding_count": 3,
+      "by_severity": {
+        "error": 1,
+        "warning": 0,
+        "info": 2
+      },
+      "rules": [
+        "QL103",
+        "QL302",
+        "QL504"
+      ]
+    },
+    {
+      "index": 4,
+      "id": "DEF-004",
+      "type": "single_choice",
+      "stem": "According to the above, which statement is correct?",
+      "score": 27.5,
+      "status": "error",
+      "finding_count": 3,
+      "by_severity": {
+        "error": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "rules": [
+        "QL104",
+        "QL304",
+        "QL602"
+      ]
+    },
+    {
+      "index": 5,
+      "id": "DEF-005",
+      "type": "multiple_choice",
+      "stem": "Which colour absorbs the most light?",
+      "score": 71.2,
+      "status": "warning",
+      "finding_count": 3,
+      "by_severity": {
+        "error": 0,
+        "warning": 2,
+        "info": 1
+      },
+      "rules": [
+        "QL105",
+        "QL402",
+        "QL603"
+      ]
+    },
+    {
+      "index": 6,
+      "id": "DEF-005",
+      "type": "single_choice",
+      "stem": "Which statement about photosynthesis is correct?",
+      "score": 36.3,
+      "status": "error",
+      "finding_count": 3,
+      "by_severity": {
+        "error": 2,
+        "warning": 0,
+        "info": 1
+      },
+      "rules": [
+        "QL201",
+        "QL206",
+        "QL605"
+      ]
+    },
+    {
+      "index": 7,
+      "id": "DEF-007",
+      "type": "single_choice",
+      "stem": "Which city is the capital of France?",
+      "score": 57.5,
+      "status": "error",
+      "finding_count": 2,
+      "by_severity": {
+        "error": 1,
+        "warning": 1,
+        "info": 0
+      },
+      "rules": [
+        "QL202",
+        "QL501"
+      ]
+    },
+    {
+      "index": 8,
+      "id": "DEF-008",
+      "type": "single_choice",
+      "stem": "Notwithstanding the considerable heterogeneity characterizing contemporary atmospheric stratification, anthropogenic amplification of radiative forcing constitutes the predominant mechanism underlying observed meteorological perturbations, and the layer that contains the ozone absorbing ultraviolet radiation is which of the following?",
+      "score": 50.0,
+      "status": "warning",
+      "finding_count": 4,
+      "by_severity": {
+        "error": 0,
+        "warning": 4,
+        "info": 0
+      },
+      "rules": [
+        "QL203",
+        "QL204",
+        "QL502",
+        "QL503"
+      ]
+    },
+    {
+      "index": 9,
+      "id": "DEF-009",
+      "type": "single_choice",
+      "stem": "Evaluate which instrument is most useful for measuring the temperature of a liquid, and justify your choice.",
+      "score": 75.0,
+      "status": "warning",
+      "finding_count": 2,
+      "by_severity": {
+        "error": 0,
+        "warning": 2,
+        "info": 0
+      },
+      "rules": [
+        "QL401",
+        "QL503"
+      ]
+    },
+    {
+      "index": 10,
+      "id": "Q10",
+      "type": "single_choice",
+      "stem": "Temperature units",
+      "score": 32.5,
+      "status": "error",
+      "finding_count": 4,
+      "by_severity": {
+        "error": 1,
+        "warning": 3,
+        "info": 0
+      },
+      "rules": [
+        "QL205",
+        "QL207",
+        "QL303",
+        "QL604"
+      ]
+    },
+    {
+      "index": 11,
+      "id": "DEF-011",
+      "type": "single_choice",
+      "stem": "Which planet is known as the Red Planet?",
+      "score": 70.0,
+      "status": "error",
+      "finding_count": 1,
+      "by_severity": {
+        "error": 1,
+        "warning": 0,
+        "info": 0
+      },
+      "rules": [
+        "QL606"
+      ]
+    },
+    {
+      "index": 12,
+      "id": "Q12",
+      "type": "short_answer",
+      "stem": "",
+      "score": 70.0,
+      "status": "error",
+      "finding_count": 1,
+      "by_severity": {
+        "error": 1,
+        "warning": 0,
+        "info": 0
+      },
+      "rules": [
+        "QL001"
+      ]
+    },
+    {
+      "index": 13,
+      "id": "DEF-012",
+      "type": "single_choice",
+      "stem": "Which of the following is not a reason that researchers did not accept the heliocentric model?",
+      "score": 75.0,
+      "status": "warning",
+      "finding_count": 2,
+      "by_severity": {
+        "error": 0,
+        "warning": 2,
+        "info": 0
+      },
+      "rules": [
+        "QL301",
+        "QL607"
+      ]
+    }
+  ],
+  "by_rule": [
+    {
+      "rule_id": "QL001",
+      "name": "Malformed question object",
+      "category": "structure",
+      "severity": "error",
+      "count": 1
+    },
+    {
+      "rule_id": "QL101",
+      "name": "Missing answer key",
+      "category": "answer",
+      "severity": "error",
+      "count": 1
+    },
+    {
+      "rule_id": "QL102",
+      "name": "Answer key does not resolve",
+      "category": "answer",
+      "severity": "error",
+      "count": 1
+    },
+    {
+      "rule_id": "QL103",
+      "name": "Answer text does not match options",
+      "category": "answer",
+      "severity": "error",
+      "count": 1
+    },
+    {
+      "rule_id": "QL104",
+      "name": "Several keys in a single-choice item",
+      "category": "answer",
+      "severity": "error",
+      "count": 1
+    },
+    {
+      "rule_id": "QL105",
+      "name": "Repeated answer key",
+      "category": "answer",
+      "severity": "warning",
+      "count": 1
+    },
+    {
+      "rule_id": "QL201",
+      "name": "Duplicate options",
+      "category": "options",
+      "severity": "error",
+      "count": 1
+    },
+    {
+      "rule_id": "QL202",
+      "name": "Option contains another option",
+      "category": "options",
+      "severity": "warning",
+      "count": 1
+    },
+    {
+      "rule_id": "QL203",
+      "name": "Implausible distractors",
+      "category": "options",
+      "severity": "warning",
+      "count": 1
+    },
+    {
+      "rule_id": "QL204",
+      "name": "Option length cue",
+      "category": "options",
+      "severity": "warning",
+      "count": 1
+    },
+    {
+      "rule_id": "QL205",
+      "name": "Unusual option count",
+      "category": "options",
+      "severity": "warning",
+      "count": 1
+    },
+    {
+      "rule_id": "QL206",
+      "name": "Meta-option present",
+      "category": "options",
+      "severity": "info",
+      "count": 1
+    },
+    {
+      "rule_id": "QL207",
+      "name": "Empty option",
+      "category": "options",
+      "severity": "error",
+      "count": 1
+    },
+    {
+      "rule_id": "QL301",
+      "name": "Multiple negations in stem",
+      "category": "stem",
+      "severity": "warning",
+      "count": 2
+    },
+    {
+      "rule_id": "QL302",
+      "name": "Vague quantifier",
+      "category": "stem",
+      "severity": "info",
+      "count": 1
+    },
+    {
+      "rule_id": "QL303",
+      "name": "Underspecified stem",
+      "category": "stem",
+      "severity": "warning",
+      "count": 1
+    },
+    {
+      "rule_id": "QL304",
+      "name": "Dangling external reference",
+      "category": "stem",
+      "severity": "warning",
+      "count": 1
+    },
+    {
+      "rule_id": "QL401",
+      "name": "Bloom level mismatch",
+      "category": "bloom",
+      "severity": "warning",
+      "count": 1
+    },
+    {
+      "rule_id": "QL402",
+      "name": "Unknown Bloom level",
+      "category": "bloom",
+      "severity": "warning",
+      "count": 1
+    },
+    {
+      "rule_id": "QL501",
+      "name": "Image without alternative text",
+      "category": "accessibility",
+      "severity": "error",
+      "count": 1
+    },
+    {
+      "rule_id": "QL502",
+      "name": "Reading level too high",
+      "category": "accessibility",
+      "severity": "warning",
+      "count": 1
+    },
+    {
+      "rule_id": "QL503",
+      "name": "Reading level above target grade",
+      "category": "accessibility",
+      "severity": "warning",
+      "count": 2
+    },
+    {
+      "rule_id": "QL504",
+      "name": "Uninformative alt text",
+      "category": "accessibility",
+      "severity": "info",
+      "count": 1
+    },
+    {
+      "rule_id": "QL601",
+      "name": "Missing explanation",
+      "category": "metadata",
+      "severity": "warning",
+      "count": 1
+    },
+    {
+      "rule_id": "QL602",
+      "name": "Explanation cites a different option",
+      "category": "metadata",
+      "severity": "error",
+      "count": 1
+    },
+    {
+      "rule_id": "QL603",
+      "name": "Explanation too brief",
+      "category": "metadata",
+      "severity": "info",
+      "count": 1
+    },
+    {
+      "rule_id": "QL604",
+      "name": "Missing question id",
+      "category": "metadata",
+      "severity": "warning",
+      "count": 1
+    },
+    {
+      "rule_id": "QL605",
+      "name": "Duplicate question id",
+      "category": "metadata",
+      "severity": "error",
+      "count": 1
+    },
+    {
+      "rule_id": "QL606",
+      "name": "Duplicate stem",
+      "category": "metadata",
+      "severity": "error",
+      "count": 1
+    },
+    {
+      "rule_id": "QL607",
+      "name": "Near-duplicate stem",
+      "category": "metadata",
+      "severity": "warning",
+      "count": 1
+    }
+  ],
+  "config": {
+    "source": "<defaults>",
+    "scoring": {
+      "error": 12.0,
+      "warning": 5.0,
+      "info": 1.5,
+      "budget_per_question": 40.0
+    },
+    "rules": {
+      "QL001": {
+        "name": "Malformed question object",
+        "category": "structure",
+        "severity": "error",
+        "enabled": true,
+        "params": {}
+      },
+      "QL101": {
+        "name": "Missing answer key",
+        "category": "answer",
+        "severity": "error",
+        "enabled": true,
+        "params": {}
+      },
+      "QL102": {
+        "name": "Answer key does not resolve",
+        "category": "answer",
+        "severity": "error",
+        "enabled": true,
+        "params": {}
+      },
+      "QL103": {
+        "name": "Answer text does not match options",
+        "category": "answer",
+        "severity": "error",
+        "enabled": true,
+        "params": {}
+      },
+      "QL104": {
+        "name": "Several keys in a single-choice item",
+        "category": "answer",
+        "severity": "error",
+        "enabled": true,
+        "params": {}
+      },
+      "QL105": {
+        "name": "Repeated answer key",
+        "category": "answer",
+        "severity": "warning",
+        "enabled": true,
+        "params": {}
+      },
+      "QL201": {
+        "name": "Duplicate options",
+        "category": "options",
+        "severity": "error",
+        "enabled": true,
+        "params": {}
+      },
+      "QL202": {
+        "name": "Option contains another option",
+        "category": "options",
+        "severity": "warning",
+        "enabled": true,
+        "params": {
+          "min_tokens": 1
+        }
+      },
+      "QL203": {
+        "name": "Implausible distractors",
+        "category": "options",
+        "severity": "warning",
+        "enabled": true,
+        "params": {
+          "min_stem_content_tokens": 6,
+          "zero_overlap_share": 0.5
+        }
+      },
+      "QL204": {
+        "name": "Option length cue",
+        "category": "options",
+        "severity": "warning",
+        "enabled": true,
+        "params": {
+          "min_ratio": 1.6,
+          "min_absolute_gap": 8.0
+        }
+      },
+      "QL205": {
+        "name": "Unusual option count",
+        "category": "options",
+        "severity": "warning",
+        "enabled": true,
+        "params": {
+          "min_options": 3,
+          "max_options": 5
+        }
+      },
+      "QL206": {
+        "name": "Meta-option present",
+        "category": "options",
+        "severity": "info",
+        "enabled": true,
+        "params": {}
+      },
+      "QL207": {
+        "name": "Empty option",
+        "category": "options",
+        "severity": "error",
+        "enabled": true,
+        "params": {}
+      },
+      "QL301": {
+        "name": "Multiple negations in stem",
+        "category": "stem",
+        "severity": "warning",
+        "enabled": true,
+        "params": {
+          "min_cues": 2
+        }
+      },
+      "QL302": {
+        "name": "Vague quantifier",
+        "category": "stem",
+        "severity": "info",
+        "enabled": true,
+        "params": {}
+      },
+      "QL303": {
+        "name": "Underspecified stem",
+        "category": "stem",
+        "severity": "warning",
+        "enabled": true,
+        "params": {
+          "max_words": 11
+        }
+      },
+      "QL304": {
+        "name": "Dangling external reference",
+        "category": "stem",
+        "severity": "warning",
+        "enabled": true,
+        "params": {}
+      },
+      "QL401": {
+        "name": "Bloom level mismatch",
+        "category": "bloom",
+        "severity": "warning",
+        "enabled": true,
+        "params": {
+          "min_gap": 2
+        }
+      },
+      "QL402": {
+        "name": "Unknown Bloom level",
+        "category": "bloom",
+        "severity": "warning",
+        "enabled": true,
+        "params": {}
+      },
+      "QL501": {
+        "name": "Image without alternative text",
+        "category": "accessibility",
+        "severity": "error",
+        "enabled": true,
+        "params": {}
+      },
+      "QL502": {
+        "name": "Reading level too high",
+        "category": "accessibility",
+        "severity": "warning",
+        "enabled": true,
+        "params": {
+          "max_grade_level": 12.0,
+          "min_reading_ease": 30.0,
+          "min_words": 20
+        }
+      },
+      "QL503": {
+        "name": "Reading level above target grade",
+        "category": "accessibility",
+        "severity": "warning",
+        "enabled": true,
+        "params": {
+          "max_gap": 3.0,
+          "min_words": 15
+        }
+      },
+      "QL504": {
+        "name": "Uninformative alt text",
+        "category": "accessibility",
+        "severity": "info",
+        "enabled": true,
+        "params": {
+          "min_alt_chars": 4,
+          "generic_alts": [
+            "image",
+            "picture",
+            "photo",
+            "figure",
+            "diagram",
+            "chart",
+            "graph",
+            "illustration",
+            "img"
+          ]
+        }
+      },
+      "QL601": {
+        "name": "Missing explanation",
+        "category": "metadata",
+        "severity": "warning",
+        "enabled": true,
+        "params": {}
+      },
+      "QL602": {
+        "name": "Explanation cites a different option",
+        "category": "metadata",
+        "severity": "error",
+        "enabled": true,
+        "params": {}
+      },
+      "QL603": {
+        "name": "Explanation too brief",
+        "category": "metadata",
+        "severity": "info",
+        "enabled": true,
+        "params": {
+          "min_chars": 20
+        }
+      },
+      "QL604": {
+        "name": "Missing question id",
+        "category": "metadata",
+        "severity": "warning",
+        "enabled": true,
+        "params": {}
+      },
+      "QL605": {
+        "name": "Duplicate question id",
+        "category": "metadata",
+        "severity": "error",
+        "enabled": true,
+        "params": {}
+      },
+      "QL606": {
+        "name": "Duplicate stem",
+        "category": "metadata",
+        "severity": "error",
+        "enabled": true,
+        "params": {}
+      },
+      "QL607": {
+        "name": "Near-duplicate stem",
+        "category": "metadata",
+        "severity": "warning",
+        "enabled": true,
+        "params": {
+          "threshold": 0.85,
+          "min_tokens": 6
+        }
+      }
+    },
+    "ignore": []
+  }
+}

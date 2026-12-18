@@ -1,0 +1,17 @@
+[Unit]
+Description=MCP Sentinel demo findings dashboard
+After=network.target
+[Service]
+DynamicUser=yes
+WorkingDirectory=/data/app/mcp-sentinel
+Environment=PYTHONPATH=/data/app/mcp-sentinel/src
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -m mcp_sentinel serve --host 127.0.0.1 --port 45711 --db /data/app/mcp-sentinel/public-demo.db
+Restart=on-failure
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+MemoryMax=160M
+[Install]
+WantedBy=multi-user.target

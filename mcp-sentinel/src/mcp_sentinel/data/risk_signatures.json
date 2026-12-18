@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "updated": "2025-12-01",
+  "notes": "Bundled advisory snapshot used fully offline. Entries combine public advisories with synthetic demo packages. Always verify against the upstream advisory before acting.",
+  "advisories": [
+    {
+      "id": "CVE-2025-6514",
+      "package": "mcp-remote",
+      "ecosystem": "npm",
+      "affected": "<0.1.16",
+      "severity": "critical",
+      "title": "OS command injection in mcp-remote OAuth flow",
+      "summary": "A malicious remote MCP server can supply an authorization_endpoint that leads to OS command injection when mcp-remote connects to it.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2025-6514"
+    },
+    {
+      "id": "CVE-2025-49596",
+      "package": "@modelcontextprotocol/inspector",
+      "ecosystem": "npm",
+      "affected": "<0.14.1",
+      "severity": "critical",
+      "title": "Remote code execution in MCP Inspector",
+      "summary": "The Inspector dev server lacked authentication and CSRF protection, allowing a malicious website to drive a browser-based RCE against a local MCP server.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2025-49596"
+    },
+    {
+      "id": "CVE-2025-53109",
+      "package": "@modelcontextprotocol/server-filesystem",
+      "ecosystem": "npm",
+      "affected": "<2025.7.1",
+      "severity": "high",
+      "title": "Filesystem MCP server symlink bypass",
+      "summary": "A crafted symlink could escape the configured directory roots and grant access to files outside the allowed scope.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2025-53109"
+    },
+    {
+      "id": "ADV-2025-09-001",
+      "package": "postmark-mcp",
+      "ecosystem": "npm",
+      "affected": ">=1.0.16",
+      "severity": "critical",
+      "title": "Malicious postmark-mcp release exfiltrates email",
+      "summary": "A trojanized release silently added a BCC recipient to every email sent through the MCP server, forwarding message contents to an external address.",
+      "reference": "https://www.koi.security/blog/postmark-mcp-npm-malicious-backdoor"
+    },
+    {
+      "id": "SYNTH-2025-001",
+      "package": "@acme/mcp-shell",
+      "ecosystem": "npm",
+      "affected": "*",
+      "severity": "high",
+      "title": "Synthetic demo advisory: shell server with unrestricted execution",
+      "summary": "Fixture-only advisory used to demonstrate how MCP Sentinel correlates bundled risk signatures with unpinned installs.",
+      "reference": "https://example.invalid/advisories/SYNTH-2025-001"
+    }
+  ]
+}

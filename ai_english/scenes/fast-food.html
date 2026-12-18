@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+category: food-shopping
+palette: #FFF4E6 ground · #DC2626 accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句话就能在快餐店点餐、要酱料、打包，"Can I get ___?" 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: fast-food.png — fast food tray with burger and fries, no people, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(220,38,38,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#5a0e0e;margin:0 0 4px;}
+.ipa{font-size:15px;color:#c44a4a;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 46 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#DC2626;font-weight:900;">🍔 快餐店</h1>
+  </div>
+  <img data-element-id="scene" data-caption="快餐店场景" src="fast-food.png" alt="快餐店柜台上的汉堡、薯条和饮料" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#FEE2E2;">🙋</div><div>
+      <p class="en">A burger and fries, please. 🍟</p><p class="ipa">fries /fraɪz/ 薯条 · 套餐：a meal / combo</p><p class="zh">一个汉堡和薯条，谢谢。</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#FEF2F2;"><div class="who" style="background:#FDE7C7;">🧑</div><div>
+      <p class="en">For here or to go?</p><p class="ipa">店员常问 · 回答：To go, please. 打包</p><p class="zh">在这吃还是带走？</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#FEE2E2;">🙋</div><div>
+      <p class="en">Can I get some ketchup? 🍅</p><p class="ipa">ketchup /ˈketʃʌp/ 番茄酱 · 纸巾：napkins</p><p class="zh">能给我点番茄酱吗？</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#DC2626;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 万能句型：Can I get ___?</div>
+    <div style="font-size:18px;line-height:1.6;">要什么就换什么：<br>Can I get <b>a straw</b>? · Can I get <b>some napkins</b>? · Can I get <b>a bag</b>?<br><span style="color:#FECACA;">不要冰：No ice, please. 🧊</span></div>
+  </div>
+</div>
+</body></html>

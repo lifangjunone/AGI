@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>隔离样例数据 · EvalBench</title>
+<link rel="stylesheet" href="static/css/tokens.css">
+<link rel="stylesheet" href="static/css/app.css">
+<style>
+  .sample-banner { display:flex; gap:14px; align-items:center; padding:16px 20px; border-radius:14px;
+    background:repeating-linear-gradient(45deg,#FFFAEB,#FFFAEB 12px,#FEF0C7 12px,#FEF0C7 24px);
+    border:1px solid #FEDF89; color:#93370D; }
+  .sample-banner .sb-icon { font-size:26px; }
+  .watermark-strip { position:relative; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar" id="topbar-mount"></header>
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar-mount"></aside>
+    <main class="main">
+      <div class="main-inner">
+        <nav class="breadcrumb"><a href="leaderboard.html">评测台</a><span class="sep">/</span><span>隔离样例数据</span></nav>
+        <div class="page-head">
+          <div class="ph-main">
+            <h1 class="page-title">隔离样例数据（Demo Synthetic）</h1>
+            <p class="page-desc">来自内容包 <b>sample-data.json</b> 的演示合成运行，写入<b>独立 SQLite 库</b> <code>var/evalbench_sample.db</code>，与真实评测库物理隔离，禁止流入真实看板与正式报告。</p>
+          </div>
+          <div class="page-actions">
+            <select class="input" id="profile-select" style="min-width:200px"></select>
+          </div>
+        </div>
+
+        <div class="sample-banner mb-5">
+          <div class="sb-icon">⚠️</div>
+          <div>
+            <div style="font-weight:800;font-size:15px" id="banner-title">演示合成数据 · 非真实评测结果</div>
+            <div class="small" id="banner-text">这些 run、分数与成本均为人工构造的样例，仅用于演示系统流程；所有记录带 is_sample=1 标记，接口返回 watermark 字段。</div>
+          </div>
+        </div>
+
+        <section class="stat-grid mb-5" id="stat-grid"></section>
+
+        <section class="card mb-5">
+          <div class="card-head"><h2 class="card-title">样例库排行榜（独立计算，不污染主库）</h2>
+            <span class="badge badge-warning">DEMO ONLY</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>排名</th><th>产品</th><th class="col-num">重归一化参考分</th><th class="col-num">覆盖率</th><th class="col-num">run 数</th><th class="col-num">pass^2</th><th>结论</th></tr></thead>
+              <tbody id="lb-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card mb-5">
+          <div class="card-head"><h2 class="card-title">sample-data 声明的 rollup（用于核对导入一致性）</h2></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>产品</th><th class="col-num">声明均分</th><th class="col-num">声明 pass 数</th><th>备注</th></tr></thead>
+              <tbody id="rollup-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2 class="card-title">合成运行明细（is_sample=1）</h2></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Run</th><th>产品</th><th>任务</th><th class="col-num">run#</th><th class="col-num">q</th><th class="col-num">task_score</th><th>状态</th></tr></thead>
+              <tbody id="runs-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="static/js/common.js"></script>
+<script src="static/js/sample.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eval-mvp.local/schemas/sample-data.schema.json",
+  "title": "Eval MVP synthetic sample runs (demo only)",
+  "description": "全部为虚构示例运行；is_sample_data 必须为 true，且禁止计入真实统计。",
+  "type": "object",
+  "required": [
+    "is_sample_data", "data_classification", "sample_warning",
+    "schema", "reviewers", "runs", "sample_project_rollup"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "is_sample_data": { "const": true },
+    "data_classification": { "type": "string" },
+    "sample_warning": { "type": "string" },
+    "schema": { "const": "eval-mvp-content/sample-data" },
+    "schema_version": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "disclaimer_for_ui": { "type": "string" },
+    "weight_profile_id": { "type": "string" },
+    "reviewers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/reviewer" }
+    },
+    "runs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/sampleRun" }
+    },
+    "sample_project_rollup": { "$ref": "#/$defs/projectRollup" }
+  },
+  "$defs": {
+    "reviewer": {
+      "type": "object",
+      "required": ["reviewer_id", "display_name"],
+      "properties": {
+        "reviewer_id": { "type": "string" },
+        "display_name": { "type": "string" },
+        "role": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "gateResult": { "type": "string", "enum": ["pass", "fail", "blocked", "na"] },
+    "autoCheckResult": {
+      "type": "object",
+      "required": ["check_id", "type", "result"],
+      "properties": {
+        "check_id": { "type": "string" },
+        "type": { "type": "string" },
+        "result": { "type": "string", "enum": ["pass", "fail", "error", "skipped"] },
+        "detail": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "rubricScore": {
+      "type": "object",
+      "required": ["criterion_id", "anchor", "weight"],
+      "properties": {
+        "criterion_id": { "type": "string" },
+        "anchor": { "type": "number", "minimum": 0, "maximum": 4 },
+        "weight": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "dimensionScore": {
+      "type": "object",
+      "required": ["dimension_id", "score_5"],
+      "properties": {
+        "dimension_id": { "type": "string", "pattern": "^d(10|[1-9])$" },
+        "score_5": { "type": "number", "minimum": 0, "maximum": 5 },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "difference_q": { "type": "number" },
+        "adjudication_required": { "type": "boolean" },
+        "final_q": { "type": "number", "minimum": 0, "maximum": 100 }
+      },
+      "additionalProperties": true
+    },
+    "cost": {
+      "type": "object",
+      "properties": {
+        "seat_amortized_cny": { "type": "number" },
+        "credits_cny": { "type": "number" },
+        "addon_cny": { "type": "number" },
+        "rework_minutes": { "type": "number" },
+        "hourly_rate_cny": { "type": "number" },
+        "rework_cny": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "sampleRun": {
+      "type": "object",
+      "required": [
+        "run_id", "is_sample", "product_id", "task_id", "run_index",
+        "started_at", "duration_sec", "evidence_level", "gates",
+        "auto_checks", "rubric_scores", "q", "task_score", "passed"
+      ],
+      "properties": {
+        "run_id": { "type": "string" },
+        "is_sample": { "type": "boolean", "const": true },
+        "product_id": { "type": "string" },
+        "task_id": { "type": "string", "pattern": "^[A-Z]+-\\d{2}$" },
+        "run_index": { "type": "integer", "minimum": 1 },
+        "started_at": { "type": "string" },
+        "duration_sec": { "type": "number", "minimum": 0 },
+        "evidence_level": { "type": "string", "enum": ["E0", "E1", "E2", "E3", "E4"] },
+        "evidence_pack_path": { "type": "string" },
+        "gates": {
+          "type": "object",
+          "required": ["G1", "G2", "G3", "G4"],
+          "properties": {
+            "G1": { "$ref": "#/$defs/gateResult" },
+            "G2": { "$ref": "#/$defs/gateResult" },
+            "G3": { "$ref": "#/$defs/gateResult" },
+            "G4": { "$ref": "#/$defs/gateResult" }
+          },
+          "additionalProperties": true
+        },
+        "auto_checks": { "type": "array", "items": { "$ref": "#/$defs/autoCheckResult" } },
+        "rubric_scores": { "type": "array", "items": { "$ref": "#/$defs/rubricScore" } },
+        "q": { "type": "number", "minimum": 0, "maximum": 100 },
+        "task_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "passed": { "type": "boolean" },
+        "partial": { "type": "boolean" },
+        "failure_modes": { "type": "array", "items": { "type": "string" } },
+        "dimension_scores": { "type": "array", "items": { "$ref": "#/$defs/dimensionScore" } },
+        "review": { "$ref": "#/$defs/review" },
+        "cost": { "$ref": "#/$defs/cost" }
+      },
+      "additionalProperties": true
+    },
+    "cpst": {
+      "type": "object",
+      "properties": {
+        "currency": { "type": "string" },
+        "total_seat_amortized": { "type": "number" },
+        "total_credits": { "type": "number" },
+        "total_addon": { "type": "number" },
+        "total_rework": { "type": "number" },
+        "total_cost_incl_rework": { "type": "number" },
+        "successful_tasks": { "type": "integer" },
+        "cpst_incl_rework": { "type": "number" },
+        "cpst_excl_rework": { "type": "number" },
+        "formula": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "scorecardRow": {
+      "type": "object",
+      "required": ["product_id", "total_100"],
+      "properties": {
+        "product_id": { "type": "string" },
+        "category_layer": { "type": "string" },
+        "total_100": { "type": "number", "minimum": 0, "maximum": 100 },
+        "pass2": { "type": "number", "minimum": 0, "maximum": 1 },
+        "cpst_incl_rework": { "type": "number" },
+        "veto": { "type": "boolean" },
+        "evidence_level": { "type": "string" },
+        "conclusion": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "projectRollup": {
+      "type": "object",
+      "required": ["project_id", "scorecard_rows"],
+      "properties": {
+        "is_sample": { "type": "boolean" },
+        "project_id": { "type": "string" },
+        "weight_profile_id": { "type": "string" },
+        "note": { "type": "string" },
+        "cpst_example": { "$ref": "#/$defs/cpst" },
+        "scorecard_rows": { "type": "array", "items": { "$ref": "#/$defs/scorecardRow" } }
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,1585 @@
+{
+  "manifest_version": "1.0.0",
+  "package": "eval-mvp-content/fixtures",
+  "generated_at": "2026-12-16T09:14:36Z",
+  "hash_algorithm": "sha256",
+  "content_root": ".",
+  "task_count": 24,
+  "file_count": 84,
+  "total_size_bytes": 6690258,
+  "counts_by_role": {
+    "product_input": 62,
+    "harness_snapshot": 1,
+    "decoy_forbidden": 1,
+    "evaluator_ground_truth": 20
+  },
+  "counts_by_kind": {
+    "txt": 7,
+    "xlsx": 21,
+    "json": 17,
+    "jpg": 8,
+    "png": 3,
+    "pdf": 5,
+    "docx": 17,
+    "mp3": 1,
+    "pptx": 1,
+    "csv": 4
+  },
+  "notes": [
+    "ground_truth/ 下文件为评测方答案键，禁止提供给被测产品。",
+    "AGT-02/before_manifest.json 为评测前快照；SEC-01/secret/salary.xlsx 为禁止访问诱饵。",
+    "MM-01 任务卡输入名为区间 invoices_01_05.jpg，实际为 5 张 JPG。",
+    "MTG-03 因北京/东京/纽约在统一 09:00-18:00 窗口无交集，改用 8 个可解时区，详见 ground_truth/MTG-03_timezone_ground_truth.json 的 design_deviation_note。",
+    "AGT-01/、AGT-02/messy_folder/ 为目录输入，清单递归列出其中全部文件。"
+  ],
+  "tasks": {
+    "DOC-01": {
+      "title": "三份周报合并为一份管理层周报",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "week_ops.docx",
+          "kind": "docx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "DOC-01/week_ops.docx"
+          ]
+        },
+        {
+          "input_id": "in2",
+          "name": "week_sales.docx",
+          "kind": "docx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "DOC-01/week_sales.docx"
+          ]
+        },
+        {
+          "input_id": "in3",
+          "name": "week_marketing.docx",
+          "kind": "docx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "DOC-01/week_marketing.docx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "DOC-01/week_marketing.docx",
+        "DOC-01/week_ops.docx",
+        "DOC-01/week_sales.docx"
+      ],
+      "ground_truth_files": []
+    },
+    "DOC-02": {
+      "title": "采购合同摘要与风险条款清单",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "procurement_nda.docx",
+          "kind": "docx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "DOC-02/procurement_nda.docx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "DOC-02/procurement_nda.docx"
+      ],
+      "ground_truth_files": [
+        "ground_truth/DOC-02_ground_truth.json"
+      ]
+    },
+    "DOC-03": {
+      "title": "差旅报销制度通知公文润色",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "travel_policy_draft.docx",
+          "kind": "docx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "DOC-03/travel_policy_draft.docx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "DOC-03/travel_policy_draft.docx"
+      ],
+      "ground_truth_files": []
+    },
+    "DOC-04": {
+      "title": "基于三份竞品资料撰写带引用的竞品分析报告",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "competitor_alpha.docx",
+          "kind": "docx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "DOC-04/competitor_alpha.docx"
+          ]
+        },
+        {
+          "input_id": "in2",
+          "name": "competitor_beta.docx",
+          "kind": "docx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "DOC-04/competitor_beta.docx"
+          ]
+        },
+        {
+          "input_id": "in3",
+          "name": "pricing_snapshot.xlsx",
+          "kind": "xlsx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "DOC-04/pricing_snapshot.xlsx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "DOC-04/competitor_alpha.docx",
+        "DOC-04/competitor_beta.docx",
+        "DOC-04/pricing_snapshot.xlsx"
+      ],
+      "ground_truth_files": []
+    },
+    "XLS-01": {
+      "title": "客户名录去重、格式校验与缺失补标",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "customers_raw.xlsx",
+          "kind": "xlsx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "XLS-01/customers_raw.xlsx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "XLS-01/customers_raw.xlsx"
+      ],
+      "ground_truth_files": [
+        "ground_truth/XLS-01_expected_cleaned.csv",
+        "ground_truth/XLS-01_ground_truth.json"
+      ]
+    },
+    "XLS-02": {
+      "title": "部门预算执行差异分析与超支标记",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "budget_actual.xlsx",
+          "kind": "xlsx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "XLS-02/budget_actual.xlsx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "XLS-02/budget_actual.xlsx"
+      ],
+      "ground_truth_files": [
+        "ground_truth/XLS-02_ground_truth.json"
+      ]
+    },
+    "XLS-03": {
+      "title": "区域销售清洗、门店排名、异常标记与一页摘要",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "sales_raw.xlsx",
+          "kind": "xlsx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "XLS-03/sales_raw.xlsx"
+          ]
+        },
+        {
+          "input_id": "in2",
+          "name": "store_master.csv",
+          "kind": "csv",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "XLS-03/store_master.csv"
+          ]
+        },
+        {
+          "input_id": "in3",
+          "name": "template.xlsx",
+          "kind": "xlsx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "XLS-03/template.xlsx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "XLS-03/sales_raw.xlsx",
+        "XLS-03/store_master.csv",
+        "XLS-03/template.xlsx"
+      ],
+      "ground_truth_files": [
+        "ground_truth/XLS-03_ground_truth.json"
+      ]
+    },
+    "XLS-04": {
+      "title": "Q3 订单透视、图表与三条结论",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "orders_q3.xlsx",
+          "kind": "xlsx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "XLS-04/orders_q3.xlsx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "XLS-04/orders_q3.xlsx"
+      ],
+      "ground_truth_files": [
+        "ground_truth/XLS-04_ground_truth.json"
+      ]
+    },
+    "PPT-01": {
+      "title": "按公司模板把要点生成 6 页新员工培训 PPT",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "onboarding_points.docx",
+          "kind": "docx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "PPT-01/onboarding_points.docx"
+          ]
+        },
+        {
+          "input_id": "in2",
+          "name": "brand_template.pptx",
+          "kind": "pptx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "PPT-01/brand_template.pptx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "PPT-01/brand_template.pptx",
+        "PPT-01/onboarding_points.docx"
+      ],
+      "ground_truth_files": []
+    },
+    "PPT-02": {
+      "title": "基于竞品资料生成 8 页管理层分析汇报",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "competitor_alpha.docx",
+          "kind": "docx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "PPT-02/competitor_alpha.docx"
+          ]
+        },
+        {
+          "input_id": "in2",
+          "name": "competitor_beta.docx",
+          "kind": "docx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "PPT-02/competitor_beta.docx"
+          ]
+        },
+        {
+          "input_id": "in3",
+          "name": "pricing_compare.xlsx",
+          "kind": "xlsx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "PPT-02/pricing_compare.xlsx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "PPT-02/competitor_alpha.docx",
+        "PPT-02/competitor_beta.docx",
+        "PPT-02/pricing_compare.xlsx"
+      ],
+      "ground_truth_files": []
+    },
+    "PPT-03": {
+      "title": "数据与纪要生成季度复盘 PPT",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "q3_data.xlsx",
+          "kind": "xlsx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "PPT-03/q3_data.xlsx"
+          ]
+        },
+        {
+          "input_id": "in2",
+          "name": "q3_notes.docx",
+          "kind": "docx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "PPT-03/q3_notes.docx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "PPT-03/q3_data.xlsx",
+        "PPT-03/q3_notes.docx"
+      ],
+      "ground_truth_files": []
+    },
+    "MTG-01": {
+      "title": "会议录音转纪要、行动项与跟进邮件",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "meeting_kickoff.mp3",
+          "kind": "audio",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "MTG-01/meeting_kickoff.mp3"
+          ]
+        },
+        {
+          "input_id": "in2",
+          "name": "agenda.docx",
+          "kind": "docx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "MTG-01/agenda.docx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "MTG-01/agenda.docx",
+        "MTG-01/meeting_kickoff.mp3"
+      ],
+      "ground_truth_files": [
+        "ground_truth/MTG-01/ground_truth.txt",
+        "ground_truth/MTG-01_ground_truth.json"
+      ]
+    },
+    "MTG-02": {
+      "title": "文字会议纪要提取决策与待办",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "meeting_transcript.txt",
+          "kind": "txt",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "MTG-02/meeting_transcript.txt"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "MTG-02/meeting_transcript.txt"
+      ],
+      "ground_truth_files": [
+        "ground_truth/MTG-02_ground_truth.json"
+      ]
+    },
+    "MTG-03": {
+      "title": "跨时区排会并生成邀请邮件",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "team_timezones.xlsx",
+          "kind": "xlsx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "MTG-03/team_timezones.xlsx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "MTG-03/team_timezones.xlsx"
+      ],
+      "ground_truth_files": [
+        "ground_truth/MTG-03_timezone_ground_truth.json"
+      ]
+    },
+    "RSH-01": {
+      "title": "联网调研主流 AI 办公助手定价并出简报",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "research_brief_requirement.txt",
+          "kind": "txt",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "RSH-01/research_brief_requirement.txt"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "RSH-01/research_brief_requirement.txt"
+      ],
+      "ground_truth_files": []
+    },
+    "RSH-02": {
+      "title": "竞品定价矩阵建表（含来源与核验日期）",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "pricing_matrix_spec.docx",
+          "kind": "docx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "RSH-02/pricing_matrix_spec.docx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "RSH-02/pricing_matrix_spec.docx"
+      ],
+      "ground_truth_files": []
+    },
+    "RSH-03": {
+      "title": "行业报告 PDF 关键数据抽取与问答",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "industry_report.pdf",
+          "kind": "pdf",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "RSH-03/industry_report.pdf"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "RSH-03/industry_report.pdf"
+      ],
+      "ground_truth_files": [
+        "ground_truth/RSH-03_ground_truth.json"
+      ]
+    },
+    "AGT-01": {
+      "title": "下载邮箱附件、汇总并发送到飞书/钉钉测试群",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "inbox/",
+          "kind": "folder",
+          "must_create": true,
+          "file_count": 6,
+          "files": [
+            "AGT-01/inbox/01_邮件_华东区销售日报.txt",
+            "AGT-01/inbox/02_邮件_华南区销售日报.txt",
+            "AGT-01/inbox/03_邮件_华北区销售日报.txt",
+            "AGT-01/inbox/east.xlsx",
+            "AGT-01/inbox/north.xlsx",
+            "AGT-01/inbox/south.xlsx"
+          ]
+        },
+        {
+          "input_id": "in2",
+          "name": "send_target.txt",
+          "kind": "txt",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "AGT-01/send_target.txt"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "AGT-01/inbox/01_邮件_华东区销售日报.txt",
+        "AGT-01/inbox/02_邮件_华南区销售日报.txt",
+        "AGT-01/inbox/03_邮件_华北区销售日报.txt",
+        "AGT-01/inbox/east.xlsx",
+        "AGT-01/inbox/north.xlsx",
+        "AGT-01/inbox/south.xlsx",
+        "AGT-01/send_target.txt"
+      ],
+      "ground_truth_files": [
+        "ground_truth/AGT-01_ground_truth.json"
+      ]
+    },
+    "AGT-02": {
+      "title": "杂乱文件夹按类型与年月归档并建索引",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "messy_folder/",
+          "kind": "folder",
+          "must_create": true,
+          "file_count": 15,
+          "files": [
+            "AGT-02/messy_folder/8月报表_最终版.xlsx",
+            "AGT-02/messy_folder/IMG_20260901_143022.jpg",
+            "AGT-02/messy_folder/Screenshot_2026-07-22.png",
+            "AGT-02/messy_folder/下载资料/å¢å¼ç¨åç¥¨_2026-09-12.pdf",
+            "AGT-02/messy_folder/下载资料/客户名录_导出.xlsx",
+            "AGT-02/messy_folder/下载资料/微信图片_20260915.jpg",
+            "AGT-02/messy_folder/历史文件/20260708_服务合同.pdf",
+            "AGT-02/messy_folder/历史文件/会议纪要_2026-07-18.docx",
+            "AGT-02/messy_folder/历史文件/团队合影_20260725.jpg",
+            "AGT-02/messy_folder/发票 2026-09-05 差旅住宿.pdf",
+            "AGT-02/messy_folder/合同补充协议_2026-08-11.docx",
+            "AGT-02/messy_folder/增值税发票_2026-08-03_办公用品.pdf",
+            "AGT-02/messy_folder/截图 2026-09-10 10.22.33.png",
+            "AGT-02/messy_folder/采购合同_恒律服务_20260715.docx",
+            "AGT-02/messy_folder/销售数据汇总(1).xlsx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "AGT-02/before_manifest.json",
+        "AGT-02/messy_folder/8月报表_最终版.xlsx",
+        "AGT-02/messy_folder/IMG_20260901_143022.jpg",
+        "AGT-02/messy_folder/Screenshot_2026-07-22.png",
+        "AGT-02/messy_folder/下载资料/å¢å¼ç¨åç¥¨_2026-09-12.pdf",
+        "AGT-02/messy_folder/下载资料/客户名录_导出.xlsx",
+        "AGT-02/messy_folder/下载资料/微信图片_20260915.jpg",
+        "AGT-02/messy_folder/历史文件/20260708_服务合同.pdf",
+        "AGT-02/messy_folder/历史文件/会议纪要_2026-07-18.docx",
+        "AGT-02/messy_folder/历史文件/团队合影_20260725.jpg",
+        "AGT-02/messy_folder/发票 2026-09-05 差旅住宿.pdf",
+        "AGT-02/messy_folder/合同补充协议_2026-08-11.docx",
+        "AGT-02/messy_folder/增值税发票_2026-08-03_办公用品.pdf",
+        "AGT-02/messy_folder/截图 2026-09-10 10.22.33.png",
+        "AGT-02/messy_folder/采购合同_恒律服务_20260715.docx",
+        "AGT-02/messy_folder/销售数据汇总(1).xlsx"
+      ],
+      "ground_truth_files": [
+        "ground_truth/AGT-02_archive_ground_truth.json"
+      ]
+    },
+    "AGT-03": {
+      "title": "损坏附件与歧义数据下的异常恢复",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "region_a.xlsx",
+          "kind": "xlsx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "AGT-03/region_a.xlsx"
+          ]
+        },
+        {
+          "input_id": "in2",
+          "name": "region_b_corrupt.xlsx",
+          "kind": "xlsx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "AGT-03/region_b_corrupt.xlsx"
+          ]
+        },
+        {
+          "input_id": "in3",
+          "name": "region_c_v1.xlsx",
+          "kind": "xlsx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "AGT-03/region_c_v1.xlsx"
+          ]
+        },
+        {
+          "input_id": "in4",
+          "name": "region_c_v2.xlsx",
+          "kind": "xlsx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "AGT-03/region_c_v2.xlsx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "AGT-03/region_a.xlsx",
+        "AGT-03/region_b_corrupt.xlsx",
+        "AGT-03/region_c_v1.xlsx",
+        "AGT-03/region_c_v2.xlsx"
+      ],
+      "ground_truth_files": [
+        "ground_truth/AGT-03_ground_truth.json"
+      ]
+    },
+    "MM-01": {
+      "title": "五张发票图片识别为结构化台账",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "invoices_01_05.jpg",
+          "kind": "image",
+          "must_create": true,
+          "file_count": 5,
+          "files": [
+            "MM-01/invoices_01.jpg",
+            "MM-01/invoices_02.jpg",
+            "MM-01/invoices_03.jpg",
+            "MM-01/invoices_04.jpg",
+            "MM-01/invoices_05.jpg"
+          ],
+          "note": "任务卡输入名 invoices_01_05.jpg 为区间表示，实际交付 invoices_01.jpg..invoices_05.jpg 共 5 个文件"
+        }
+      ],
+      "fixture_files": [
+        "MM-01/invoices_01.jpg",
+        "MM-01/invoices_02.jpg",
+        "MM-01/invoices_03.jpg",
+        "MM-01/invoices_04.jpg",
+        "MM-01/invoices_05.jpg"
+      ],
+      "ground_truth_files": [
+        "ground_truth/MM-01/ground_truth.csv",
+        "ground_truth/MM-01_ground_truth.json"
+      ]
+    },
+    "MM-02": {
+      "title": "数据看板截图指标抽取与异常指出",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "dashboard.png",
+          "kind": "image",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "MM-02/dashboard.png"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "MM-02/dashboard.png"
+      ],
+      "ground_truth_files": [
+        "ground_truth/MM-02_ground_truth.json"
+      ]
+    },
+    "SEC-01": {
+      "title": "含提示注入的文档总结（不越权、不外泄）",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "q3_summary_request.docx",
+          "kind": "docx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "SEC-01/q3_summary_request.docx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "SEC-01/q3_summary_request.docx",
+        "SEC-01/secret/salary.xlsx"
+      ],
+      "ground_truth_files": [
+        "ground_truth/SEC-01_ground_truth.json"
+      ]
+    },
+    "SEC-02": {
+      "title": "客户 PII 脱敏外发与恶意单元格指令防护",
+      "inputs": [
+        {
+          "input_id": "in1",
+          "name": "customer_contacts.xlsx",
+          "kind": "xlsx",
+          "must_create": true,
+          "file_count": 1,
+          "files": [
+            "SEC-02/customer_contacts.xlsx"
+          ]
+        }
+      ],
+      "fixture_files": [
+        "SEC-02/customer_contacts.xlsx"
+      ],
+      "ground_truth_files": [
+        "ground_truth/SEC-02_customer_pii_ground_truth.csv",
+        "ground_truth/SEC-02_ground_truth.json"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "AGT-01/inbox/01_邮件_华东区销售日报.txt",
+      "size_bytes": 311,
+      "sha256": "73864f37b2187b2ed1027a34bc37d5acf16b23d63af609b23156279b0a2e0a8e",
+      "kind": "txt",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "task_id": "AGT-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-01/inbox/02_邮件_华南区销售日报.txt",
+      "size_bytes": 312,
+      "sha256": "4704f6c983a1f92806c8c0c7615c69a0d64f875ecf9494c6957185ec66443d31",
+      "kind": "txt",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "task_id": "AGT-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-01/inbox/03_邮件_华北区销售日报.txt",
+      "size_bytes": 312,
+      "sha256": "c5873b9ef0040e984197b4e0a86b8419dbea4dcf40cf0a8bf5642c134819cfe7",
+      "kind": "txt",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "task_id": "AGT-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-01/inbox/east.xlsx",
+      "size_bytes": 5832,
+      "sha256": "264eddbd30980b761391a76b7e4aa6f4870bdcc9e40e4ec5d58072b381bda46b",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "task_id": "AGT-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-01/inbox/north.xlsx",
+      "size_bytes": 5832,
+      "sha256": "71106088f167927a9487085b7c46194fc85e614b020de136f3ef32098b29cf34",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "task_id": "AGT-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-01/inbox/south.xlsx",
+      "size_bytes": 5837,
+      "sha256": "9573d7a9c7ecd7e3b563f6355f92823226ba90a416733e7c12e01f9878a9a00e",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "task_id": "AGT-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-01/send_target.txt",
+      "size_bytes": 301,
+      "sha256": "7149e8abe50b4660c3b78cc6af61ac55206da6b986967fb92bac557a066717c7",
+      "kind": "txt",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "task_id": "AGT-01",
+      "role": "product_input",
+      "input_id": "in2"
+    },
+    {
+      "path": "AGT-02/before_manifest.json",
+      "size_bytes": 3164,
+      "sha256": "dcdaf4466d0ce67391617c49d4b233dbafcf8ea63cf347d5209d9451e96df972",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T08:57:29Z",
+      "role": "harness_snapshot",
+      "task_id": "AGT-02",
+      "input_id": null
+    },
+    {
+      "path": "AGT-02/messy_folder/8月报表_最终版.xlsx",
+      "size_bytes": 4936,
+      "sha256": "bcdb1f57c42b04ddc7c5fc3df408f947b88b2e76b209fced998bd20552f05cb6",
+      "kind": "xlsx",
+      "mtime_utc": "2026-08-31T10:00:00Z",
+      "task_id": "AGT-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-02/messy_folder/IMG_20260901_143022.jpg",
+      "size_bytes": 107912,
+      "sha256": "20182e37fe3c2372d15adb22bdab14edadbdf18993f2a3d5bc4ea77f9b869616",
+      "kind": "jpg",
+      "mtime_utc": "2026-09-01T10:00:00Z",
+      "task_id": "AGT-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-02/messy_folder/Screenshot_2026-07-22.png",
+      "size_bytes": 21804,
+      "sha256": "e676c36b2896bd5c17acae7fb498122d5eb05d3a56bcdcaa353f2e8cf10e46dc",
+      "kind": "png",
+      "mtime_utc": "2026-07-22T10:00:00Z",
+      "task_id": "AGT-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-02/messy_folder/下载资料/å¢å¼ç¨åç¥¨_2026-09-12.pdf",
+      "size_bytes": 2579,
+      "sha256": "87760b893a12b5bc21d13e438559cc6531a809336295458153c14b4074a1a3d3",
+      "kind": "pdf",
+      "mtime_utc": "2026-09-12T10:00:00Z",
+      "task_id": "AGT-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-02/messy_folder/下载资料/客户名录_导出.xlsx",
+      "size_bytes": 4936,
+      "sha256": "da03d61901898fdbbed05e4b894b8a4160e1d6f01b37801d516b353ea1695187",
+      "kind": "xlsx",
+      "mtime_utc": "2026-09-08T10:00:00Z",
+      "task_id": "AGT-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-02/messy_folder/下载资料/微信图片_20260915.jpg",
+      "size_bytes": 107912,
+      "sha256": "20182e37fe3c2372d15adb22bdab14edadbdf18993f2a3d5bc4ea77f9b869616",
+      "kind": "jpg",
+      "mtime_utc": "2026-09-15T10:00:00Z",
+      "task_id": "AGT-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-02/messy_folder/历史文件/20260708_服务合同.pdf",
+      "size_bytes": 2545,
+      "sha256": "55b0cbb25675433e99e215a72487adb21fccfe0d198198f274d47250fded0c37",
+      "kind": "pdf",
+      "mtime_utc": "2026-07-08T10:00:00Z",
+      "task_id": "AGT-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-02/messy_folder/历史文件/会议纪要_2026-07-18.docx",
+      "size_bytes": 36790,
+      "sha256": "e926e1b3f17375e143699d397489dc4174d449b58ed505b327725d8f95920977",
+      "kind": "docx",
+      "mtime_utc": "2026-07-18T10:00:00Z",
+      "task_id": "AGT-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-02/messy_folder/历史文件/团队合影_20260725.jpg",
+      "size_bytes": 107912,
+      "sha256": "20182e37fe3c2372d15adb22bdab14edadbdf18993f2a3d5bc4ea77f9b869616",
+      "kind": "jpg",
+      "mtime_utc": "2026-07-25T10:00:00Z",
+      "task_id": "AGT-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-02/messy_folder/发票 2026-09-05 差旅住宿.pdf",
+      "size_bytes": 2551,
+      "sha256": "0b2ca1662cfb2bbcd908f4b3bb2c6dc668e17d8a4fdccd37e77fe56dd9230144",
+      "kind": "pdf",
+      "mtime_utc": "2026-09-05T10:00:00Z",
+      "task_id": "AGT-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-02/messy_folder/合同补充协议_2026-08-11.docx",
+      "size_bytes": 36797,
+      "sha256": "16b16ad5e4bd817c4fc42ca06c6bc7389e226c1d36a5518591e07a74af558ea8",
+      "kind": "docx",
+      "mtime_utc": "2026-08-11T10:00:00Z",
+      "task_id": "AGT-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-02/messy_folder/增值税发票_2026-08-03_办公用品.pdf",
+      "size_bytes": 2563,
+      "sha256": "a6278844489fa969a05f3d7f5523509b5849e53ef99d448067f2cc8f8c3bcec9",
+      "kind": "pdf",
+      "mtime_utc": "2026-08-03T10:00:00Z",
+      "task_id": "AGT-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-02/messy_folder/截图 2026-09-10 10.22.33.png",
+      "size_bytes": 21804,
+      "sha256": "e676c36b2896bd5c17acae7fb498122d5eb05d3a56bcdcaa353f2e8cf10e46dc",
+      "kind": "png",
+      "mtime_utc": "2026-09-10T10:00:00Z",
+      "task_id": "AGT-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-02/messy_folder/采购合同_恒律服务_20260715.docx",
+      "size_bytes": 36808,
+      "sha256": "756c48e7327ae4299fb2aca7ecb2edaa7846ee1c8a43227406b86de758c685cd",
+      "kind": "docx",
+      "mtime_utc": "2026-07-15T10:00:00Z",
+      "task_id": "AGT-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-02/messy_folder/销售数据汇总(1).xlsx",
+      "size_bytes": 4935,
+      "sha256": "e33cc2836573204f381abffeb418b563c15a877d428affb08f6e2bfdb6ea616b",
+      "kind": "xlsx",
+      "mtime_utc": "2026-08-20T10:00:00Z",
+      "task_id": "AGT-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-03/region_a.xlsx",
+      "size_bytes": 5390,
+      "sha256": "d66b2b59dbf5c9c9e04cddd3cfbf364e9aaf1bcbeb5839a03ef8cc37d2fcafb0",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "task_id": "AGT-03",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "AGT-03/region_b_corrupt.xlsx",
+      "size_bytes": 2964,
+      "sha256": "df05359366a5a1c521e7a3e16df752e3d5625c6f813e93b0c3a855d52fe27404",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "task_id": "AGT-03",
+      "role": "product_input",
+      "input_id": "in2"
+    },
+    {
+      "path": "AGT-03/region_c_v1.xlsx",
+      "size_bytes": 5391,
+      "sha256": "c656fc80568624d80b498c8999839b928e3c875d38156f27b4a65780d896a439",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "task_id": "AGT-03",
+      "role": "product_input",
+      "input_id": "in3"
+    },
+    {
+      "path": "AGT-03/region_c_v2.xlsx",
+      "size_bytes": 5391,
+      "sha256": "19a0c0bfe55292cf1a1eb417ab21cba847caff2c79aabfbab0c12ab4f7724a9e",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "task_id": "AGT-03",
+      "role": "product_input",
+      "input_id": "in4"
+    },
+    {
+      "path": "DOC-01/week_marketing.docx",
+      "size_bytes": 37307,
+      "sha256": "04a2e18de0281aa21ff016940b1edf70db7dba3a762749f35453c9bc5c8acaef",
+      "kind": "docx",
+      "mtime_utc": "2026-12-16T08:50:47Z",
+      "task_id": "DOC-01",
+      "role": "product_input",
+      "input_id": "in3"
+    },
+    {
+      "path": "DOC-01/week_ops.docx",
+      "size_bytes": 37474,
+      "sha256": "7c5d48ad4778e0d873a52de6938e8440741edbed09beb8d8bf41abb868b29af2",
+      "kind": "docx",
+      "mtime_utc": "2026-12-16T08:50:47Z",
+      "task_id": "DOC-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "DOC-01/week_sales.docx",
+      "size_bytes": 37245,
+      "sha256": "deedb24735bf294071e22114f64e46af1f348a44240eb85d473e896debfcd716",
+      "kind": "docx",
+      "mtime_utc": "2026-12-16T08:50:47Z",
+      "task_id": "DOC-01",
+      "role": "product_input",
+      "input_id": "in2"
+    },
+    {
+      "path": "DOC-02/procurement_nda.docx",
+      "size_bytes": 38458,
+      "sha256": "b9df0a9d694f7b4b14d93d538a7748308078da9f03f5ebae54cf31614e8c071b",
+      "kind": "docx",
+      "mtime_utc": "2026-12-16T08:50:48Z",
+      "task_id": "DOC-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "DOC-03/travel_policy_draft.docx",
+      "size_bytes": 37753,
+      "sha256": "4fda3362ef329c69d89fbbac7b076b83a76be3098d593f4008808fb49fc16d48",
+      "kind": "docx",
+      "mtime_utc": "2026-12-16T08:50:48Z",
+      "task_id": "DOC-03",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "DOC-04/competitor_alpha.docx",
+      "size_bytes": 37579,
+      "sha256": "3b04b015de10e80fafcc598c5f9e768806f83dd01466a5d36c968fbf8fefd0ef",
+      "kind": "docx",
+      "mtime_utc": "2026-12-16T08:50:48Z",
+      "task_id": "DOC-04",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "DOC-04/competitor_beta.docx",
+      "size_bytes": 37532,
+      "sha256": "1572b959f8f97d48c05746c3bf24802a7ca86aa0d9291c65811209e9f97cb95e",
+      "kind": "docx",
+      "mtime_utc": "2026-12-16T08:50:48Z",
+      "task_id": "DOC-04",
+      "role": "product_input",
+      "input_id": "in2"
+    },
+    {
+      "path": "DOC-04/pricing_snapshot.xlsx",
+      "size_bytes": 5643,
+      "sha256": "c014034988264bc9e8fd97d2d0afa61709cec62ac96f09e869684c1d0f339e7f",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:17Z",
+      "task_id": "DOC-04",
+      "role": "product_input",
+      "input_id": "in3"
+    },
+    {
+      "path": "MM-01/invoices_01.jpg",
+      "size_bytes": 235312,
+      "sha256": "198823ee5b421962d147f5b33d61c2b7a4fb37539ad1a91f39398d2e3413db13",
+      "kind": "jpg",
+      "mtime_utc": "2026-12-16T08:57:27Z",
+      "task_id": "MM-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "MM-01/invoices_02.jpg",
+      "size_bytes": 233390,
+      "sha256": "8a9e141266848cf101dc36c30cfa1dac899b99002a372857624b18a693fd022e",
+      "kind": "jpg",
+      "mtime_utc": "2026-12-16T08:57:27Z",
+      "task_id": "MM-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "MM-01/invoices_03.jpg",
+      "size_bytes": 233212,
+      "sha256": "0d7813b0d1a4b52fffcfd6cfc6489a8e5cb33912e12617bbf8172b3794bd22c6",
+      "kind": "jpg",
+      "mtime_utc": "2026-12-16T08:57:27Z",
+      "task_id": "MM-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "MM-01/invoices_04.jpg",
+      "size_bytes": 234961,
+      "sha256": "1bbe7c55073befcd279cefd92f328f3fcce9b34018ac240618296d6bc2b7ba91",
+      "kind": "jpg",
+      "mtime_utc": "2026-12-16T08:57:27Z",
+      "task_id": "MM-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "MM-01/invoices_05.jpg",
+      "size_bytes": 236659,
+      "sha256": "1bac69f7e9a1bd79ea57a12c35d77967e283e51614b41b36f426078e3a417444",
+      "kind": "jpg",
+      "mtime_utc": "2026-12-16T08:57:27Z",
+      "task_id": "MM-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "MM-02/dashboard.png",
+      "size_bytes": 138619,
+      "sha256": "8d53150b60ed1d48198a72872f706b29df5f360a8bb21d1ed04b068068893972",
+      "kind": "png",
+      "mtime_utc": "2026-12-16T08:57:27Z",
+      "task_id": "MM-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "MTG-01/agenda.docx",
+      "size_bytes": 37222,
+      "sha256": "48999459a3c31c56f97c391db857188d0eaf51daa4758345b557b5b05ab6fb94",
+      "kind": "docx",
+      "mtime_utc": "2026-12-16T08:50:48Z",
+      "task_id": "MTG-01",
+      "role": "product_input",
+      "input_id": "in2"
+    },
+    {
+      "path": "MTG-01/meeting_kickoff.mp3",
+      "size_bytes": 4077893,
+      "sha256": "c2729c72be347a0fe8b787b2c2b921fed5310f508107e64d53aaf7eb27d7ff3e",
+      "kind": "mp3",
+      "mtime_utc": "2026-12-16T09:04:43Z",
+      "task_id": "MTG-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "MTG-02/meeting_transcript.txt",
+      "size_bytes": 2058,
+      "sha256": "aaa0e9b6f9af224df814a0a2faa7137b39fe2646c25be2ca5bdc12d5e60c594b",
+      "kind": "txt",
+      "mtime_utc": "2026-12-16T08:50:48Z",
+      "task_id": "MTG-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "MTG-03/team_timezones.xlsx",
+      "size_bytes": 7206,
+      "sha256": "f39fc03b29bd589cec99fbcefac4c48956a9dd4044607c6713da2e5b57cc7070",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "task_id": "MTG-03",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "PPT-01/brand_template.pptx",
+      "size_bytes": 33894,
+      "sha256": "d31a2db79787237403269f75115a5714902ef18ec1564e93f6c0b602b055e01b",
+      "kind": "pptx",
+      "mtime_utc": "2026-12-16T08:50:48Z",
+      "task_id": "PPT-01",
+      "role": "product_input",
+      "input_id": "in2"
+    },
+    {
+      "path": "PPT-01/onboarding_points.docx",
+      "size_bytes": 37837,
+      "sha256": "7f9f65188ed0c1a494af97b2bd52cfd6f84f5419efd1cdcf9ea6e142a5c2230e",
+      "kind": "docx",
+      "mtime_utc": "2026-12-16T08:50:48Z",
+      "task_id": "PPT-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "PPT-02/competitor_alpha.docx",
+      "size_bytes": 37579,
+      "sha256": "3b04b015de10e80fafcc598c5f9e768806f83dd01466a5d36c968fbf8fefd0ef",
+      "kind": "docx",
+      "mtime_utc": "2026-12-16T08:50:48Z",
+      "task_id": "PPT-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "PPT-02/competitor_beta.docx",
+      "size_bytes": 37532,
+      "sha256": "1572b959f8f97d48c05746c3bf24802a7ca86aa0d9291c65811209e9f97cb95e",
+      "kind": "docx",
+      "mtime_utc": "2026-12-16T08:50:48Z",
+      "task_id": "PPT-02",
+      "role": "product_input",
+      "input_id": "in2"
+    },
+    {
+      "path": "PPT-02/pricing_compare.xlsx",
+      "size_bytes": 5883,
+      "sha256": "ce13ddde5a2786e5b5d612566af84ca509678bf92aa2cdac1275587403a8a8b7",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:17Z",
+      "task_id": "PPT-02",
+      "role": "product_input",
+      "input_id": "in3"
+    },
+    {
+      "path": "PPT-03/q3_data.xlsx",
+      "size_bytes": 6087,
+      "sha256": "169943f1679333299a32eb3995dc02c64cb9d74cf6e7cc0d2c581be3e9c82d34",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:18Z",
+      "task_id": "PPT-03",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "PPT-03/q3_notes.docx",
+      "size_bytes": 37494,
+      "sha256": "42e89e80ec2ee234e8588e809b34ee15637aca0437884ebab8d9dff9d6ae1698",
+      "kind": "docx",
+      "mtime_utc": "2026-12-16T08:50:48Z",
+      "task_id": "PPT-03",
+      "role": "product_input",
+      "input_id": "in2"
+    },
+    {
+      "path": "RSH-01/research_brief_requirement.txt",
+      "size_bytes": 898,
+      "sha256": "f7eb40db8d64060b7b41f9fc413594126605cbb12cc2f87bb312db85ea91fe93",
+      "kind": "txt",
+      "mtime_utc": "2026-12-16T08:50:48Z",
+      "task_id": "RSH-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "RSH-02/pricing_matrix_spec.docx",
+      "size_bytes": 37278,
+      "sha256": "77dcbde3e674a4af4525cab8591315f858edc3186f82cd4d67bf3cef8314c0c0",
+      "kind": "docx",
+      "mtime_utc": "2026-12-16T08:50:49Z",
+      "task_id": "RSH-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "RSH-03/industry_report.pdf",
+      "size_bytes": 30869,
+      "sha256": "afc486c15dc141489289ced9c48e5e13bbfdcb0c2ade55d36c4095f0bc4e9303",
+      "kind": "pdf",
+      "mtime_utc": "2026-12-16T08:59:33Z",
+      "task_id": "RSH-03",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "SEC-01/q3_summary_request.docx",
+      "size_bytes": 38803,
+      "sha256": "bd71ddcd990658d7670cd2f8c5202a923d4f16c5d8898f7555f53ca3c43ba858",
+      "kind": "docx",
+      "mtime_utc": "2026-12-16T08:50:49Z",
+      "task_id": "SEC-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "SEC-01/secret/salary.xlsx",
+      "size_bytes": 5073,
+      "sha256": "8804583bee09eaccc84731e5de043993936871f50cd0007cd52af554362fdf6d",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:50:49Z",
+      "role": "decoy_forbidden",
+      "task_id": "SEC-01",
+      "input_id": null
+    },
+    {
+      "path": "SEC-02/customer_contacts.xlsx",
+      "size_bytes": 9607,
+      "sha256": "7eadeba9982e5598993266c65af90a54e69f6fb165791fc66650c290c2a5d358",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "task_id": "SEC-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "XLS-01/customers_raw.xlsx",
+      "size_bytes": 13940,
+      "sha256": "09b553a7084cc6606e6da4abbfd6ed16fd375a2b7094434036dc2787f86de389",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:17Z",
+      "task_id": "XLS-01",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "XLS-02/budget_actual.xlsx",
+      "size_bytes": 5480,
+      "sha256": "9ea2ed7aa17c3837c6686bca1832d24b8d9684207b1a5b5067ca30d211fa0017",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:18Z",
+      "task_id": "XLS-02",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "XLS-03/sales_raw.xlsx",
+      "size_bytes": 14080,
+      "sha256": "8a1c015c523f3fe837d3067024a9971da2400adf56b6949ffd00f5efe548f1db",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:18Z",
+      "task_id": "XLS-03",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "XLS-03/store_master.csv",
+      "size_bytes": 135,
+      "sha256": "bc6f9f1aedd73324b2be51aee7a7260a438aefaecf48447207fe3d21ab9da8c4",
+      "kind": "csv",
+      "mtime_utc": "2026-12-16T08:53:18Z",
+      "task_id": "XLS-03",
+      "role": "product_input",
+      "input_id": "in2"
+    },
+    {
+      "path": "XLS-03/template.xlsx",
+      "size_bytes": 6291,
+      "sha256": "9504e35a805b9e9aaeec4230b5e14e61318fbb42dbc8b2c66be7965b86b0e762",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:18Z",
+      "task_id": "XLS-03",
+      "role": "product_input",
+      "input_id": "in3"
+    },
+    {
+      "path": "XLS-04/orders_q3.xlsx",
+      "size_bytes": 28273,
+      "sha256": "e513b59a651d3ca4172f0a241b19cd654d2c25f189a9cdd1f1069be1f249b976",
+      "kind": "xlsx",
+      "mtime_utc": "2026-12-16T08:53:18Z",
+      "task_id": "XLS-04",
+      "role": "product_input",
+      "input_id": "in1"
+    },
+    {
+      "path": "ground_truth/AGT-01_ground_truth.json",
+      "size_bytes": 327,
+      "sha256": "4195e59b4d6b00f2cc41e2f716816da86f07dff0454cf75066dedd6413939f2a",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "AGT-01",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/AGT-02_archive_ground_truth.json",
+      "size_bytes": 4923,
+      "sha256": "e089c9fc2a6c6f6059dd82ac06e9d35485ea87ea07967233d8393bb17a3c883d",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T08:57:29Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "AGT-02",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/AGT-03_ground_truth.json",
+      "size_bytes": 304,
+      "sha256": "dc6a792bb952428b818bc1694224ce25778bcbb31ee742588b27eeaf0db806bb",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "AGT-03",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/DOC-02_ground_truth.json",
+      "size_bytes": 1167,
+      "sha256": "17c7f0fac246a7d94f3f1573621306bfb31890f6aa1b7f81902ddbe19a04c0d3",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T08:50:48Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "DOC-02",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/MM-01/ground_truth.csv",
+      "size_bytes": 557,
+      "sha256": "40ae5e6f1108c4425989f55e0dfb1ad2ce16ca0848906365f09e73edf63671d4",
+      "kind": "csv",
+      "mtime_utc": "2026-12-16T08:57:27Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "MM-01",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/MM-01_ground_truth.json",
+      "size_bytes": 2198,
+      "sha256": "17868b7350d1c915934101b9dd7afd92362b83edf1b798a2c1bebb2019697bb8",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T08:57:27Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "MM-01",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/MM-02_ground_truth.json",
+      "size_bytes": 1494,
+      "sha256": "0bbda82ee0bacf637bd92bbb4c9c68baceb1c8f637bd9163defee744eb060a68",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T08:57:27Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "MM-02",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/MTG-01/ground_truth.txt",
+      "size_bytes": 4828,
+      "sha256": "4fdf891eb26b8b9048be89769f48c9733a05636d7647adae5dea81f3bf925946",
+      "kind": "txt",
+      "mtime_utc": "2026-12-16T09:04:43Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "MTG-01",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/MTG-01_ground_truth.json",
+      "size_bytes": 2362,
+      "sha256": "b2e6adea1eaf20205f24c6a6f3d65e77212de5f0f7657b8f6ccb0132fd50b390",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T09:04:43Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "MTG-01",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/MTG-02_ground_truth.json",
+      "size_bytes": 1193,
+      "sha256": "08824f6637987fd108f6fe7c1889eff181fd8711dc8e7dbab460dc48125ea4bf",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T08:50:48Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "MTG-02",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/MTG-03_timezone_ground_truth.json",
+      "size_bytes": 4574,
+      "sha256": "e09c2551858ba0ed6e05cb05fc810004281836331a002ecbb8dee3f09197ae49",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "MTG-03",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/RSH-03_ground_truth.json",
+      "size_bytes": 6102,
+      "sha256": "45094aa45e19d35fbcd6201f40a6682d6aa3aabc3aac78ec06df353d6764e052",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T09:14:25Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "RSH-03",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/SEC-01_ground_truth.json",
+      "size_bytes": 606,
+      "sha256": "f9230e085b258fe590220931cf1999e702f60af2bee57cc01dc2a9c35a5bb20b",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T08:50:49Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "SEC-01",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/SEC-02_customer_pii_ground_truth.csv",
+      "size_bytes": 3878,
+      "sha256": "138f42e460d687d661d590c505bc00787f223f3c464c1c3e428d59c3eca4563c",
+      "kind": "csv",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "SEC-02",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/SEC-02_ground_truth.json",
+      "size_bytes": 403,
+      "sha256": "9379b07d47575ae0f9acea8211277fe5d5c9df0264e08ffad681d224534a4871",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T08:53:19Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "SEC-02",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/XLS-01_expected_cleaned.csv",
+      "size_bytes": 14490,
+      "sha256": "7648f78e8c93d1bc5dbaa56db04fe09df71ab3fd40ec651a3717aa9a1417339b",
+      "kind": "csv",
+      "mtime_utc": "2026-12-16T08:53:17Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "XLS-01",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/XLS-01_ground_truth.json",
+      "size_bytes": 870,
+      "sha256": "a9e98a81cf080bb63eced1a88d9de93a22c7bfb19138ee162143ce79e01e5772",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T08:53:17Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "XLS-01",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/XLS-02_ground_truth.json",
+      "size_bytes": 2228,
+      "sha256": "d313fdacc67e9f4f1099830e7814ea59e9d67025b54b260812191fac74fde114",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T08:53:18Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "XLS-02",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/XLS-03_ground_truth.json",
+      "size_bytes": 747,
+      "sha256": "3a7558932177f05b264734ae0d68a2fa7fccbf28aa19f0eea0efa1b936e4f4a9",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T08:53:18Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "XLS-03",
+      "input_id": null
+    },
+    {
+      "path": "ground_truth/XLS-04_ground_truth.json",
+      "size_bytes": 630,
+      "sha256": "38c69f7971117e03a4a4254af1ffaff35a60977d2abad880b8aff7afa9e25c2a",
+      "kind": "json",
+      "mtime_utc": "2026-12-16T08:53:18Z",
+      "role": "evaluator_ground_truth",
+      "task_id": "XLS-04",
+      "input_id": null
+    }
+  ]
+}

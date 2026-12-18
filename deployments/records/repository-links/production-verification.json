@@ -1,0 +1,64 @@
+{
+  "pass": true,
+  "routes": [
+    {
+      "url": "https://lifeyoume.icu/ai-team/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/flowframe/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/image/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/resume/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/vault/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/trends/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/assist-eval/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/play-learn/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/word-atlas/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/english/",
+      "status": 200
+    },
+    {
+      "url": "https://meyou.lifeyoume.icu/",
+      "status": 200
+    },
+    {
+      "url": "https://audit.lifeyoume.icu/",
+      "status": 200
+    },
+    {
+      "url": "https://lifeyoume.icu/typewords/",
+      "status": 200
+    }
+  ],
+  "nginx_unchanged": true,
+  "container_unchanged": true,
+  "releases": {
+    "english": "releases/20261217T155955188352Z-links-clean",
+    "typewords": "releases/20261217T160459534172Z-links-clean",
+    "word-atlas": "releases/20261217T160149833422Z-links-clean"
+  }
+}

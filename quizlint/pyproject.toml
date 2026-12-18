@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quizlint"
+version = "1.0.0"
+description = "Deterministic linting for quiz banks: answer keys, options, stems, Bloom levels, accessibility."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "QuizLint contributors" }]
+keywords = ["education", "quiz", "lint", "assessment", "quality"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Topic :: Education :: Testing",
+]
+dependencies = []
+
+[project.scripts]
+quizlint = "quizlint.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["quizlint*"]
+
+[tool.setuptools.package-data]
+quizlint = ["py.typed"]

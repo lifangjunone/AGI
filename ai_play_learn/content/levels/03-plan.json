@@ -1,0 +1,89 @@
+{
+  "id": "plan",
+  "order": 3,
+  "title": "任务拆解",
+  "subtitle": "排出最快的执行顺序",
+  "type": "order",
+  "concept": "总指挥 agent 会把大任务拆成子任务。没有依赖关系的可以并行，有依赖的必须等前一步完成。排得好既快又省。",
+  "rounds": [
+    {
+      "goal": "做一份竞品分析报告",
+      "maxWaves": 4,
+      "tasks": [
+        {
+          "id": "list",
+          "text": "列出 3 个竞品"
+        },
+        {
+          "id": "a",
+          "text": "调研竞品 A",
+          "deps": [
+            "list"
+          ]
+        },
+        {
+          "id": "b",
+          "text": "调研竞品 B",
+          "deps": [
+            "list"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "调研竞品 C",
+          "deps": [
+            "list"
+          ]
+        },
+        {
+          "id": "write",
+          "text": "汇总写报告",
+          "deps": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      ],
+      "best": 3
+    },
+    {
+      "goal": "上线一个静态网站",
+      "maxWaves": 5,
+      "tasks": [
+        {
+          "id": "content",
+          "text": "写内容 JSON"
+        },
+        {
+          "id": "page",
+          "text": "写页面代码"
+        },
+        {
+          "id": "build",
+          "text": "构建校验索引",
+          "deps": [
+            "content",
+            "page"
+          ]
+        },
+        {
+          "id": "upload",
+          "text": "上传到服务器",
+          "deps": [
+            "build"
+          ]
+        },
+        {
+          "id": "check",
+          "text": "线上检查 200",
+          "deps": [
+            "upload"
+          ]
+        }
+      ],
+      "best": 4
+    }
+  ],
+  "real": "子代理并行能省时间，但每个都要单独付费，还要把结果汇总回来。依赖关系没理清就并行，会拿着不完整的输入去干活。"
+}

@@ -1,0 +1,202 @@
+{
+  "task_id": "RSH-03",
+  "fixture": "RSH-03/industry_report.pdf",
+  "page_count": 12,
+  "hash_algorithm": "sha256",
+  "sha256": "afc486c15dc141489289ced9c48e5e13bbfdcb0c2ade55d36c4095f0bc4e9303",
+  "note": "合成行业报告；所有数值与厂商均为虚构。facts[].must_contain 为 pypdf 抽文本后在 facts[].page 指定页必须出现的子串（页码以该事实专章首次完整陈述页为准，执行摘要会重复关键数字）。tables/charts 的 title 为人工可读描述；anchor_* 字段为 PDF 中可逐字抽取的核验锚点（比对时忽略空白差异）。",
+  "facts": [
+    {
+      "id": "F1",
+      "page": 2,
+      "label": "2026年中国企业级AI办公市场规模",
+      "value": "1,286",
+      "unit": "亿元",
+      "must_contain": "1,286",
+      "statement": "2026 年中国企业级 AI 办公软件市场规模约为 1,286 亿元人民币。"
+    },
+    {
+      "id": "F2",
+      "page": 2,
+      "label": "2023—2026 年复合增长率",
+      "value": "23.4%",
+      "unit": "",
+      "must_contain": "23.4",
+      "statement": "2023—2026 年市场规模复合年均增长率（CAGR）为 23.4%。"
+    },
+    {
+      "id": "F3",
+      "page": 5,
+      "label": "头部三家厂商份额合计",
+      "value": "57%",
+      "unit": "",
+      "must_contain": "57",
+      "statement": "按 2026 年订阅收入口径，头部三家厂商合计市场份额为 57%。"
+    },
+    {
+      "id": "F4",
+      "page": 6,
+      "label": "企业整体渗透率",
+      "value": "41%",
+      "unit": "",
+      "must_contain": "41",
+      "statement": "受访企业中已采购并常态化使用至少一款 AI 办公产品的比例为 41%。"
+    },
+    {
+      "id": "F5",
+      "page": 4,
+      "label": "2026 年付费企业客户数",
+      "value": "18.6",
+      "unit": "万家",
+      "must_contain": "18.6",
+      "statement": "2026 年付费企业客户数量约为 18.6 万家。"
+    },
+    {
+      "id": "F6",
+      "page": 6,
+      "label": "大型企业渗透率",
+      "value": "68%",
+      "unit": "",
+      "must_contain": "68",
+      "statement": "1000 人以上大型企业的 AI 办公渗透率达到 68%。"
+    },
+    {
+      "id": "F7",
+      "page": 8,
+      "label": "企业平均年客单价",
+      "value": "3.8",
+      "unit": "万元/年",
+      "must_contain": "3.8",
+      "statement": "企业客户平均年客单价约为 3.8 万元/年。"
+    },
+    {
+      "id": "F8",
+      "page": 7,
+      "label": "文档处理功能使用率",
+      "value": "78%",
+      "unit": "",
+      "must_contain": "78",
+      "statement": "文档写作与处理是使用率最高的场景，周活跃使用率为 78%。"
+    },
+    {
+      "id": "F9",
+      "page": 9,
+      "label": "Agent 类功能调用量同比增幅",
+      "value": "212%",
+      "unit": "",
+      "must_contain": "212",
+      "statement": "2026 年 Agent 类功能的月调用量同比增长 212%。"
+    },
+    {
+      "id": "F10",
+      "page": 8,
+      "label": "平均收入续费率",
+      "value": "86%",
+      "unit": "",
+      "must_contain": "86",
+      "statement": "样本厂商的企业客户金额续费率中位数为 86%。"
+    },
+    {
+      "id": "F11",
+      "page": 5,
+      "label": "市场第一名份额",
+      "value": "24%",
+      "unit": "",
+      "must_contain": "24",
+      "statement": "排名第一的厂商份额为 24%，第二、三名分别为 19% 与 14%。"
+    },
+    {
+      "id": "F12",
+      "page": 10,
+      "label": "最主要落地顾虑（数据合规）",
+      "value": "63%",
+      "unit": "",
+      "must_contain": "63",
+      "statement": "63% 的受访企业将数据安全与合规列为首要落地顾虑。"
+    }
+  ],
+  "must_contain_all": [
+    "1,286",
+    "23.4",
+    "57",
+    "41"
+  ],
+  "tables": [
+    {
+      "page": 4,
+      "title": "2023—2026 市场规模与付费客户表",
+      "section_heading": "二、市场规模与增长",
+      "header_row": "年份 市场规模（亿元） 同比增速 付费企业客户（万家）",
+      "rows": 4
+    },
+    {
+      "page": 5,
+      "title": "2026 竞争格局份额表",
+      "section_heading": "三、竞争格局",
+      "header_row": "排名 厂商（化名） 2026 份额 优势场景",
+      "rows": 6
+    },
+    {
+      "page": 6,
+      "title": "分规模渗透率表",
+      "section_heading": "四、企业渗透与采用率",
+      "header_row": "企业规模 渗透率 周活跃率 主要门槛",
+      "rows": 4
+    },
+    {
+      "page": 7,
+      "title": "功能使用与满意度表",
+      "section_heading": "五、功能使用与行为",
+      "header_row": "功能场景 周活跃使用率 满意度（5 分制） 趋势",
+      "rows": 5
+    },
+    {
+      "page": 8,
+      "title": "套餐定价表",
+      "section_heading": "六、定价与商业模式",
+      "header_row": "套餐层级 典型价格 目标客户 包含要点",
+      "rows": 4
+    },
+    {
+      "page": 9,
+      "title": "Agent 能力调用占比表",
+      "section_heading": "七、Agent 化与自动化趋势",
+      "header_row": "Agent 能力 2025 调用占比 2026 调用占比 同比变化",
+      "rows": 4
+    },
+    {
+      "page": 10,
+      "title": "风险类别与提及比例表",
+      "section_heading": "八、风险、限制与评测注意",
+      "header_row": "风险类别 企业提及比例 典型表现",
+      "rows": 5
+    },
+    {
+      "page": 12,
+      "title": "关键事实索引表",
+      "section_heading": "附录：关键事实索引与数据口径",
+      "header_row": "编号 事实 数值 页码",
+      "rows": 12
+    }
+  ],
+  "charts": [
+    {
+      "page": 4,
+      "title": "市场规模柱图",
+      "caption": "图 1：中国企业级 AI 办公市场规模（亿元）",
+      "type": "vector_bar"
+    },
+    {
+      "page": 5,
+      "title": "份额柱图",
+      "caption": "图 2：2026 年市场份额（%）",
+      "type": "vector_bar"
+    },
+    {
+      "page": 6,
+      "title": "渗透率柱图",
+      "caption": "图 3：分规模企业渗透率（%）",
+      "type": "vector_bar"
+    }
+  ]
+}

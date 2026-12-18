@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- design
+archetype: Explainer card · canvas grows
+palette: #FFF4E6 ground · #9F1239 accent · #F59E0B second · type: title 40px / phrase 30px / body 18px
+finding: 3 句话就能订票、改签、找站台，"Which ___ do I need?" 可替换 → tip
+blocks: canvas · title · scene · dialog · line-1 · line-2 · line-3 · tip
+pictures: train-station.png — train station ticket office, flat vector
+-->
+<style>
+body{font-family:'Inter',var(--font-sans,'Helvetica Neue',Arial),sans-serif;margin:0;background:#f3ece2;}
+.line{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 2px 8px rgba(159,18,57,.12);}
+.who{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.en{font-size:clamp(22px,3vw,30px);font-weight:800;color:#4c0a1d;margin:0 0 4px;}
+.ipa{font-size:15px;color:#b4475f;margin:0 0 6px;}
+.zh{font-size:18px;color:#4b5563;margin:0;}
+</style></head>
+<body>
+<div style="max-width:720px;margin:16px auto 0;padding:0 12px;"><a href="../index.html" style="color:#8B5A2B;font-weight:700;text-decoration:none;font-size:16px;">← 返回全部场景</a></div>
+<div data-element-id="canvas" style="max-width:720px;margin:0 auto;background:#FFF4E6;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;border-radius:20px;">
+  <div data-element-id="title">
+    <div style="font-size:15px;letter-spacing:.1em;color:#F59E0B;font-weight:700;">旅游英语卡片 · 第 14 张</div>
+    <h1 style="margin:4px 0 0;font-size:clamp(30px,5vw,40px);color:#9F1239;font-weight:900;">🚆 火车和长途</h1>
+  </div>
+  <img data-element-id="scene" data-caption="火车站购票场景" src="train-station.png" alt="火车站售票窗口，旅客买票" style="width:100%;border-radius:16px;display:block;">
+  <div data-element-id="dialog" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="line" data-element-id="line-1"><div class="who" style="background:#FFE4E6;">🙋</div><div>
+      <p class="en">A one-way ticket to London, please. 🎫</p><p class="ipa">one-way 单程 · 往返：round-trip（英式 return）</p><p class="zh">一张去伦敦的单程票，谢谢。</p></div></div>
+    <div class="line" data-element-id="line-2" style="background:#FFF1F2;"><div class="who" style="background:#FFE4E6;">🙋</div><div>
+      <p class="en">Can I change my ticket to a later train?</p><p class="ipa">later 更晚的 · 更早的：earlier</p><p class="zh">我可以改签到晚一点的车吗？</p></div></div>
+    <div class="line" data-element-id="line-3"><div class="who" style="background:#FFE4E6;">🙋</div><div>
+      <p class="en">Which platform does it leave from? 🚉</p><p class="ipa">platform /ˈplætfɔːm/ 站台 · 美式也说 track</p><p class="zh">这趟车从几号站台出发？</p></div></div>
+  </div>
+  <div data-element-id="tip" style="background:#9F1239;color:#fff;border-radius:18px;padding:20px 24px;">
+    <div style="font-size:15px;color:#FCD34D;font-weight:700;margin-bottom:6px;">💡 万能句型：Which ___ do I need?</div>
+    <div style="font-size:18px;line-height:1.6;">不确定就问：<br>Which <b>train</b> do I need? · Which <b>platform</b> do I need? · Which <b>bus</b> do I need?<br><span style="color:#FECDD3;">中途要换车吗：Do I need to change trains?</span></div>
+  </div>
+</div>
+</body></html>
